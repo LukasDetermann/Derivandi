@@ -76,11 +76,12 @@ public abstract class DerivandiProcessor
       {
          configuration.getExceptionHandler().accept(context, t);
       }
-      String processorName = getClass().isAnonymousClass() ? "anonymousProcessor" : getClass().getSimpleName();
-      configuration.getDiagnosticHandler()
-                   .accept(context, new DiagnosticContext(context, processorName, processingRound, start, Instant.now()));
-
-      processingRound++;
+      finally
+      {
+         String processorName = getClass().isAnonymousClass() ? "anonymousProcessor" : getClass().getSimpleName();
+         configuration.getDiagnosticHandler()
+                      .accept(context, new DiagnosticContext(context, processorName, processingRound++, start, Instant.now()));
+      }
 
       //claiming annotations is kinda useless
       return false;
