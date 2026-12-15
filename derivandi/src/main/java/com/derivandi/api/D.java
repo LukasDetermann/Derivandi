@@ -29,7 +29,6 @@ import com.derivandi.api.dsl.requires.RequiresRenderable;
 import com.derivandi.api.dsl.result.ResultRenderable;
 import com.derivandi.api.dsl.uses.UsesRenderable;
 import com.derivandi.api.processor.SimpleContext;
-import org.jetbrains.annotations.Nullable;
 
 import java.lang.annotation.ElementType;
 import java.util.*;
@@ -526,9 +525,16 @@ public interface D
    {
       /**
        * reruns the super class of this class. calling {@code getSuperClass())} on {@link Integer} will return {@link Number}.
-       * For {@link Object} null will be returned
        */
-      @Nullable Class getSuperClass();
+      Optional<Class> getSuperClass();
+
+      /**
+       * reruns the super class of this class. calling {@code getSuperClass())} on {@link Integer} will return {@link Number}.
+       */
+      default Class getSuperClassOrThrow()
+      {
+         return getSuperClass().orElseThrow();
+      }
 
       List<Class> getPermittedSubclasses();
 

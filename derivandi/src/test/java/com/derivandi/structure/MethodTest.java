@@ -66,7 +66,7 @@ class MethodTest
                      .process(context ->
                               {
                                  D.Class example = context.getClassOrThrow("MethodExample");
-                                 D.Class superClass = example.getSuperClass();
+                                 D.Class superClass = example.getSuperClassOrThrow();
                                  D.Method method = example.getMethods("toString").get(0);
                                  D.Method superMethod = superClass.getMethods("toString").get(0);
                                  D.Method otherMethod = superClass.getMethods("clone").get(0);

@@ -109,7 +109,7 @@ class ClassTest
                               {
                                  D.Class integer = context.getClassOrThrow("java.lang.Integer");
                                  D.Class number = context.getClassOrThrow("java.lang.Number");
-                                 assertEquals(integer.getSuperClass(), number);
+                                 assertEquals(integer.getSuperClassOrThrow(), number);
                               })
                      .run();
    }
@@ -120,7 +120,7 @@ class ClassTest
       processorTest().process(context ->
                               {
                                  D.Class object = context.getClassOrThrow("java.lang.Object");
-                                 assertNull(object.getSuperClass());
+                                 assertFalse(object.getSuperClass().isPresent());
                               })
                      .run();
    }

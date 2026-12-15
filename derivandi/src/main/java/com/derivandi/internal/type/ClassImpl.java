@@ -7,7 +7,6 @@ import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.class_.ClassGenericStep;
 import com.derivandi.api.processor.SimpleContext;
 import com.derivandi.internal.structure.PropertyFactory;
-import org.jetbrains.annotations.Nullable;
 
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;
@@ -20,7 +19,6 @@ import static com.derivandi.api.adapter.Adapters.adapt;
 import static com.derivandi.api.dsl.JavaDsl.class_;
 import static com.derivandi.api.dsl.JavaDsl.innerClass;
 import static java.util.Arrays.stream;
-import static java.util.Optional.ofNullable;
 
 public class ClassImpl
       extends DeclaredImpl
@@ -42,16 +40,15 @@ public class ClassImpl
       return adapt(getApi()).toTypes().isAssignable(getMirror(), adapt(type).toTypeMirror());
    }
 
-   @Nullable
    @Override
-   public D.Class getSuperClass()
+   public Optional<D.Class> getSuperClass()
    {
       TypeMirror superclass = getElement().getSuperclass();
       if (TypeKind.NONE.equals(superclass.getKind()))
       {
-         return null;
+         return Optional.empty();
       }
-      return (D.Class) adapt(getApi(), ((DeclaredType) superclass));
+      return Optional.of((D.Class) adapt(getApi(), ((DeclaredType) superclass)));
    }
 
    @Override
@@ -157,7 +154,7 @@ public class ClassImpl
                                         .genericDeclaration(getGenericDeclarations())
                                         .genericUsage(getGenericUsages());
 
-      return ofNullable(getSuperClass())
+      return getSuperClass()
             .map(extendsStep::extends_)
             .orElse(extendsStep)
             .implements_(getDirectInterfaces())

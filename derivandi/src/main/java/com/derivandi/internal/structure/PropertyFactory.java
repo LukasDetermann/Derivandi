@@ -78,9 +78,9 @@ public class PropertyFactory
       {
          return declared.getMethods();
       }
-      List<D.Class> superClasses = Stream.iterate((aClass),
+      List<D.Class> superClasses = Stream.iterate(aClass,
                                                   Objects::nonNull,
-                                                  D.Class::getSuperClass).collect(toList());
+                                                  aClass1 -> aClass1.getSuperClass().orElse(null)).collect(toList());
 
       Collections.reverse(superClasses);
 
