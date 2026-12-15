@@ -524,12 +524,12 @@ public interface D
                  ClassRenderable
    {
       /**
-       * reruns the super class of this class. calling {@code getSuperClass())} on {@link Integer} will return {@link Number}.
+       * returns the super class of this class. calling {@code getSuperClass())} on {@link Integer} will return {@link Number}.
        */
       Optional<Class> getSuperClass();
 
       /**
-       * reruns the super class of this class. calling {@code getSuperClass())} on {@link Integer} will return {@link Number}.
+       * returns the super class of this class. calling {@code getSuperClass())} on {@link Integer} will return {@link Number}.
        */
       default Class getSuperClassOrThrow()
       {
