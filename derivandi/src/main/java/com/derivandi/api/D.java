@@ -1231,6 +1231,7 @@ public interface D
       default List<Annotationable> getAnnotations()
       {
          return getDeclared().stream()
+                             .filter(Annotation.class::isInstance)
                              .map(Annotationable.class::cast)
                              .toList();
       }
