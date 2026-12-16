@@ -47,7 +47,7 @@ public interface JavaAnnotationable
                                   .anyMatch(annotation1 -> annotation1.getQualifiedName().equals(annotation));
    }
 
-   /// returns all direkt annotations
+   /// returns all direct annotations
    ///
    /// @see #getAnnotationUsages()
    List<JavaAnnotationUsage> getDirectAnnotationUsages();

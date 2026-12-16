@@ -5,7 +5,7 @@ import com.derivandi.api.dsl.annotation_value.AnnotationValueRenderable;
 import java.util.List;
 
 /// Lets say an Annotation has a List<String> as its value.
-/// That would be moddled as `D.AnnotationValue.Values<D.NestedAnnotationValue.StringValue>`
+/// That would be modeled as `JavaAnnotationValue.Values<JavaNestedAnnotationValue.StringValue>`
 /// The List has may have a default Value. The Strings do not.
 /// This Type represents the Strings.
 public sealed interface JavaNestedAnnotationValue
