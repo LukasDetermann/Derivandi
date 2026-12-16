@@ -1,6 +1,7 @@
 package com.derivandi.api.processor;
 
 import com.derivandi.internal.processor.ContextImpl;
+import com.derivandi.internal.processor.DiagnosticContextImpl;
 import com.derivandi.internal.processor.ProcessorBuilderImpl;
 import org.jetbrains.annotations.UnknownNullability;
 
@@ -92,7 +93,7 @@ public abstract class DerivandiProcessor
       {
          String processorName = getClass().isAnonymousClass() ? "anonymousProcessor" : getClass().getSimpleName();
          configuration.getDiagnosticHandler()
-                      .accept(context, new DiagnosticContext(context, processorName, processingRound++, start, Instant.now()));
+                      .accept(context, new DiagnosticContextImpl(context, processorName, processingRound++, start, Instant.now()));
       }
 
       //claiming annotations is kinda useless
