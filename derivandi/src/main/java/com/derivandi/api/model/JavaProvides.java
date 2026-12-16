@@ -9,7 +9,7 @@ import java.util.List;
  *
  * @see JavaUses
  */
-non-sealed public interface JavaProvides
+public non-sealed interface JavaProvides
       extends JavaDirective,
               ProvidesRenderable
 {

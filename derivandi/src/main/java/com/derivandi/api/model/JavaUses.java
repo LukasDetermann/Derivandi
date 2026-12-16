@@ -7,7 +7,7 @@ import com.derivandi.api.dsl.uses.UsesRenderable;
  *
  * @see JavaProvides
  */
-non-sealed public interface JavaUses
+public non-sealed interface JavaUses
       extends JavaDirective,
               UsesRenderable
 {

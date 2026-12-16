@@ -19,7 +19,7 @@ public class RenderingContextImpl
       implements RenderingContext
 {
    private final RenderingConfiguration configuration;
-   private ImportRenderingContextImpl importContext;
+   private final ImportRenderingContextImpl importContext;
    private final Deque<Object> surrounding;
    private String lineIndentation;
    private int indentationLevel;

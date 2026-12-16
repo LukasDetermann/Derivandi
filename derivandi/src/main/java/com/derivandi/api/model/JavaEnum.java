@@ -4,7 +4,7 @@ import com.derivandi.api.dsl.enum_.EnumRenderable;
 
 import java.util.List;
 
-non-sealed public interface JavaEnum
+public non-sealed interface JavaEnum
       extends JavaDeclared,
               JavaStaticModifiable,
               EnumRenderable

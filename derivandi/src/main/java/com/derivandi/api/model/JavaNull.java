@@ -1,4 +1,4 @@
 package com.derivandi.api.model;
 
-non-sealed public interface JavaNull
+public non-sealed interface JavaNull
       extends JavaType {}

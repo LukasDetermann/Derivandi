@@ -6,7 +6,7 @@ import com.derivandi.api.processor.SimpleContext;
 import java.util.Collection;
 import java.util.List;
 
-non-sealed public interface JavaRecord
+public non-sealed interface JavaRecord
       extends JavaDeclared,
               JavaStaticModifiable,
               JavaFinalModifiable,

@@ -1,4 +1,4 @@
 package com.derivandi.api.model;
 
-non-sealed public interface Javadouble
+public non-sealed interface Javadouble
       extends JavaPrimitive {}

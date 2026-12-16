@@ -64,7 +64,7 @@ public class PackageImpl implements JavaPackage
       return getElement().getEnclosedElements()
                          .stream()
                          .map(TypeElement.class::cast)
-                         .map(typeElement -> Adapters.<JavaDeclared>adapt(getApi(), typeElement))
+                         .map(typeElement -> Adapters.adapt(getApi(), typeElement))
                          .toList();
    }
 

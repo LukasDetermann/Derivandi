@@ -8,7 +8,7 @@ import java.util.Optional;
 /**
  * represents the generic parameter at a class, method, constructor etc.
  */
-non-sealed public interface JavaGeneric
+public non-sealed interface JavaGeneric
       extends JavaReferenceType,
               JavaAnnotationable,
               JavaNameable,

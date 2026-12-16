@@ -2,7 +2,7 @@ package com.derivandi.api.model;
 
 import java.util.Collection;
 
-sealed public interface JavaVariable
+public sealed interface JavaVariable
       extends JavaAnnotationable,
               JavaDocumented,
               JavaNameable,

@@ -5,7 +5,7 @@ import com.derivandi.api.dsl.annotation_value.AnnotationValueRenderable;
 import java.util.List;
 import java.util.Optional;
 
-sealed public interface JavaAnnotationValue
+public sealed interface JavaAnnotationValue
       extends AnnotationValueRenderable
 {
    Object getValue();

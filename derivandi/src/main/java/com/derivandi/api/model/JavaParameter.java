@@ -7,7 +7,7 @@ import java.util.List;
 /// Parameter of a method or constructor
 ///
 /// @see JavaExecutable#getParameters()
-non-sealed public interface JavaParameter
+public non-sealed interface JavaParameter
       extends JavaVariable,
               JavaFinalModifiable,
               ParameterRenderable

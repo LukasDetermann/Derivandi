@@ -1,4 +1,4 @@
 package com.derivandi.api.model;
 
-non-sealed public interface Javachar
+public non-sealed interface Javachar
       extends JavaPrimitive {}

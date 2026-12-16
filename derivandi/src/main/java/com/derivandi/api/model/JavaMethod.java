@@ -4,7 +4,7 @@ import com.derivandi.api.dsl.method.MethodRenderable;
 
 import java.lang.annotation.ElementType;
 
-non-sealed public interface JavaMethod
+public non-sealed interface JavaMethod
       extends JavaExecutable,
               JavaStaticModifiable,
               JavaDefaultModifiable,

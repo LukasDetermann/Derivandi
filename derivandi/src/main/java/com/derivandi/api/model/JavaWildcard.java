@@ -12,7 +12,7 @@ import java.util.Optional;
  *  List<? super Number>//@highlight substring="? super Number"
  * }
  */
-non-sealed public interface JavaWildcard
+public non-sealed interface JavaWildcard
       extends JavaType,
               JavaErasable
 {

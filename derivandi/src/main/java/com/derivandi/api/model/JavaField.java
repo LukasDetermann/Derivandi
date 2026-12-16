@@ -4,7 +4,7 @@ import com.derivandi.api.dsl.field.FieldRenderable;
 
 import java.util.Optional;
 
-non-sealed public interface JavaField
+public non-sealed interface JavaField
       extends JavaVariable,
               JavaAccessModifiable,
               JavaFinalModifiable,

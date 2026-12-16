@@ -9,7 +9,7 @@ import java.util.Set;
 /**
  * Anything that can be a file.
  */
-sealed public interface JavaDeclared
+public sealed interface JavaDeclared
       extends JavaReferenceType,
               JavaAnnotationable,
               JavaAccessModifiable,

@@ -1,4 +1,4 @@
 package com.derivandi.api.model;
 
-non-sealed public interface Javafloat
+public non-sealed interface Javafloat
       extends JavaPrimitive {}

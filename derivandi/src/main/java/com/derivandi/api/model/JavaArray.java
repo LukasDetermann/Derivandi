@@ -4,7 +4,7 @@ import com.derivandi.api.dsl.array.ArrayRenderable;
 
 import java.util.List;
 
-non-sealed public interface JavaArray
+public non-sealed interface JavaArray
       extends JavaErasable,
               JavaReferenceType,
               ArrayRenderable

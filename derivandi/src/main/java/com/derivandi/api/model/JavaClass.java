@@ -6,7 +6,7 @@ import com.derivandi.api.processor.SimpleContext;
 import java.util.List;
 import java.util.Optional;
 
-non-sealed public interface JavaClass
+public non-sealed interface JavaClass
       extends JavaDeclared,
               JavaAbstractModifiable,
               JavaStaticModifiable,

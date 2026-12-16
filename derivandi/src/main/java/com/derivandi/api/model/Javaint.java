@@ -1,4 +1,4 @@
 package com.derivandi.api.model;
 
-non-sealed public interface Javaint
+public non-sealed interface Javaint
       extends JavaPrimitive {}

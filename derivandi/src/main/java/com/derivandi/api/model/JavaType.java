@@ -2,7 +2,7 @@ package com.derivandi.api.model;
 
 import com.derivandi.api.dsl.TypeRenderable;
 
-sealed public interface JavaType
+public sealed interface JavaType
       extends TypeRenderable
       permits JavaNull,
               JavaVariableType,

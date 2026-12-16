@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * Allows reflection access to {@link #getPackage()} for {@link #getTargetModules()} or {@link #toAll()}
  */
-non-sealed public interface JavaOpens
+public non-sealed interface JavaOpens
       extends JavaDirective,
               OpensRenderable
 {

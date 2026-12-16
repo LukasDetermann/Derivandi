@@ -72,7 +72,7 @@ public class ClassImpl
    {
       return getMirror().getTypeArguments()
                         .stream()
-                        .map(typeMirror -> Adapters.<JavaType>adapt(getApi(), typeMirror))
+                        .map(typeMirror -> Adapters.adapt(getApi(), typeMirror))
                         .toList();
    }
 

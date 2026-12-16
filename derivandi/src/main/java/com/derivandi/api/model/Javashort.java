@@ -1,4 +1,4 @@
 package com.derivandi.api.model;
 
-non-sealed public interface Javashort
+public non-sealed interface Javashort
       extends JavaPrimitive {}

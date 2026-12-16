@@ -3,7 +3,7 @@ package com.derivandi.api.model;
 import java.util.List;
 import java.util.Optional;
 
-sealed public interface JavaExecutable
+public sealed interface JavaExecutable
       extends JavaAnnotationable,
               JavaNameable,
               JavaModifiable,

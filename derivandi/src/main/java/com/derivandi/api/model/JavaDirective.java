@@ -1,7 +1,7 @@
 package com.derivandi.api.model;
 
 /// Relation between modules
-sealed public interface JavaDirective
+public sealed interface JavaDirective
       permits JavaExports,
               JavaOpens,
               JavaProvides,

@@ -1,4 +1,4 @@
 package com.derivandi.api.model;
 
-non-sealed public interface Javaboolean
+public non-sealed interface Javaboolean
       extends JavaPrimitive {}

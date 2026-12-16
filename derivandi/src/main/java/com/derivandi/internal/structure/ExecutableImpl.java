@@ -52,7 +52,7 @@ public abstract class ExecutableImpl
    {
       return getMirror().getParameterTypes()
                         .stream()
-                        .map(typeMirror -> Adapters.<JavaType>adapt(getApi(), typeMirror))
+                        .map(typeMirror -> Adapters.adapt(getApi(), typeMirror))
                         .toList();
    }
 
@@ -80,7 +80,7 @@ public abstract class ExecutableImpl
    {
       return getMirror().getThrownTypes()
                         .stream()
-                        .map(typeMirror -> Adapters.<JavaClass>adapt(getApi(), typeMirror))
+                        .map(typeMirror -> Adapters.adapt(getApi(), typeMirror))
                         .map(JavaClass.class::cast)
                         .toList();
    }

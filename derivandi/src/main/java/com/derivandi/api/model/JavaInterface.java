@@ -5,7 +5,7 @@ import com.derivandi.api.processor.SimpleContext;
 
 import java.util.List;
 
-non-sealed public interface JavaInterface
+public non-sealed interface JavaInterface
       extends JavaDeclared,
               JavaAbstractModifiable,
               JavaStaticModifiable,

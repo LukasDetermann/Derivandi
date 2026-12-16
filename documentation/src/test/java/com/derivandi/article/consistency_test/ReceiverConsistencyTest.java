@@ -15,7 +15,7 @@ class ReceiverConsistencyTest
 void methodReceiver()
 {
    Executable method = Arrays.stream(MethodExample.class.getMethods())
-                             .filter(method1 -> method1.getName().equals("foo"))
+                             .filter(method1 -> "foo".equals(method1.getName()))
                              .findFirst()
                              .get();
 

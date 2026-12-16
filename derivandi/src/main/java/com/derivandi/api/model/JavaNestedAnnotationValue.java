@@ -8,7 +8,7 @@ import java.util.List;
 /// That would be moddled as `D.AnnotationValue.Values<D.NestedAnnotationValue.StringValue>`
 /// The List has may have a default Value. The Strings do not.
 /// This Type represents the Strings.
-sealed public interface JavaNestedAnnotationValue
+public sealed interface JavaNestedAnnotationValue
       extends AnnotationValueRenderable
 {
    Object getValue();

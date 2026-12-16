@@ -5,7 +5,7 @@ import com.derivandi.api.dsl.requires.RequiresRenderable;
 /**
  * Dependency on another Module
  */
-non-sealed public interface JavaRequires
+public non-sealed interface JavaRequires
       extends JavaDirective,
               RequiresRenderable
 {

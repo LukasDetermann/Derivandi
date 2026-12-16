@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * Exports a {@link #getPackage()} to {@link #getTargetModules()} or {@link #toAll()}
  */
-non-sealed public interface JavaExports
+public non-sealed interface JavaExports
       extends JavaDirective,
               ExportsRenderable
 {

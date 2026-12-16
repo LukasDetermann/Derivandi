@@ -1,4 +1,4 @@
 package com.derivandi.api.model;
 
-non-sealed public interface Javalong
+public non-sealed interface Javalong
       extends JavaPrimitive {}

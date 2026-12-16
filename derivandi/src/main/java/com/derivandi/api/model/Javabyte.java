@@ -1,4 +1,4 @@
 package com.derivandi.api.model;
 
-non-sealed public interface Javabyte
+public non-sealed interface Javabyte
       extends JavaPrimitive {}

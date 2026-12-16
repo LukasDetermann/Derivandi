@@ -1,4 +1,4 @@
 package com.derivandi.api.test;
 
-non-sealed public interface JavaClassFile
+public non-sealed interface JavaClassFile
       extends JavaFile {}

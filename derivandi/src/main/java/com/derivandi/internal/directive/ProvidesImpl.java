@@ -39,7 +39,7 @@ public class ProvidesImpl extends DirectiveImpl implements JavaProvides
    {
       return providesDirective.getImplementations()
                               .stream()
-                              .map(typeElement -> Adapters.<JavaDeclared>adapt(getApi(), typeElement))
+                              .map(typeElement -> Adapters.adapt(getApi(), typeElement))
                               .toList();
    }
 

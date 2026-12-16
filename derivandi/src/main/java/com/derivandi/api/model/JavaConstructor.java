@@ -2,7 +2,7 @@ package com.derivandi.api.model;
 
 import com.derivandi.api.dsl.constructor.ConstructorRenderable;
 
-non-sealed public interface JavaConstructor
+public non-sealed interface JavaConstructor
       extends JavaExecutable,
               JavaAccessModifiable,
               ConstructorRenderable
