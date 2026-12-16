@@ -51,7 +51,7 @@ public class FieldImpl extends VariableImpl implements JavaField
       {
          return initializationStep.renderDeclaration(renderingContext);
       }
-      return initializationStep.initializer(getConstantValueOrThrow().toString())
+      return initializationStep.initializer(getConstantValue().orElseThrow().toString())
                                .renderDeclaration(renderingContext);
    }
 

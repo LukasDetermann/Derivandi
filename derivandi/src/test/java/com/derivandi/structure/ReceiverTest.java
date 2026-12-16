@@ -22,10 +22,10 @@ class ReceiverTest
                                                                 """)
                      .process(context ->
                               {
-                                 JavaClass outer = context.getClassOrThrow("ReceiverExample");
-                                 JavaClass inner = context.getClassOrThrow("ReceiverExample.Inner");
+                                 JavaClass outer = context.getClass("ReceiverExample").orElseThrow();
+                                 JavaClass inner = context.getClass("ReceiverExample.Inner").orElseThrow();
                                  JavaConstructor cConstructor = inner.getConstructors().get(0);
-                                 JavaReceiver cReceiver = cConstructor.getReceiverOrThrow();
+                                 JavaReceiver cReceiver = cConstructor.getReceiver().orElseThrow();
 
                                  assertEquals(outer, cReceiver.getType());
                               })
@@ -46,16 +46,16 @@ class ReceiverTest
                                                                 """)
                      .process(context ->
                               {
-                                 JavaClass outer = context.getClassOrThrow("ReceiverExample");
-                                 JavaClass inner = context.getClassOrThrow("ReceiverExample.Inner");
+                                 JavaClass outer = context.getClass("ReceiverExample").orElseThrow();
+                                 JavaClass inner = context.getClass("ReceiverExample.Inner").orElseThrow();
                                  JavaConstructor cConstructor = inner.getConstructors().get(0);
-                                 JavaReceiver cReceiver = cConstructor.getReceiverOrThrow();
+                                 JavaReceiver cReceiver = cConstructor.getReceiver().orElseThrow();
 
                                  assertEquals(outer, cReceiver.getType());
 
                                  List<JavaAnnotationUsage> usages = cReceiver.getAnnotationUsages();
                                  assertEquals(1, usages.size());
-                                 JavaAnnotationValue annotationValue = usages.get(0).getValueOrThrow("value");
+                                 JavaAnnotationValue annotationValue = usages.get(0).getValue("value").orElseThrow();
                                  assertEquals(2, annotationValue.getValue());
                               })
                      .run();

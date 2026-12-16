@@ -19,9 +19,9 @@ class AnnotationTest
    {
       processorTest().process(context ->
                               {
-                                 JavaAnnotation overwrite = context.getAnnotationOrThrow("java.lang.Override");
-                                 JavaInterface annotation = context.getInterfaceOrThrow("java.lang.annotation.Annotation");
-                                 JavaClass number = context.getClassOrThrow("java.lang.Number");
+                                 JavaAnnotation overwrite = context.getAnnotation("java.lang.Override").orElseThrow();
+                                 JavaInterface annotation = context.getInterface("java.lang.annotation.Annotation").orElseThrow();
+                                 JavaClass number = context.getClass("java.lang.Number").orElseThrow();
 
                                  assertTrue(overwrite.isSubtypeOf(annotation));
                                  assertTrue(overwrite.isSubtypeOf(overwrite));
@@ -40,10 +40,10 @@ class AnnotationTest
                                                                        """)
                      .process(context ->
                               {
-                                 List<JavaDeclared> expected = List.of(context.getClassOrThrow("java.lang.Object"),
-                                                                       context.getInterfaceOrThrow("java.lang.annotation.Annotation"));
+                                 List<JavaDeclared> expected = List.of(context.getClass("java.lang.Object").orElseThrow(),
+                                                                       context.getInterface("java.lang.annotation.Annotation").orElseThrow());
 
-                                 JavaAnnotation annotation = context.getAnnotationOrThrow("DirektSuperTypeExample.AnnotationNoParent");
+                                 JavaAnnotation annotation = context.getAnnotation("DirektSuperTypeExample.AnnotationNoParent").orElseThrow();
                                  assertEquals(expected, annotation.getDirectSuperTypes());
                               })
                      .run();
@@ -59,10 +59,10 @@ class AnnotationTest
                                                                        """)
                      .process(context ->
                               {
-                                 Set<JavaDeclared> expected = Set.of(context.getClassOrThrow("java.lang.Object"),
-                                                                     context.getInterfaceOrThrow("java.lang.annotation.Annotation"));
+                                 Set<JavaDeclared> expected = Set.of(context.getClass("java.lang.Object").orElseThrow(),
+                                                                     context.getInterface("java.lang.annotation.Annotation").orElseThrow());
 
-                                 JavaAnnotation annotation = context.getAnnotationOrThrow("DirektSuperTypeExample.AnnotationNoParent");
+                                 JavaAnnotation annotation = context.getAnnotation("DirektSuperTypeExample.AnnotationNoParent").orElseThrow();
                                  assertEquals(expected, annotation.getSuperTypes());
                               })
                      .run();
@@ -78,9 +78,9 @@ class AnnotationTest
                                                       """)
                      .process(context ->
                               {
-                                 JavaDeclared inner = context.getDeclaredOrThrow("Outer.Inner");
+                                 JavaDeclared inner = context.getDeclared("Outer.Inner").orElseThrow();
                                  JavaDeclared outer = inner.getSurrounding().orElseThrow();
-                                 assertEquals(context.getDeclaredOrThrow("Outer"), outer);
+                                 assertEquals(context.getDeclared("Outer").orElseThrow(), outer);
                               })
                      .run();
    }

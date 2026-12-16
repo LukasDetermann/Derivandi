@@ -24,8 +24,8 @@ abstract class VariableTest
                                                                  """)
                      .process(context ->
                               {
-                                 JavaClass string = context.getClassOrThrow("java.lang.String");
-                                 JavaClass example = context.getClassOrThrow("ParameterExample");
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaClass example = context.getClass("ParameterExample").orElseThrow();
                                  JavaConstructor constructor = example.getConstructors().get(0);
                                  JavaParameter parameter = constructor.getParameters().get(0);
                                  assertTrue(parameter.isSubtypeOf(string));
@@ -39,8 +39,8 @@ abstract class VariableTest
       processorTest().withCodeToCompile("FieldExample.java", "public class FieldExample{public static final int ID = 2;}")
                      .process(context ->
                               {
-                                 JavaClass integer = context.getClassOrThrow("java.lang.Integer");
-                                 JavaClass example = context.getClassOrThrow("FieldExample");
+                                 JavaClass integer = context.getClass("java.lang.Integer").orElseThrow();
+                                 JavaClass example = context.getClass("FieldExample").orElseThrow();
                                  JavaField field = example.getFields().get(0);
                                  assertTrue(field.isAssignableFrom(integer));
                               })

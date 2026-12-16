@@ -62,8 +62,8 @@ public class TypesafeUsageGenerator
                             //noinspection unchecked
                             return context.getAnnotatedWith(annotation)
                                           .stream()
-                                          .map(annotation1 -> annotation1.getFirstUsageOfOrThrow(annotation))
-                                          .map(annotationUsage -> annotationUsage.getValueOrThrow("value"))
+                                          .map(annotation1 -> annotation1.getFirstUsageOf(annotation).orElseThrow())
+                                          .map(annotationUsage -> annotationUsage.getValue("value").orElseThrow())
                                           .map(annotationValue -> ((JavaAnnotationValue.Values<JavaAnnotationValue.TypeValue>) annotationValue))
                                           .map(JavaAnnotationValue.Values::getValue)
                                           .flatMap(Collection::stream)
@@ -155,7 +155,7 @@ public class TypesafeUsageGenerator
       VariableTypeRenderable accessorType = createAccessorType(method.getResultType());
       if (method.getResultType() instanceof JavaArray array)
       {
-         String start = "return (List) ((D.AnnotationValue.Values<?>) %s.getValueOrThrow(\"%s\")).getValue().stream()".formatted(fieldName, method.getName());
+         String start = "return (List) ((D.AnnotationValue.Values<?>) %s.getValue(\"%s\").orElseThrow()).getValue().stream()".formatted(fieldName, method.getName());
          return method().public_().resultType(accessorType)
                         .name(method.getName())
                         .body(start + listType(array.getComponentType()) + ".toList();");
@@ -165,13 +165,13 @@ public class TypesafeUsageGenerator
          return method().public_().resultType(accessorType)
                         .name(method.getName())
                         .body("""
-                              D.EnumConstant enumConstant = (D.EnumConstant) %s.getValueOrThrow("%s").getValue();
+                              D.EnumConstant enumConstant = (D.EnumConstant) %s.getValue("%s").orElseThrow().getValue();
                               return Enum.valueOf((Class<%s>) resolveEnumName(enumConstant), enumConstant.getName());
                               """.formatted(fieldName, method.getName(), enumConstant.getSurrounding().getName()));
       }
       return method().public_().resultType(accessorType)
                      .name(method.getName())
-                     .body("return (%s) %s.getValueOrThrow(\"%s\").getValue();"
+                     .body("return (%s) %s.getValue(\"%s\").orElseThrow().getValue();"
                                  .formatted(accessorType.renderType(createRenderingContext()), fieldName, method.getName()));
    }
 
@@ -227,7 +227,7 @@ public class TypesafeUsageGenerator
 
       return method().public_().resultType(accessorType)
                      .name(method.getName() + "Value")
-                     .body("return (%s) %s.getValueOrThrow(\"%s\");"
+                     .body("return (%s) %s.getValue(\"%s\").orElseThrow();"
                                  .formatted(accessorType.renderSimpleName(createRenderingContext()), fieldName, method.getName()));
    }
 

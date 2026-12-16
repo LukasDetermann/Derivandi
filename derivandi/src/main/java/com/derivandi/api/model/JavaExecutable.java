@@ -28,11 +28,6 @@ public sealed interface JavaExecutable
       return getParameters().stream().filter(parameter -> parameter.getName().equals(name)).findAny();
    }
 
-   default JavaParameter getParameterOrThrow(String name)
-   {
-      return getParameter(name).orElseThrow();
-   }
-
    List<JavaType> getParameterTypes();
 
    List<JavaClass> getThrows();
@@ -71,13 +66,4 @@ public sealed interface JavaExecutable
     * {@snippet class = "com.derivandi.javadoc.ReceiverUsageTest" region = "ReceiverUsageTest.method"}
     */
    Optional<JavaReceiver> getReceiver();
-
-   /**
-    * The receiver represents the instance the method is called on. This language feature is barely used, it makes it possible to annotate "this".
-    * {@snippet class = "com.derivandi.javadoc.ReceiverUsageTest" region = "ReceiverUsageTest.method"}
-    */
-   default JavaReceiver getReceiverOrThrow()
-   {
-      return getReceiver().orElseThrow();
-   }
 }

@@ -26,11 +26,6 @@ public interface JavaPackage
 
    Optional<JavaDeclared> getDeclared(String qualifiedName);
 
-   default JavaDeclared getDeclaredOrThrow(String qualifiedName)
-   {
-      return getDeclared(qualifiedName).orElseThrow();
-   }
-
    default List<JavaAnnotation> getAnnotations()
    {
       return getDeclared().stream()
@@ -42,11 +37,6 @@ public interface JavaPackage
    default Optional<JavaAnnotation> getAnnotation(String qualifiedName)
    {
       return getDeclared(qualifiedName).map(JavaAnnotation.class::cast);
-   }
-
-   default JavaAnnotation getAnnotationOrThrow(String qualifiedName)
-   {
-      return ((JavaAnnotation) getDeclaredOrThrow(qualifiedName));
    }
 
    default List<JavaClass> getClasses()
@@ -62,11 +52,6 @@ public interface JavaPackage
       return getDeclared(qualifiedName).map(JavaClass.class::cast);
    }
 
-   default JavaClass getClassOrThrow(String qualifiedName)
-   {
-      return ((JavaClass) getDeclaredOrThrow(qualifiedName));
-   }
-
    default List<JavaEnum> getEnums()
    {
       return getDeclared().stream()
@@ -78,11 +63,6 @@ public interface JavaPackage
    default Optional<JavaEnum> getEnum(String qualifiedName)
    {
       return getDeclared(qualifiedName).map(JavaEnum.class::cast);
-   }
-
-   default JavaEnum getEnumOrThrow(String qualifiedName)
-   {
-      return ((JavaEnum) getDeclaredOrThrow(qualifiedName));
    }
 
    default List<JavaInterface> getInterfaces()
@@ -98,11 +78,6 @@ public interface JavaPackage
       return getDeclared(qualifiedName).map(JavaInterface.class::cast);
    }
 
-   default JavaInterface getInterfaceOrThrow(String qualifiedName)
-   {
-      return ((JavaInterface) getDeclaredOrThrow(qualifiedName));
-   }
-
    default List<JavaRecord> getRecords()
    {
       return getDeclared().stream()
@@ -114,10 +89,5 @@ public interface JavaPackage
    default Optional<JavaRecord> getRecord(String qualifiedName)
    {
       return getDeclared(qualifiedName).map(JavaRecord.class::cast);
-   }
-
-   default JavaRecord getRecordOrThrow(String qualifiedName)
-   {
-      return ((JavaRecord) getDeclaredOrThrow(qualifiedName));
    }
 }

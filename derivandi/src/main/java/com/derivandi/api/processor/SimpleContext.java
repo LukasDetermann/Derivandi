@@ -23,7 +23,7 @@ import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
  *
  * <ul>
  *    <li>get anything that is annotated {@link #getAnnotatedWith(String)}</li>
- *    <li>get already compiled sources {@link #getDeclaredOrThrow(String)} for example</li>
+ *    <li>get already compiled sources {@link #getDeclared(String)} for example</li>
  *    <li>get constants {@link #getConstants()}</li>
  *    <li>log using {@link #logAndRaiseError(String)} or log at {@link #logAndRaiseErrorAt(JavaAnnotationable, String)}</li>
  * </ul>
@@ -408,11 +408,6 @@ public interface SimpleContext
 
    Optional<JavaDeclared> getDeclared(String qualifiedName);
 
-   default JavaDeclared getDeclaredOrThrow(String qualifiedName)
-   {
-      return getDeclared(qualifiedName).orElseThrow();
-   }
-
    default List<JavaAnnotation> getAnnotations()
    {
       return getDeclared().stream()
@@ -424,11 +419,6 @@ public interface SimpleContext
    default Optional<JavaAnnotation> getAnnotation(String qualifiedName)
    {
       return getDeclared(qualifiedName).map(JavaAnnotation.class::cast);
-   }
-
-   default JavaAnnotation getAnnotationOrThrow(String qualifiedName)
-   {
-      return ((JavaAnnotation) getDeclaredOrThrow(qualifiedName));
    }
 
    default List<JavaClass> getClasses()
@@ -444,11 +434,6 @@ public interface SimpleContext
       return getDeclared(qualifiedName).map(JavaClass.class::cast);
    }
 
-   default JavaClass getClassOrThrow(String qualifiedName)
-   {
-      return ((JavaClass) getDeclaredOrThrow(qualifiedName));
-   }
-
    default List<JavaEnum> getEnums()
    {
       return getDeclared().stream()
@@ -460,11 +445,6 @@ public interface SimpleContext
    default Optional<JavaEnum> getEnum(String qualifiedName)
    {
       return getDeclared(qualifiedName).map(JavaEnum.class::cast);
-   }
-
-   default JavaEnum getEnumOrThrow(String qualifiedName)
-   {
-      return ((JavaEnum) getDeclaredOrThrow(qualifiedName));
    }
 
    default List<JavaInterface> getInterfaces()
@@ -480,11 +460,6 @@ public interface SimpleContext
       return getDeclared(qualifiedName).map(JavaInterface.class::cast);
    }
 
-   default JavaInterface getInterfaceOrThrow(String qualifiedName)
-   {
-      return ((JavaInterface) getDeclaredOrThrow(qualifiedName));
-   }
-
    default List<JavaRecord> getRecords()
    {
       return getDeclared().stream()
@@ -498,16 +473,9 @@ public interface SimpleContext
       return getDeclared(qualifiedName).map(JavaRecord.class::cast);
    }
 
-   default JavaRecord getRecordOrThrow(String qualifiedName)
-   {
-      return ((JavaRecord) getDeclaredOrThrow(qualifiedName));
-   }
-
    List<JavaModule> getModules();
 
    Optional<JavaModule> getModule(String name);
-
-   JavaModule getModuleOrThrow(String name);
 
    /**
     * a package is unique per module. With multiple modules there can be multiple packages with the same name
@@ -518,11 +486,7 @@ public interface SimpleContext
 
    Optional<JavaPackage> getPackage(String qualifiedModuleName, String qualifiedPackageName);
 
-   JavaPackage getPackageOrThrow(String qualifiedModuleName, String qualifiedPackageName);
-
    Optional<JavaPackage> getPackage(JavaModule module, String qualifiedPackageName);
-
-   JavaPackage getPackageOrThrow(JavaModule module, String qualifiedPackageName);
 
    Constants getConstants();
 }

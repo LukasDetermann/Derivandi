@@ -21,7 +21,7 @@ class PropertyTest
                                                 }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Pojo");
+                                 JavaClass cClass = context.getClass("Pojo").orElseThrow();
                                  List<JavaBeanProperty> properties = cClass.getProperties();
 
                                  assertEquals(2, properties.size());
@@ -31,11 +31,11 @@ class PropertyTest
                                  assertTrue(properties.get(1).isMutable());
                                  JavaNameable type = ((JavaNameable) properties.get(1).getType());
                                  assertEquals("Long", type.getName());
-                                 JavaField field = properties.get(1).getFieldOrThrow();
+                                 JavaField field = properties.get(1).getField().orElseThrow();
                                  assertEquals("id", field.getName());
                                  JavaMethod getter = properties.get(1).getGetter();
                                  assertEquals("getId", getter.getName());
-                                 JavaMethod setter = properties.get(1).getSetterOrThrow();
+                                 JavaMethod setter = properties.get(1).getSetter().orElseThrow();
                                  assertEquals("setId", setter.getName());
                               })
                      .run();
@@ -51,7 +51,7 @@ class PropertyTest
                                                 }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Pojo");
+                                 JavaClass cClass = context.getClass("Pojo").orElseThrow();
                                  List<JavaBeanProperty> properties = cClass.getProperties();
 
                                  assertEquals(2, properties.size());
@@ -80,7 +80,7 @@ class PropertyTest
                                                 }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Pojo");
+                                 JavaClass cClass = context.getClass("Pojo").orElseThrow();
                                  List<JavaBeanProperty> properties = cClass.getProperties();
 
                                  assertEquals(2, properties.size());
@@ -90,11 +90,11 @@ class PropertyTest
                                  assertTrue(properties.get(1).isMutable());
                                  JavaNameable type = ((JavaNameable) properties.get(1).getType());
                                  assertEquals("List", type.getName());
-                                 JavaField field = properties.get(1).getFieldOrThrow();
+                                 JavaField field = properties.get(1).getField().orElseThrow();
                                  assertEquals("values", field.getName());
                                  JavaMethod getter = properties.get(1).getGetter();
                                  assertEquals("getValues", getter.getName());
-                                 JavaMethod setter = properties.get(1).getSetterOrThrow();
+                                 JavaMethod setter = properties.get(1).getSetter().orElseThrow();
                                  assertEquals("setValues", setter.getName());
                               })
                      .run();
@@ -111,7 +111,7 @@ class PropertyTest
                                                 }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Pojo");
+                                 JavaClass cClass = context.getClass("Pojo").orElseThrow();
                                  List<JavaBeanProperty> properties = cClass.getProperties();
 
                                  assertEquals(2, properties.size());
@@ -121,11 +121,11 @@ class PropertyTest
                                  assertTrue(properties.get(1).isMutable());
                                  JavaNameable type = ((JavaNameable) properties.get(1).getType());
                                  assertEquals("String", type.getName());
-                                 JavaField field = properties.get(1).getFieldOrThrow();
+                                 JavaField field = properties.get(1).getField().orElseThrow();
                                  assertEquals("sTrangeCase", field.getName());
                                  JavaMethod getter = properties.get(1).getGetter();
                                  assertEquals("getsTrangeCase", getter.getName());
-                                 JavaMethod setter = properties.get(1).getSetterOrThrow();
+                                 JavaMethod setter = properties.get(1).getSetter().orElseThrow();
                                  assertEquals("setsTrangeCase", setter.getName());
                               })
                      .run();
@@ -142,7 +142,7 @@ class PropertyTest
                                                 }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Pojo");
+                                 JavaClass cClass = context.getClass("Pojo").orElseThrow();
                                  List<JavaBeanProperty> properties = cClass.getProperties();
 
                                  assertEquals(2, properties.size());
@@ -152,11 +152,11 @@ class PropertyTest
                                  assertTrue(properties.get(1).isMutable());
                                  JavaNameable type = ((JavaNameable) properties.get(1).getType());
                                  assertEquals("String", type.getName());
-                                 JavaField field = properties.get(1).getFieldOrThrow();
+                                 JavaField field = properties.get(1).getField().orElseThrow();
                                  assertEquals("NOT_A_CONSTANT", field.getName());
                                  JavaMethod getter = properties.get(1).getGetter();
                                  assertEquals("getNOT_A_CONSTANT", getter.getName());
-                                 JavaMethod setter = properties.get(1).getSetterOrThrow();
+                                 JavaMethod setter = properties.get(1).getSetter().orElseThrow();
                                  assertEquals("setNOT_A_CONSTANT", setter.getName());
                               })
                      .run();
@@ -171,7 +171,7 @@ class PropertyTest
                                                 }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Pojo");
+                                 JavaClass cClass = context.getClass("Pojo").orElseThrow();
                                  List<JavaBeanProperty> properties = cClass.getProperties();
 
                                  assertEquals(1, properties.size());
@@ -187,7 +187,7 @@ class PropertyTest
                      .withCodeToCompile("Child", "abstract class Child extends Parent{public abstract Long getId();}")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Child");
+                                 JavaClass cClass = context.getClass("Child").orElseThrow();
                                  List<JavaBeanProperty> properties = cClass.getProperties();
 
                                  assertEquals(2, properties.size());
@@ -212,13 +212,13 @@ class PropertyTest
                                                 }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Pojo");
+                                 JavaClass cClass = context.getClass("Pojo").orElseThrow();
                                  List<JavaBeanProperty> properties = cClass.getProperties();
 
                                  assertEquals(2, properties.size());
                                  assertEquals("class", properties.get(0).getName());
                                  assertEquals("flag", properties.get(1).getName());
-                                 JavaField field = properties.get(1).getFieldOrThrow();
+                                 JavaField field = properties.get(1).getField().orElseThrow();
                                  assertEquals("flag", field.getName());
                                  JavaQualifiedNameable fieldType = (JavaQualifiedNameable) field.getType();
                                  assertEquals("java.lang.Boolean", fieldType.getQualifiedName());

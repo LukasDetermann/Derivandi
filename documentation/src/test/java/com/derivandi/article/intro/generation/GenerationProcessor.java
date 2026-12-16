@@ -26,8 +26,8 @@ public class GenerationProcessor extends DerivandiProcessor {
    }
 
    private static void process(SimpleContext context) {
-      JavaAnnotation proxyAnnotation = context.getAnnotationOrThrow(Proxy.class.getName());
-      JavaAnnotation delegateAnnotation = context.getAnnotationOrThrow(Delegate.class.getName());
+      JavaAnnotation proxyAnnotation = context.getAnnotation(Proxy.class.getName()).orElseThrow();
+      JavaAnnotation delegateAnnotation = context.getAnnotation(Delegate.class.getName()).orElseThrow();
 
       for (JavaClass annotated : context.getClassesAnnotatedWith(proxyAnnotation)) {
          JavaDeclared delegate = getValid(context, annotated, delegateAnnotation);

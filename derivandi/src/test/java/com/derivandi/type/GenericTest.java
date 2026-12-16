@@ -16,8 +16,8 @@ class GenericTest
                                         "public class GenericsExample<T extends Number>{}")
                      .process(context ->
                               {
-                                 JavaClass number = context.getClassOrThrow("java.lang.Number");
-                                 JavaClass genericsExample = context.getClassOrThrow("GenericsExample");
+                                 JavaClass number = context.getClass("java.lang.Number").orElseThrow();
+                                 JavaClass genericsExample = context.getClass("GenericsExample").orElseThrow();
                                  JavaGeneric generic = (JavaGeneric) genericsExample.getGenericUsages().get(0);
                                  assertEquals(number, generic.getBound());
                               })
@@ -31,7 +31,7 @@ class GenericTest
                                         "public class GenericsExample<T extends Number>{}")
                      .process(context ->
                               {
-                                 JavaClass genericsExample = context.getClassOrThrow("GenericsExample");
+                                 JavaClass genericsExample = context.getClass("GenericsExample").orElseThrow();
                                  JavaGeneric generic = (JavaGeneric) genericsExample.getGenericUsages().get(0);
                                  assertEquals(genericsExample, generic.getEnclosing());
                               })

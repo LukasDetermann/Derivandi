@@ -118,7 +118,8 @@ public class ClassImpl
    public JavaClass withGenerics(String... qualifiedGenerics)
    {
       return withGenerics(stream(qualifiedGenerics)
-                                .map(name -> getApi().getDeclaredOrThrow(name))
+                                .map(name -> getApi().getDeclared(name))
+                                .map(Optional::orElseThrow)
                                 .toArray(JavaType[]::new));
    }
 

@@ -51,11 +51,6 @@ public interface JavaBeanProperty
    Optional<JavaField> getField();
 
    /**
-    * @see #getField()
-    */
-   JavaField getFieldOrThrow();
-
-   /**
     * 2 possible types of getters
     * <ul>
     * <li>return type boolean, name prefix "is" and no parameters</li>
@@ -72,11 +67,6 @@ public interface JavaBeanProperty
     * @see #getGetter()
     */
    Optional<JavaMethod> getSetter();
-
-   /**
-    * @see #getSetter()
-    */
-   JavaMethod getSetterOrThrow();
 
    /**
     * has a {@link #getSetter()}

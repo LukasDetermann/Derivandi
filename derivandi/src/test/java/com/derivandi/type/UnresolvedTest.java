@@ -19,7 +19,7 @@ class UnresolvedTest
       processorTest().withCodeToCompile("HasMissingClass.java", "public class HasMissingClass {Missing field;}")
                      .process(context ->
                               {
-                                 JavaClass hasMissingClass = context.getClassOrThrow("HasMissingClass");
+                                 JavaClass hasMissingClass = context.getClass("HasMissingClass").orElseThrow();
                                  JavaField field = hasMissingClass.getFields().getFirst();
                                  JavaVariableType fieldType = field.getType();
 

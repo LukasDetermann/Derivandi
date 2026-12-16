@@ -23,7 +23,7 @@ It is possible to query the code model from modules down to method parameters.
 
 [%linenums,java]
 ----
-D.Class string = context.getClassOrThrow("java.lang.String");
+D.Class string = context.getClass("java.lang.String").orElseThrow();
 for (D.Property property : string.getProperties()) {
    D.Method getter = property.getGetter();
    for (D.Parameter parameter : getter.getParameters()) {
@@ -76,7 +76,7 @@ It is possible to log with a reference to a specific place in the code.
 ----
 context.logAndRaiseError("broken");
 
-D.Class string = context.getClassOrThrow("java.lang.String");
+D.Class string = context.getClass("java.lang.String").orElseThrow();
 context.logWarningAt(string, "let me warn you about Strings!");
 
 context.logInfo("i was here");

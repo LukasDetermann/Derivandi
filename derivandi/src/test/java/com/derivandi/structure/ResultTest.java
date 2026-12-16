@@ -20,8 +20,8 @@ class ResultTest
                                                               """)
                      .process(context ->
                               {
-                                 JavaClass integer = context.getClassOrThrow("java.lang.Integer");
-                                 JavaClass returnExample = context.getClassOrThrow("ReturnExample");
+                                 JavaClass integer = context.getClass("java.lang.Integer").orElseThrow();
+                                 JavaClass returnExample = context.getClass("ReturnExample").orElseThrow();
                                  JavaMethod method = returnExample.getMethods().get(0);
                                  JavaResult cReturn = method.getResult();
 
@@ -42,13 +42,13 @@ class ResultTest
                                                               """)
                      .process(context ->
                               {
-                                 JavaClass returnExample = context.getClassOrThrow("ReturnExample");
+                                 JavaClass returnExample = context.getClass("ReturnExample").orElseThrow();
                                  JavaMethod method = returnExample.getMethods().get(0);
                                  JavaResult cReturn = method.getResult();
 
                                  List<JavaAnnotationUsage> usages = cReturn.getAnnotationUsages();
                                  assertEquals(1, usages.size());
-                                 JavaAnnotationValue annotationValue = usages.get(0).getValueOrThrow("value");
+                                 JavaAnnotationValue annotationValue = usages.get(0).getValue("value").orElseThrow();
                                  assertEquals(2, annotationValue.getValue());
                               })
                      .run();

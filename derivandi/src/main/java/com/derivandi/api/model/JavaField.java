@@ -17,11 +17,5 @@ public non-sealed interface JavaField
    /// String or primitive value of final fields no enums
    Optional<Object> getConstantValue();
 
-   /// String or primitive value of final fields no enums
-   default Object getConstantValueOrThrow()
-   {
-      return getConstantValue().orElseThrow();
-   }
-
    JavaDeclared getSurrounding();
 }

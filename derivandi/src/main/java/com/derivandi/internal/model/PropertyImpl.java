@@ -51,12 +51,6 @@ public class PropertyImpl
    }
 
    @Override
-   public JavaField getFieldOrThrow()
-   {
-      return getField().orElseThrow();
-   }
-
-   @Override
    public JavaMethod getGetter()
    {
       return getter;
@@ -66,12 +60,6 @@ public class PropertyImpl
    public Optional<JavaMethod> getSetter()
    {
       return ofNullable(setter);
-   }
-
-   @Override
-   public JavaMethod getSetterOrThrow()
-   {
-      return getSetter().orElseThrow();
    }
 
    @Override

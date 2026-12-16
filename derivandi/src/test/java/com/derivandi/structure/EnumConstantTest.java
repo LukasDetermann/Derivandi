@@ -15,8 +15,8 @@ class EnumConstantTest
    {
       processorTest().process(context ->
                               {
-                                 JavaEnum retentionPolicy = context.getEnumOrThrow("java.lang.annotation.RetentionPolicy");
-                                 JavaEnumConstant source = retentionPolicy.getEnumConstantOrThrow("SOURCE");
+                                 JavaEnum retentionPolicy = context.getEnum("java.lang.annotation.RetentionPolicy").orElseThrow();
+                                 JavaEnumConstant source = retentionPolicy.getEnumConstant("SOURCE").orElseThrow();
                                  Assertions.assertEquals(retentionPolicy, source.getSurrounding());
                               })
                      .run();
@@ -27,11 +27,11 @@ class EnumConstantTest
    {
       processorTest().process(context ->
                               {
-                                 JavaAnnotation retention = context.getAnnotationOrThrow("java.lang.annotation.Retention");
-                                 JavaAnnotationUsage retentionUsage = retention.getFirstUsageOfOrThrow(retention);
+                                 JavaAnnotation retention = context.getAnnotation("java.lang.annotation.Retention").orElseThrow();
+                                 JavaAnnotationUsage retentionUsage = retention.getFirstUsageOf(retention).orElseThrow();
                                  RetentionPolicy value = Enum.valueOf(RetentionPolicy.class,
                                                                       ((JavaNestedAnnotationValue.EnumValue) retentionUsage
-                                                                            .getValueOrThrow("value")).getValue().getName());
+                                                                            .getValue("value").orElseThrow()).getValue().getName());
 
                                  Assertions.assertEquals(RetentionPolicy.RUNTIME, value);
                               })
@@ -55,10 +55,10 @@ class EnumConstantTest
                                                              }""")
                      .process(context ->
                               {
-                                 JavaAnnotation retention = context.getAnnotationOrThrow("MyAnnotation");
-                                 JavaAnnotationUsage retentionUsage = retention.getFirstUsageOfOrThrow(retention);
+                                 JavaAnnotation retention = context.getAnnotation("MyAnnotation").orElseThrow();
+                                 JavaAnnotationUsage retentionUsage = retention.getFirstUsageOf(retention).orElseThrow();
                                  JavaEnumConstant
-                                       value = ((JavaNestedAnnotationValue.EnumValue) retentionUsage.getValueOrThrow("value")).getValue();
+                                       value = ((JavaNestedAnnotationValue.EnumValue) retentionUsage.getValue("value").orElseThrow()).getValue();
 
                                  Assertions.assertEquals("A", value.getName());
                               })

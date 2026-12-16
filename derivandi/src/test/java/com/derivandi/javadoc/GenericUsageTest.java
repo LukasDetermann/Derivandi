@@ -17,9 +17,9 @@ public class GenericUsageTest
       processorTest().process(context ->
                               {
                                  //@start region="GenericUsage.isSubtypeOf"
-                                 JavaInterface interfaceToTest = context.getInterfaceOrThrow("java.util.List");
+                                 JavaInterface interfaceToTest = context.getInterface("java.util.List").orElseThrow();
                                  JavaInterface erasure = interfaceToTest.erasure();
-                                 JavaInterface erasedCollection = context.getInterfaceOrThrow("java.util.Collection").erasure();
+                                 JavaInterface erasedCollection = context.getInterface("java.util.Collection").orElseThrow().erasure();
                                  Assertions.assertTrue(erasure.isSubtypeOf(erasedCollection));//@highlight substring="isSubtypeOf"
                                  //@end
                               })

@@ -15,15 +15,15 @@ class ArrayTest
    {
       processorTest().process(context ->
                               {
-                                 JavaClass string = context.getClassOrThrow("java.lang.String");
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
                                  JavaArray stringArray1 = string.asArray();
                                  JavaArray stringArray2 = string.asArray();
 
                                  assertTrue(stringArray1.isSubtypeOf(stringArray2));
 
-                                 JavaInterface collection = context.getInterfaceOrThrow("java.util.Collection");
+                                 JavaInterface collection = context.getInterface("java.util.Collection").orElseThrow();
                                  JavaArray collectionArray = collection.asArray();
-                                 JavaInterface iterable = context.getInterfaceOrThrow("java.lang.Iterable");
+                                 JavaInterface iterable = context.getInterface("java.lang.Iterable").orElseThrow();
                                  JavaArray iterableArray = iterable.asArray();
                                  assertFalse(collectionArray.isSubtypeOf(iterableArray));
                               })
@@ -35,7 +35,7 @@ class ArrayTest
    {
       processorTest().process(context ->
                               {
-                                 JavaClass string = context.getClassOrThrow("java.lang.String");
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
                                  JavaArray stringArray = string.asArray();
                                  assertEquals(string, stringArray.getComponentType());
                               })
@@ -47,8 +47,8 @@ class ArrayTest
    {
       processorTest().process(context ->
                               {
-                                 JavaClass string = context.getClassOrThrow("java.lang.String");
-                                 JavaClass object = context.getClassOrThrow("java.lang.Object");
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaClass object = context.getClass("java.lang.Object").orElseThrow();
                                  JavaArray stringArray = string.asArray();
                                  JavaArray objectArray = object.asArray();
 
@@ -59,8 +59,8 @@ class ArrayTest
                                  JavaPrimitive cint = context.getConstants().getPrimitiveInt();
 
                                  JavaArray intArray = cint.asArray();
-                                 JavaInterface serializable = context.getInterfaceOrThrow("java.io.Serializable");
-                                 JavaInterface cloneable = context.getInterfaceOrThrow("java.lang.Cloneable");
+                                 JavaInterface serializable = context.getInterface("java.io.Serializable").orElseThrow();
+                                 JavaInterface cloneable = context.getInterface("java.lang.Cloneable").orElseThrow();
 
                                  List<JavaType> intArraySuperTypes = intArray.getDirectSuperTypes();
                                  assertEquals(1, intArraySuperTypes.size());

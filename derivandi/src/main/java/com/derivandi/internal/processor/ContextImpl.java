@@ -380,12 +380,6 @@ public class ContextImpl
    }
 
    @Override
-   public JavaModule getModuleOrThrow(String name)
-   {
-      return getModule(name).orElseThrow();
-   }
-
-   @Override
    public List<JavaPackage> getPackage(String qualifiedName)
    {
       return elements.getAllPackageElements(qualifiedName)
@@ -408,13 +402,7 @@ public class ContextImpl
    @Override
    public Optional<JavaPackage> getPackage(String qualifiedModuleName, String qualifiedPackageName)
    {
-      return getPackage(getModuleOrThrow(qualifiedModuleName), qualifiedPackageName);
-   }
-
-   @Override
-   public JavaPackage getPackageOrThrow(String qualifiedModuleName, String qualifiedPackageName)
-   {
-      return getPackage(qualifiedModuleName, qualifiedPackageName).orElseThrow();
+      return getPackage(getModule(qualifiedModuleName).orElseThrow(), qualifiedPackageName);
    }
 
    @Override
@@ -422,12 +410,6 @@ public class ContextImpl
    {
       return ofNullable(elements.getPackageElement(adapt(module).toModuleElement(), qualifiedPackageName))
             .map(packageElement -> adapt(this, packageElement));
-   }
-
-   @Override
-   public JavaPackage getPackageOrThrow(JavaModule module, String qualifiedPackageName)
-   {
-      return getPackage(module, qualifiedPackageName).orElseThrow();
    }
 
    @Override

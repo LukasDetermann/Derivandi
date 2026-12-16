@@ -18,13 +18,13 @@ class WildcardTest
                                                               """)
                      .process(context ->
                               {
-                                 JavaClass boundsExample = context.getClassOrThrow("BoundsExample");
+                                 JavaClass boundsExample = context.getClass("BoundsExample").orElseThrow();
                                  JavaMethod extendsExample = boundsExample.getMethods("extendsExample").get(0);
-                                 JavaParameter parameter = extendsExample.getParameterOrThrow("numbers");
+                                 JavaParameter parameter = extendsExample.getParameter("numbers").orElseThrow();
                                  JavaInterface parameterType = ((JavaInterface) parameter.getType());
                                  JavaWildcard wildcard = (JavaWildcard) parameterType.getGenericUsages().get(0);
 
-                                 assertEquals(context.getClassOrThrow("java.lang.Number"), wildcard.getExtends().orElseThrow());
+                                 assertEquals(context.getClass("java.lang.Number").orElseThrow(), wildcard.getExtends().orElseThrow());
                               })
                      .run();
    }
@@ -39,13 +39,13 @@ class WildcardTest
                                                               """)
                      .process(context ->
                               {
-                                 JavaClass boundsExample = context.getClassOrThrow("BoundsExample");
+                                 JavaClass boundsExample = context.getClass("BoundsExample").orElseThrow();
                                  JavaMethod extendsExample = boundsExample.getMethods("superExample").get(0);
-                                 JavaParameter parameter = extendsExample.getParameterOrThrow("numbers");
+                                 JavaParameter parameter = extendsExample.getParameter("numbers").orElseThrow();
                                  JavaInterface parameterType = ((JavaInterface) parameter.getType());
                                  JavaWildcard wildcard = (JavaWildcard) parameterType.getGenericUsages().get(0);
 
-                                 assertEquals(context.getClassOrThrow("java.lang.Number"), wildcard.getSuper().orElseThrow());
+                                 assertEquals(context.getClass("java.lang.Number").orElseThrow(), wildcard.getSuper().orElseThrow());
                               })
                      .run();
    }

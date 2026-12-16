@@ -30,7 +30,7 @@ class MethodTest
                                                              """)
                      .process(context ->
                               {
-                                 JavaClass example = context.getClassOrThrow("SubSignature");
+                                 JavaClass example = context.getClass("SubSignature").orElseThrow();
                                  List<JavaMethod> methods = example.getMethods();
                                  JavaMethod first = methods.get(0);
                                  JavaMethod second = methods.get(1);
@@ -65,8 +65,8 @@ class MethodTest
                                                               """)
                      .process(context ->
                               {
-                                 JavaClass example = context.getClassOrThrow("MethodExample");
-                                 JavaClass superClass = example.getSuperClassOrThrow();
+                                 JavaClass example = context.getClass("MethodExample").orElseThrow();
+                                 JavaClass superClass = example.getSuperClass().orElseThrow();
                                  JavaMethod method = example.getMethods("toString").get(0);
                                  JavaMethod superMethod = superClass.getMethods("toString").get(0);
                                  JavaMethod otherMethod = superClass.getMethods("clone").get(0);
@@ -83,7 +83,7 @@ class MethodTest
       processorTest().withCodeToCompile("MethodExample.java", "public class MethodExample {private void varArgsMethod(String... args) {}}")
                      .process(context ->
                               {
-                                 JavaClass example = context.getClassOrThrow("MethodExample");
+                                 JavaClass example = context.getClass("MethodExample").orElseThrow();
                                  JavaMethod method = example.getMethods("varArgsMethod").get(0);
                                  String parameters = method.getParameters()
                                                            .stream()
@@ -101,9 +101,9 @@ class MethodTest
       processorTest().withCodeToCompile("MethodExample.java", "public class MethodExample {private void varArgsMethod(String... args) {}}")
                      .process(context ->
                               {
-                                 JavaClass string = context.getClassOrThrow("java.lang.String");
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
                                  JavaArray stringArray = string.asArray();
-                                 JavaClass example = context.getClassOrThrow("MethodExample");
+                                 JavaClass example = context.getClass("MethodExample").orElseThrow();
                                  JavaMethod method = example.getMethods("varArgsMethod").get(0);
                                  assertEquals(List.of(stringArray), method.getParameterTypes());
                               })
@@ -115,8 +115,8 @@ class MethodTest
    {
       processorTest().process(context ->
                               {
-                                 JavaClass string = context.getClassOrThrow("java.lang.String");
-                                 JavaClass aLong = context.getClassOrThrow("java.lang.Long");
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaClass aLong = context.getClass("java.lang.Long").orElseThrow();
                                  JavaMethod toString = string.getMethods("toString").get(0);
                                  JavaType returnType = toString.getResultType();
                                  assertEquals(string, returnType);
@@ -130,8 +130,8 @@ class MethodTest
    {
       processorTest().process(context ->
                               {
-                                 JavaClass object = context.getClassOrThrow("java.lang.Object");
-                                 JavaClass interruptedException = context.getClassOrThrow("java.lang.InterruptedException");
+                                 JavaClass object = context.getClass("java.lang.Object").orElseThrow();
+                                 JavaClass interruptedException = context.getClass("java.lang.InterruptedException").orElseThrow();
                                  JavaMethod toString = object.getMethods("toString").get(0);
                                  JavaMethod wait = object.getMethods("wait").get(0);
 
@@ -146,7 +146,7 @@ class MethodTest
    {
       processorTest().process(context ->
                               {
-                                 JavaClass object = context.getClassOrThrow("java.lang.Object");
+                                 JavaClass object = context.getClass("java.lang.Object").orElseThrow();
                                  JavaMethod toString = object.getMethods("toString").get(0);
                                  assertFalse(toString.isVarArgs());
                               })
@@ -159,7 +159,7 @@ class MethodTest
       processorTest().withCodeToCompile("MethodExample.java", "public class MethodExample {private void varArgsMethod(String... args) {}}")
                      .process(context ->
                               {
-                                 JavaClass object = context.getClassOrThrow("MethodExample");
+                                 JavaClass object = context.getClass("MethodExample").orElseThrow();
                                  JavaMethod method = object.getMethods("varArgsMethod").get(0);
                                  assertTrue(method.isVarArgs());
                               })
@@ -180,7 +180,7 @@ class MethodTest
                                                               """)
                      .process(context ->
                               {
-                                 JavaClass example = context.getClassOrThrow("MethodExample");
+                                 JavaClass example = context.getClass("MethodExample").orElseThrow();
                                  JavaMethod toString = example.getMethods("toString").get(0);
                                  assertEquals(example, toString.getSurrounding());
                               })
@@ -205,7 +205,7 @@ class MethodTest
                                                               """)
                      .process(context ->
                               {
-                                 JavaClass example = context.getClassOrThrow("MethodExample");
+                                 JavaClass example = context.getClass("MethodExample").orElseThrow();
                                  JavaMethod toString = example.getMethods("toString").get(0);
                                  assertTrue(toString.getReceiverType().isEmpty());
 

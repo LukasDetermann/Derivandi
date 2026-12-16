@@ -17,9 +17,9 @@ class RecordComponentTest
       processorTest().withCodeToCompile("RecordComponentExample.java", "public record RecordComponentExample(Long id){}")
                      .process(context ->
                               {
-                                 JavaClass number = context.getClassOrThrow("java.lang.Number");
-                                 JavaRecord example = context.getRecordOrThrow("RecordComponentExample");
-                                 JavaRecordComponent id = example.getRecordComponentOrThrow("id");
+                                 JavaClass number = context.getClass("java.lang.Number").orElseThrow();
+                                 JavaRecord example = context.getRecord("RecordComponentExample").orElseThrow();
+                                 JavaRecordComponent id = example.getRecordComponent("id").orElseThrow();
                                  assertTrue(id.isSubtypeOf(number));
                               })
                      .run();
@@ -31,8 +31,8 @@ class RecordComponentTest
       processorTest().withCodeToCompile("RecordComponentExample.java", "public record RecordComponentExample(Long id){}")
                      .process(context ->
                               {
-                                 JavaRecord example = context.getRecordOrThrow("RecordComponentExample");
-                                 JavaRecordComponent id = example.getRecordComponentOrThrow("id");
+                                 JavaRecord example = context.getRecord("RecordComponentExample").orElseThrow();
+                                 JavaRecordComponent id = example.getRecordComponent("id").orElseThrow();
                                  assertTrue(id.isAssignableFrom(context.getConstants().getPrimitiveLong()));
                               })
                      .run();
@@ -44,8 +44,8 @@ class RecordComponentTest
       processorTest().withCodeToCompile("RecordComponentExample.java", "public record RecordComponentExample(Long id){}")
                      .process(context ->
                               {
-                                 JavaRecord example = context.getRecordOrThrow("RecordComponentExample");
-                                 JavaRecordComponent id = example.getRecordComponentOrThrow("id");
+                                 JavaRecord example = context.getRecord("RecordComponentExample").orElseThrow();
+                                 JavaRecordComponent id = example.getRecordComponent("id").orElseThrow();
                                  assertEquals(example, id.getRecord());
                               })
                      .run();
@@ -57,10 +57,10 @@ class RecordComponentTest
       processorTest().withCodeToCompile("RecordComponentExample.java", "public record RecordComponentExample(Long id){}")
                      .process(context ->
                               {
-                                 JavaClass cLong = context.getClassOrThrow("java.lang.Long");
+                                 JavaClass cLong = context.getClass("java.lang.Long").orElseThrow();
 
-                                 JavaRecord example = context.getRecordOrThrow("RecordComponentExample");
-                                 JavaRecordComponent id = example.getRecordComponentOrThrow("id");
+                                 JavaRecord example = context.getRecord("RecordComponentExample").orElseThrow();
+                                 JavaRecordComponent id = example.getRecordComponent("id").orElseThrow();
                                  assertEquals(cLong, id.getType());
                               })
                      .run();

@@ -18,7 +18,7 @@ class ModuleTest
    {
       processorTest().process(context ->
                               {
-                                 JavaModule module = context.getModuleOrThrow("java.logging");
+                                 JavaModule module = context.getModule("java.logging").orElseThrow();
                                  Assertions.assertEquals(context.getPackage("java.util.logging"), module.getPackages());
                               })
                      .run();
@@ -29,7 +29,7 @@ class ModuleTest
    {
       processorTest().process(context ->
                               {
-                                 JavaModule module = context.getModuleOrThrow("java.logging");
+                                 JavaModule module = context.getModule("java.logging").orElseThrow();
                                  assertFalse(module.isOpen());
                               })
                      .run();
@@ -40,7 +40,7 @@ class ModuleTest
    {
       processorTest().process(context ->
                               {
-                                 JavaModule module = context.getModuleOrThrow("java.logging");
+                                 JavaModule module = context.getModule("java.logging").orElseThrow();
                                  assertFalse(module.isUnnamed());
                               })
                      .run();
@@ -51,7 +51,7 @@ class ModuleTest
    {
       processorTest().process(context ->
                               {
-                                 JavaModule module = context.getModuleOrThrow("java.logging");
+                                 JavaModule module = context.getModule("java.logging").orElseThrow();
                                  assertFalse(module.isAutomatic());
                               })
                      .run();
@@ -62,7 +62,7 @@ class ModuleTest
    {
       processorTest().process(context ->
                               {
-                                 JavaModule module = context.getModuleOrThrow("java.logging");
+                                 JavaModule module = context.getModule("java.logging").orElseThrow();
                                  assertEquals("Requires{static=false, transitive=false, dependency=java.base}, " +
                                               "Exports{package=java.util.logging, targetModules=[]}, " +
                                               "Provides{service=Class{qualifiedName='jdk.internal.logger.DefaultLoggerFinder'}, " +

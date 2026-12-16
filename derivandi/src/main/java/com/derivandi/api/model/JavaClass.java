@@ -20,14 +20,6 @@ public non-sealed interface JavaClass
     */
    Optional<JavaClass> getSuperClass();
 
-   /**
-    * returns the super class of this class. calling {@code getSuperClass())} on {@link Integer} will return {@link Number}.
-    */
-   default JavaClass getSuperClassOrThrow()
-   {
-      return getSuperClass().orElseThrow();
-   }
-
    List<JavaClass> getPermittedSubclasses();
 
    List<JavaBeanProperty> getProperties();
@@ -51,13 +43,13 @@ public non-sealed interface JavaClass
    List<JavaGeneric> getGenericDeclarations();
 
    /**
-    * {@code context.getDeclaredOrThrow("java.util.List")} represents {@code List}
-    * {@code context.getDeclaredOrThrow("java.util.List").withGenerics(context.getDeclaredOrThrow("java.lang.String"))} represents {@code List<String>}
+    * {@code context.getDeclared("java.util.List").orElseThrow()} represents {@code List}
+    * {@code context.getDeclared("java.util.List").orElseThrow().withGenerics(context.getDeclared("java.lang.String").orElseThrow())} represents {@code List<String>}
     */
    JavaClass withGenerics(JavaType... generics);
 
    /**
-    * like {@link #withGenerics(JavaType...)} but resolves the names using {@link SimpleContext#getDeclaredOrThrow(String)}
+    * like {@link #withGenerics(JavaType...)} but resolves the names using {@link SimpleContext#getDeclared(String)}
     */
    JavaClass withGenerics(String... qualifiedGenerics);
 
@@ -82,7 +74,7 @@ public non-sealed interface JavaClass
    /**
     * Information regarding generics is lost after the compilation. For Example {@code List<String>} becomes {@code List}. This method Does the same.
     * This can be useful if you want to check if a derivandi implements for example {@link java.util.Collection}
-    * {@code typeToTest.erasure().isSubtypeOf(context.getDeclaredOrThrow("java.util.Collection").erasure())}
+    * {@code typeToTest.erasure().isSubtypeOf(context.getDeclared("java.util.Collection").orElseThrow().erasure())}
     * <p>
     * for {@link JavaClass}s this means for example {@code class MyClass<T>{}} -&gt; {@code class MyClass{}}
     */

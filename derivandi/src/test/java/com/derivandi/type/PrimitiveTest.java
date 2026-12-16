@@ -18,8 +18,8 @@ class PrimitiveTest
                               {
                                  JavaPrimitive primitiveInt = context.getConstants().getPrimitiveInt();
 
-                                 JavaClass number = context.getClassOrThrow("java.lang.Number");
-                                 JavaClass string = context.getClassOrThrow("java.lang.String");
+                                 JavaClass number = context.getClass("java.lang.Number").orElseThrow();
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
 
                                  assertTrue(primitiveInt.isAssignableFrom(number));
                                  assertTrue(primitiveInt.isAssignableFrom(primitiveInt));

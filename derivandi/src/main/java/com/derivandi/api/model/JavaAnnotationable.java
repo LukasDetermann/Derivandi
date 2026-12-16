@@ -33,16 +33,6 @@ public interface JavaAnnotationable
       return getUsagesOf(annotation).stream().findFirst();
    }
 
-   default JavaAnnotationUsage getFirstUsageOfOrThrow(JavaAnnotation annotation)
-   {
-      return getFirstUsageOf(annotation).orElseThrow(IllegalArgumentException::new);
-   }
-
-   default JavaAnnotationUsage getFirstUsageOfOrThrow(String annotation)
-   {
-      return getFirstUsageOf(annotation).orElseThrow(IllegalArgumentException::new);
-   }
-
    default boolean isAnnotatedWith(JavaAnnotation annotation)
    {
       return getAnnotationUsages().stream()
@@ -88,16 +78,6 @@ public interface JavaAnnotationable
       return getDirectAnnotationUsages().stream()
                                         .filter(usage -> usage.getAnnotation().getQualifiedName().equals(annotation))
                                         .findFirst();
-   }
-
-   default JavaAnnotationUsage getFirstDirectUsageOfOrThrow(JavaAnnotation annotation)
-   {
-      return getFirstDirectUsageOf(annotation).orElseThrow();
-   }
-
-   default JavaAnnotationUsage getFirstDirectUsageOfOrThrow(String annotation)
-   {
-      return getFirstDirectUsageOf(annotation).orElseThrow();
    }
 
    default boolean isDirectlyAnnotatedWith(JavaAnnotation annotation)

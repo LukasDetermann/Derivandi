@@ -64,7 +64,7 @@ public class DerivandiBuilderProcessor
 
             // collect all setter invocations for the object being build
             setterInvocations.add(toBuildVariableName + "." +
-                                  property.getSetterOrThrow().getName() +
+                                  property.getSetter().orElseThrow().getName() +
                                   "(" + propertyName + ");");
          }
 

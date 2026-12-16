@@ -40,7 +40,7 @@ class TypesafeUsageGeneratorTest
                                     return;
                                  }
 
-                                 JavaAnnotation myAnnotation = context.getAnnotationOrThrow("MyAnnotation");
+                                 JavaAnnotation myAnnotation = context.getAnnotation("MyAnnotation").orElseThrow();
 
                                  String declaration = createTypeSafeUsage(myAnnotation).renderDeclaration(createRenderingContext());
                                  String withTimeVariance = declaration.replaceFirst(
@@ -81,107 +81,107 @@ class TypesafeUsageGeneratorTest
                                              }
                                           
                                              public String string() {
-                                                return (String) myAnnotation.getValueOrThrow("string").getValue();
+                                                return (String) myAnnotation.getValue("string").orElseThrow().getValue();
                                              }
                                           
                                              public D.AnnotationValue.StringValue stringValue() {
-                                                return (D.AnnotationValue.StringValue) myAnnotation.getValueOrThrow("string");
+                                                return (D.AnnotationValue.StringValue) myAnnotation.getValue("string").orElseThrow();
                                              }
                                           
                                              public boolean boolean_() {
-                                                return (boolean) myAnnotation.getValueOrThrow("boolean_").getValue();
+                                                return (boolean) myAnnotation.getValue("boolean_").orElseThrow().getValue();
                                              }
                                           
                                              public D.AnnotationValue.BooleanValue boolean_Value() {
-                                                return (D.AnnotationValue.BooleanValue) myAnnotation.getValueOrThrow("boolean_");
+                                                return (D.AnnotationValue.BooleanValue) myAnnotation.getValue("boolean_").orElseThrow();
                                              }
                                           
                                              public byte byte_() {
-                                                return (byte) myAnnotation.getValueOrThrow("byte_").getValue();
+                                                return (byte) myAnnotation.getValue("byte_").orElseThrow().getValue();
                                              }
                                           
                                              public D.AnnotationValue.ByteValue byte_Value() {
-                                                return (D.AnnotationValue.ByteValue) myAnnotation.getValueOrThrow("byte_");
+                                                return (D.AnnotationValue.ByteValue) myAnnotation.getValue("byte_").orElseThrow();
                                              }
                                           
                                              public short short_() {
-                                                return (short) myAnnotation.getValueOrThrow("short_").getValue();
+                                                return (short) myAnnotation.getValue("short_").orElseThrow().getValue();
                                              }
                                           
                                              public D.AnnotationValue.ShortValue short_Value() {
-                                                return (D.AnnotationValue.ShortValue) myAnnotation.getValueOrThrow("short_");
+                                                return (D.AnnotationValue.ShortValue) myAnnotation.getValue("short_").orElseThrow();
                                              }
                                           
                                              public int int_() {
-                                                return (int) myAnnotation.getValueOrThrow("int_").getValue();
+                                                return (int) myAnnotation.getValue("int_").orElseThrow().getValue();
                                              }
                                           
                                              public D.AnnotationValue.IntegerValue int_Value() {
-                                                return (D.AnnotationValue.IntegerValue) myAnnotation.getValueOrThrow("int_");
+                                                return (D.AnnotationValue.IntegerValue) myAnnotation.getValue("int_").orElseThrow();
                                              }
                                           
                                              public long long_() {
-                                                return (long) myAnnotation.getValueOrThrow("long_").getValue();
+                                                return (long) myAnnotation.getValue("long_").orElseThrow().getValue();
                                              }
                                           
                                              public D.AnnotationValue.LongValue long_Value() {
-                                                return (D.AnnotationValue.LongValue) myAnnotation.getValueOrThrow("long_");
+                                                return (D.AnnotationValue.LongValue) myAnnotation.getValue("long_").orElseThrow();
                                              }
                                           
                                              public char char_() {
-                                                return (char) myAnnotation.getValueOrThrow("char_").getValue();
+                                                return (char) myAnnotation.getValue("char_").orElseThrow().getValue();
                                              }
                                           
                                              public D.AnnotationValue.CharacterValue char_Value() {
-                                                return (D.AnnotationValue.CharacterValue) myAnnotation.getValueOrThrow("char_");
+                                                return (D.AnnotationValue.CharacterValue) myAnnotation.getValue("char_").orElseThrow();
                                              }
                                           
                                              public float float_() {
-                                                return (float) myAnnotation.getValueOrThrow("float_").getValue();
+                                                return (float) myAnnotation.getValue("float_").orElseThrow().getValue();
                                              }
                                           
                                              public D.AnnotationValue.FloatValue float_Value() {
-                                                return (D.AnnotationValue.FloatValue) myAnnotation.getValueOrThrow("float_");
+                                                return (D.AnnotationValue.FloatValue) myAnnotation.getValue("float_").orElseThrow();
                                              }
                                           
                                              public double double_() {
-                                                return (double) myAnnotation.getValueOrThrow("double_").getValue();
+                                                return (double) myAnnotation.getValue("double_").orElseThrow().getValue();
                                              }
                                           
                                              public D.AnnotationValue.DoubleValue double_Value() {
-                                                return (D.AnnotationValue.DoubleValue) myAnnotation.getValueOrThrow("double_");
+                                                return (D.AnnotationValue.DoubleValue) myAnnotation.getValue("double_").orElseThrow();
                                              }
                                           
                                              public D.AnnotationValue.TypeValue type() {
-                                                return (D.AnnotationValue.TypeValue) myAnnotation.getValueOrThrow("type").getValue();
+                                                return (D.AnnotationValue.TypeValue) myAnnotation.getValue("type").orElseThrow().getValue();
                                              }
                                           
                                              public D.AnnotationValue.TypeValue typeValue() {
-                                                return (D.AnnotationValue.TypeValue) myAnnotation.getValueOrThrow("type");
+                                                return (D.AnnotationValue.TypeValue) myAnnotation.getValue("type").orElseThrow();
                                              }
                                           
                                              public RetentionPolicy enum_() {
-                                                return (RetentionPolicy) myAnnotation.getValueOrThrow("enum_").getValue();
+                                                return (RetentionPolicy) myAnnotation.getValue("enum_").orElseThrow().getValue();
                                              }
                                           
                                              public D.AnnotationValue.EnumValue enum_Value() {
-                                                return (D.AnnotationValue.EnumValue) myAnnotation.getValueOrThrow("enum_");
+                                                return (D.AnnotationValue.EnumValue) myAnnotation.getValue("enum_").orElseThrow();
                                              }
                                           
                                              public MyOtherAnnotation annotation() {
-                                                return (MyOtherAnnotation) myAnnotation.getValueOrThrow("annotation").getValue();
+                                                return (MyOtherAnnotation) myAnnotation.getValue("annotation").orElseThrow().getValue();
                                              }
                                           
                                              public D.AnnotationValue.AnnotationUsageValue annotationValue() {
-                                                return (D.AnnotationValue.AnnotationUsageValue) myAnnotation.getValueOrThrow("annotation");
+                                                return (D.AnnotationValue.AnnotationUsageValue) myAnnotation.getValue("annotation").orElseThrow();
                                              }
                                           
                                              public List<int> values() {
-                                                return (List) ((D.AnnotationValue.Values<?>) myAnnotation.getValueOrThrow("values")).getValue().stream().map(D.NestedAnnotationValue.IntegerValue.class::cast).map(D.NestedAnnotationValue.IntegerValue::getValue).toList();
+                                                return (List) ((D.AnnotationValue.Values<?>) myAnnotation.getValue("values").orElseThrow()).getValue().stream().map(D.NestedAnnotationValue.IntegerValue.class::cast).map(D.NestedAnnotationValue.IntegerValue::getValue).toList();
                                              }
                                           
                                              public D.AnnotationValue.Values<D.AnnotationValue.IntegerValue> valuesValue() {
-                                                return (D.AnnotationValue.Values) myAnnotation.getValueOrThrow("values");
+                                                return (D.AnnotationValue.Values) myAnnotation.getValue("values").orElseThrow();
                                              }
                                           
                                              private static Class<?> resolveEnumName(D.EnumConstant enumConstant) {

@@ -13,11 +13,6 @@ public interface JavaAnnotationUsage
 {
    Map<JavaMethod, JavaAnnotationValue> getValues();
 
-   default JavaAnnotationValue getValueOrThrow(String methodName)
-   {
-      return getValue(methodName).orElseThrow();
-   }
-
    default Optional<JavaAnnotationValue> getValue(String methodName)
    {
       return getValues().entrySet()

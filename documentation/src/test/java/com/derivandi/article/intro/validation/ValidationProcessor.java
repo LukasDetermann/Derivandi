@@ -20,12 +20,12 @@ public class ValidationProcessor extends DerivandiProcessor {
 
    private static void process(SimpleContext context) {
 
-      JavaAnnotation staticInterface = context.getAnnotationOrThrow(StaticInterface.class.getName());
+      JavaAnnotation staticInterface = context.getAnnotation(StaticInterface.class.getName()).orElseThrow();
 
       for (JavaDeclared annotated : context.getDeclaredAnnotatedWith(staticInterface)) {
 
-         JavaAnnotationUsage staticInterfaceUsage = annotated.getFirstUsageOfOrThrow(staticInterface);
-         JavaAnnotationValue value = staticInterfaceUsage.getValueOrThrow("value");
+         JavaAnnotationUsage staticInterfaceUsage = annotated.getFirstUsageOf(staticInterface).orElseThrow();
+         JavaAnnotationValue value = staticInterfaceUsage.getValue("value").orElseThrow();
          JavaType usedType = ((JavaAnnotationValue.TypeValue) value).getValue();
 
          if (!(usedType instanceof JavaInterface interfaceToImplement)) {

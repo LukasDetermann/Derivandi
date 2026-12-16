@@ -14,7 +14,7 @@ public sealed interface JavaVariable
    /**
     * returns true if this can be cast to that.
     * This can be useful if you want to check if a type implements for example a
-    * {@link Collection} {@code typeToTest.erasure().isSubtypeOf(context.getDeclaredOrThrow("java.util.Collection").erasure())}
+    * {@link Collection} {@code typeToTest.erasure().isSubtypeOf(context.getDeclared("java.util.Collection").orElseThrow().erasure())}
     */
    boolean isSubtypeOf(JavaType type);
 

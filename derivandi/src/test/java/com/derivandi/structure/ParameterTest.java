@@ -26,9 +26,9 @@ class ParameterTest
                                                                  """)
                      .process(context ->
                               {
-                                 JavaClass example = context.getClassOrThrow("ParameterExample");
+                                 JavaClass example = context.getClass("ParameterExample").orElseThrow();
                                  JavaMethod method = example.getMethods("foo").get(0);
-                                 JavaParameter foo = method.getParameterOrThrow("foo");
+                                 JavaParameter foo = method.getParameter("foo").orElseThrow();
                                  assertEquals(method, foo.getSurrounding());
 
                                  JavaConstructor constructor = example.getConstructors().get(0);
@@ -49,7 +49,7 @@ class ParameterTest
                                         """)
                      .process(context ->
                               {
-                                 JavaClass example = context.getClassOrThrow("VarArgsExample");
+                                 JavaClass example = context.getClass("VarArgsExample").orElseThrow();
                                  JavaConstructor constructor = example.getConstructors().get(0);
                                  List<JavaParameter> parameters = constructor.getParameters();
                                  assertFalse(parameters.get(0).isVarArgs());

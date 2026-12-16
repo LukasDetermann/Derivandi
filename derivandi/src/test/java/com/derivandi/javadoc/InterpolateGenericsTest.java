@@ -21,8 +21,8 @@ public class InterpolateGenericsTest
                      .process(context ->
                               {
                                  //@start region="InterpolateGenerics.interpolateGenerics"
-                                 JavaClass myClass = context.getClassOrThrow("MyClass");
-                                 JavaDeclared string = context.getDeclaredOrThrow("java.lang.String");
+                                 JavaClass myClass = context.getClass("MyClass").orElseThrow();
+                                 JavaDeclared string = context.getDeclared("java.lang.String").orElseThrow();
 
                                  JavaClass withGenerics = myClass.withGenerics(string,
                                                                                //the unboundWildcard will be replaced with the result

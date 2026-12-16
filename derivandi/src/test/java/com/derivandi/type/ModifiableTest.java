@@ -18,7 +18,7 @@ class ModifiableTest
                                                      }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Test");
+                                 JavaClass cClass = context.getClass("Test").orElseThrow();
                                  JavaConstructor constructor = cClass.getConstructors().get(0);
                                  Assertions.assertTrue(constructor.hasModifier(PUBLIC));
                               })
@@ -34,7 +34,7 @@ class ModifiableTest
                                                      }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Test");
+                                 JavaClass cClass = context.getClass("Test").orElseThrow();
                                  JavaConstructor constructor = cClass.getConstructors().get(0);
                                  Assertions.assertTrue(constructor.hasModifier(PROTECTED));
                               })
@@ -50,7 +50,7 @@ class ModifiableTest
                                                      }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Test");
+                                 JavaClass cClass = context.getClass("Test").orElseThrow();
                                  JavaConstructor constructor = cClass.getConstructors().get(0);
                                  Assertions.assertTrue(constructor.hasModifier(PRIVATE));
                               })
@@ -63,7 +63,7 @@ class ModifiableTest
       processorTest().withCodeToCompile("Test.java", "abstract class Test{}")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Test");
+                                 JavaClass cClass = context.getClass("Test").orElseThrow();
                                  Assertions.assertTrue(cClass.hasModifier(ABSTRACT));
                               })
                      .run();
@@ -75,7 +75,7 @@ class ModifiableTest
       processorTest().withCodeToCompile("Test.java", "interface Test{}")
                      .process(context ->
                               {
-                                 JavaInterface cInterface = context.getInterfaceOrThrow("Test");
+                                 JavaInterface cInterface = context.getInterface("Test").orElseThrow();
                                  Assertions.assertTrue(cInterface.hasModifier(PACKAGE_PRIVATE));
                               })
                      .run();
@@ -90,7 +90,7 @@ class ModifiableTest
                                                      }""")
                      .process(context ->
                               {
-                                 JavaInterface cInterface = context.getInterfaceOrThrow("Test");
+                                 JavaInterface cInterface = context.getInterface("Test").orElseThrow();
                                  JavaMethod method = cInterface.getMethods("test").get(0);
                                  Assertions.assertTrue(method.hasModifier(DEFAULT));
                               })
@@ -106,7 +106,7 @@ class ModifiableTest
                                                      }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Test");
+                                 JavaClass cClass = context.getClass("Test").orElseThrow();
                                  JavaMethod method = cClass.getMethods("test").get(0);
                                  Assertions.assertTrue(method.hasModifier(STATIC));
                               })
@@ -120,7 +120,7 @@ class ModifiableTest
                      .withCodeToCompile("Child.java", "non-sealed interface Child extends Parent {}")
                      .process(context ->
                               {
-                                 JavaInterface cInterface = context.getInterfaceOrThrow("Parent");
+                                 JavaInterface cInterface = context.getInterface("Parent").orElseThrow();
                                  Assertions.assertTrue(cInterface.hasModifier(SEALED));
                               })
                      .run();
@@ -133,7 +133,7 @@ class ModifiableTest
                      .withCodeToCompile("Child.java", "non-sealed interface Child extends Parent {}")
                      .process(context ->
                               {
-                                 JavaInterface cInterface = context.getInterfaceOrThrow("Child");
+                                 JavaInterface cInterface = context.getInterface("Child").orElseThrow();
                                  Assertions.assertTrue(cInterface.hasModifier(NON_SEALED));
                               })
                      .run();
@@ -148,7 +148,7 @@ class ModifiableTest
                                                      }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Test");
+                                 JavaClass cClass = context.getClass("Test").orElseThrow();
                                  JavaMethod method = cClass.getMethods("test").get(0);
                                  Assertions.assertTrue(method.hasModifier(FINAL));
                               })
@@ -164,8 +164,8 @@ class ModifiableTest
                                                      }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Test");
-                                 JavaField field = cClass.getFieldOrThrow("foo");
+                                 JavaClass cClass = context.getClass("Test").orElseThrow();
+                                 JavaField field = cClass.getField("foo").orElseThrow();
                                  Assertions.assertTrue(field.hasModifier(TRANSIENT));
                               })
                      .run();
@@ -180,8 +180,8 @@ class ModifiableTest
                                                      }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Test");
-                                 JavaField field = cClass.getFieldOrThrow("foo");
+                                 JavaClass cClass = context.getClass("Test").orElseThrow();
+                                 JavaField field = cClass.getField("foo").orElseThrow();
                                  Assertions.assertTrue(field.hasModifier(VOLATILE));
                               })
                      .run();
@@ -196,7 +196,7 @@ class ModifiableTest
                                                      }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Test");
+                                 JavaClass cClass = context.getClass("Test").orElseThrow();
                                  JavaMethod method = cClass.getMethods("test").get(0);
                                  Assertions.assertTrue(method.hasModifier(SYNCHRONIZED));
                               })
@@ -212,7 +212,7 @@ class ModifiableTest
                                                      }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Test");
+                                 JavaClass cClass = context.getClass("Test").orElseThrow();
                                  JavaMethod method = cClass.getMethods("test").get(0);
                                  Assertions.assertTrue(method.hasModifier(NATIVE));
                               })
@@ -228,7 +228,7 @@ class ModifiableTest
                                                      }""")
                      .process(context ->
                               {
-                                 JavaClass cClass = context.getClassOrThrow("Test");
+                                 JavaClass cClass = context.getClass("Test").orElseThrow();
                                  JavaMethod method = cClass.getMethods("test").get(0);
                                  Assertions.assertTrue(method.hasModifier(STRICTFP));
                               })

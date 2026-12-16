@@ -15,9 +15,9 @@ public class WildcardTest
       processorTest().process(context ->
                               {
                                  //@start region="Wildcard.contains"
-                                 JavaClass number = context.getClassOrThrow("java.lang.Number");
+                                 JavaClass number = context.getClass("java.lang.Number").orElseThrow();
                                  JavaWildcard wildcard = number.asExtendsWildcard();
-                                 Assertions.assertTrue(wildcard.contains(context.getClassOrThrow("java.lang.Long")));//@highlight substring="contains"
+                                 Assertions.assertTrue(wildcard.contains(context.getClass("java.lang.Long").orElseThrow()));//@highlight substring="contains"
                                  //@end
                               })
                      .run();

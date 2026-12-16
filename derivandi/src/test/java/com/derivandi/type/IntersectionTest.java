@@ -19,11 +19,11 @@ class IntersectionTest
                                         "public class IntersectionExample<T extends java.util.Collection & java.io.Serializable>{}")
                      .process(context ->
                               {
-                                 JavaInterface collection = context.getInterfaceOrThrow("java.util.Collection");
-                                 JavaInterface serializable = context.getInterfaceOrThrow("java.io.Serializable");
+                                 JavaInterface collection = context.getInterface("java.util.Collection").orElseThrow();
+                                 JavaInterface serializable = context.getInterface("java.io.Serializable").orElseThrow();
                                  List<JavaInterface> expected = List.of(collection, serializable);
 
-                                 JavaClass intersectionExample = context.getClassOrThrow("IntersectionExample");
+                                 JavaClass intersectionExample = context.getClass("IntersectionExample").orElseThrow();
                                  JavaGeneric generic = intersectionExample.getGenericDeclarations().get(0);
 
                                  assertEquals(expected, generic.getBounds());

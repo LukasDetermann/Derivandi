@@ -16,8 +16,8 @@ class FieldTest
       processorTest().withCodeToCompile("FieldExample.java", "public class FieldExample{public static final int ID = 2;}")
                      .process(context ->
                               {
-                                 JavaClass example = context.getClassOrThrow("FieldExample");
-                                 JavaField field = example.getFieldOrThrow("ID");
+                                 JavaClass example = context.getClass("FieldExample").orElseThrow();
+                                 JavaField field = example.getField("ID").orElseThrow();
                                  assertEquals(example, field.getSurrounding());
                               })
                      .run();
@@ -29,8 +29,8 @@ class FieldTest
       processorTest().withCodeToCompile("FieldExample.java", "public class FieldExample{public static final int ID = 2;}")
                      .process(context ->
                               {
-                                 JavaClass example = context.getClassOrThrow("FieldExample");
-                                 JavaField field = example.getFieldOrThrow("ID");
+                                 JavaClass example = context.getClass("FieldExample").orElseThrow();
+                                 JavaField field = example.getField("ID").orElseThrow();
                                  assertTrue(field.isConstant());
                               })
                      .run();
@@ -42,9 +42,9 @@ class FieldTest
       processorTest().withCodeToCompile("FieldExample.java", "public class FieldExample{public static final int ID = 2;}")
                      .process(context ->
                               {
-                                 JavaClass example = context.getClassOrThrow("FieldExample");
-                                 JavaField field = example.getFieldOrThrow("ID");
-                                 assertEquals(2, field.getConstantValueOrThrow());
+                                 JavaClass example = context.getClass("FieldExample").orElseThrow();
+                                 JavaField field = example.getField("ID").orElseThrow();
+                                 assertEquals(2, field.getConstantValue().orElseThrow());
                               })
                      .run();
    }

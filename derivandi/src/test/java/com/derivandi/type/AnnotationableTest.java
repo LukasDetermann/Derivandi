@@ -18,7 +18,7 @@ class AnnotationableTest
       processorTest().withCodeToCompile("NotAnnotated.java", "class NotAnnotated{}")
                      .process(context ->
                               {
-                                 JavaDeclared cDeclared = context.getDeclaredOrThrow("NotAnnotated");
+                                 JavaDeclared cDeclared = context.getDeclared("NotAnnotated").orElseThrow();
                                  assertTrue(cDeclared.getAnnotationUsages().isEmpty());
                                  assertTrue(cDeclared.getDirectAnnotationUsages().isEmpty());
                               })
@@ -34,9 +34,9 @@ class AnnotationableTest
                      .withCodeToCompile("Child.java", "class Child extends Parent{}")
                      .process(context ->
                               {
-                                 JavaDeclared cDeclared = context.getDeclaredOrThrow("Child");
-                                 JavaAnnotation standaloneAnnotation = context.getAnnotationOrThrow("StandaloneAnnotation");
-                                 JavaAnnotation inheritedAnnotation = context.getAnnotationOrThrow("InheritedAnnotation");
+                                 JavaDeclared cDeclared = context.getDeclared("Child").orElseThrow();
+                                 JavaAnnotation standaloneAnnotation = context.getAnnotation("StandaloneAnnotation").orElseThrow();
+                                 JavaAnnotation inheritedAnnotation = context.getAnnotation("InheritedAnnotation").orElseThrow();
 
                                  //direct
                                  assertTrue(cDeclared.getDirectAnnotationUsages().isEmpty());

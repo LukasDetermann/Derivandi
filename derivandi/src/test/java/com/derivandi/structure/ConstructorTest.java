@@ -19,7 +19,7 @@ class ConstructorTest
       processorTest().withCodeToCompile("DefaultConstructorExample.java", "public class DefaultConstructorExample{}")
                      .process(context ->
                               {
-                                 JavaClass example = context.getClassOrThrow("DefaultConstructorExample");
+                                 JavaClass example = context.getClass("DefaultConstructorExample").orElseThrow();
                                  JavaConstructor constructor = example.getConstructors().get(0);
 
                                  assertEquals(0, constructor.getParameters().size());
@@ -33,8 +33,8 @@ class ConstructorTest
       processorTest().withCodeToCompile("ConstructorExample.java", "public class ConstructorExample {public ConstructorExample(Long id) {}}")
                      .process(context ->
                               {
-                                 JavaClass example = context.getClassOrThrow("ConstructorExample");
-                                 JavaClass aLong = context.getClassOrThrow("java.lang.Long");
+                                 JavaClass example = context.getClass("ConstructorExample").orElseThrow();
+                                 JavaClass aLong = context.getClass("java.lang.Long").orElseThrow();
                                  JavaConstructor constructor = example.getConstructors().get(0);
                                  List<JavaParameter> parameters = constructor.getParameters();
 
@@ -50,8 +50,8 @@ class ConstructorTest
       processorTest().withCodeToCompile("ConstructorExample.java", "public class ConstructorExample {public ConstructorExample(Long id) {}}")
                      .process(context ->
                               {
-                                 JavaClass aLong = context.getClassOrThrow("java.lang.Long");
-                                 JavaClass example = context.getClassOrThrow("ConstructorExample");
+                                 JavaClass aLong = context.getClass("java.lang.Long").orElseThrow();
+                                 JavaClass example = context.getClass("ConstructorExample").orElseThrow();
                                  JavaConstructor constructor = example.getConstructors().get(0);
 
                                  assertEquals(List.of(aLong), constructor.getParameterTypes());
@@ -72,8 +72,8 @@ class ConstructorTest
                                                                    """)
                      .process(context ->
                               {
-                                 JavaClass ioException = context.getClassOrThrow("java.io.IOException");
-                                 JavaClass example = context.getClassOrThrow("ConstructorExample");
+                                 JavaClass ioException = context.getClass("java.io.IOException").orElseThrow();
+                                 JavaClass example = context.getClass("ConstructorExample").orElseThrow();
                                  List<JavaConstructor> constructors = example.getConstructors();
 
                                  assertEquals(emptyList(), constructors.get(0).getThrows());
@@ -95,7 +95,7 @@ class ConstructorTest
                                                                    """)
                      .process(context ->
                               {
-                                 JavaClass example = context.getClassOrThrow("ConstructorExample");
+                                 JavaClass example = context.getClass("ConstructorExample").orElseThrow();
                                  List<JavaConstructor> constructors = example.getConstructors();
                                  assertFalse(constructors.get(0).isVarArgs());
                                  assertTrue(constructors.get(1).isVarArgs());
@@ -117,7 +117,7 @@ class ConstructorTest
                                                                    """)
                      .process(context ->
                               {
-                                 JavaClass example = context.getClassOrThrow("ConstructorExample");
+                                 JavaClass example = context.getClass("ConstructorExample").orElseThrow();
                                  JavaConstructor constructor = example.getConstructors().get(0);
                                  assertEquals(example, constructor.getSurrounding());
                               })
@@ -137,12 +137,12 @@ class ConstructorTest
                                                                 """)
                      .process(context ->
                               {
-                                 JavaClass defaultConstructorExample = context.getClassOrThrow("DefaultConstructorExample");
+                                 JavaClass defaultConstructorExample = context.getClass("DefaultConstructorExample").orElseThrow();
                                  JavaConstructor defaultConstructor = defaultConstructorExample.getConstructors().get(0);
                                  assertTrue(defaultConstructor.getReceiverType().isEmpty());
 
-                                 JavaClass example = context.getClassOrThrow("ReceiverExample");
-                                 JavaClass inner = context.getClassOrThrow("ReceiverExample.Inner");
+                                 JavaClass example = context.getClass("ReceiverExample").orElseThrow();
+                                 JavaClass inner = context.getClass("ReceiverExample.Inner").orElseThrow();
                                  JavaConstructor constructor = inner.getConstructors().get(0);
                                  assertEquals(example, constructor.getReceiverType().orElseThrow());
                               })

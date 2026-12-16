@@ -5,6 +5,7 @@ import com.derivandi.api.processor.SimpleContext;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
 public non-sealed interface JavaRecord
       extends JavaDeclared,
@@ -13,12 +14,11 @@ public non-sealed interface JavaRecord
               JavaErasable,
               RecordRenderable
 {
-   default JavaRecordComponent getRecordComponentOrThrow(String simpleName)
+   default Optional<JavaRecordComponent> getRecordComponent(String simpleName)
    {
       return getRecordComponents().stream()
                                   .filter(field -> field.getName().equals(simpleName))
-                                  .findAny()
-                                  .orElseThrow();
+                                  .findAny();
    }
 
    List<JavaRecordComponent> getRecordComponents();
@@ -36,13 +36,13 @@ public non-sealed interface JavaRecord
    List<JavaGeneric> getGenericDeclarations();
 
    /**
-    * {@code context.getRecordOrThrow("org.example.MyRecord")} represents {@code MyRecord}
-    * {@code context.getRecordOrThrow("org.example.MyRecord").withGenerics(context.getDeclaredOrThrow("java.lang.String"))} represents {@code MyRecord<String>}
+    * {@code context.getRecord("org.example.MyRecord").orElseThrow()} represents {@code MyRecord}
+    * {@code context.getRecord("org.example.MyRecord").orElseThrow().withGenerics(context.getDeclared("java.lang.String").orElseThrow())} represents {@code MyRecord<String>}
     */
    JavaRecord withGenerics(JavaType... generics);
 
    /**
-    * like {@link #withGenerics(JavaType...)} but resolves the names using {@link SimpleContext#getDeclaredOrThrow(String)}
+    * like {@link #withGenerics(JavaType...)} but resolves the names using {@link SimpleContext#getDeclared(String)}
     */
    JavaRecord withGenerics(String... qualifiedGenerics);
 
@@ -60,7 +60,7 @@ public non-sealed interface JavaRecord
    /**
     * Information regarding generics is lost after the compilation. For Example {@code List<String>} becomes {@code List}. This method Does the same.
     * This can be useful if you want to check if a derivandi implements for example {@link Collection}
-    * {@code typeToTest.erasure().isSubtypeOf(context.getDeclaredOrThrow("java.util.Collection").erasure())}
+    * {@code typeToTest.erasure().isSubtypeOf(context.getDeclared("java.util.Collection").orElseThrow().erasure())}
     * <p>
     * for {@link JavaInterface}s this means for example {@code interface MyInterface<T>{}} -&gt; {@code interface MyInterface{}}
     */

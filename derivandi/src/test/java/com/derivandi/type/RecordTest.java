@@ -4,7 +4,6 @@ import com.derivandi.api.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.Set;
 
@@ -28,21 +27,21 @@ class RecordTest
                      .process(context ->
                               {
                                  assertThrows(IllegalArgumentException.class,
-                                              () -> context.getRecordOrThrow("InterpolateGenericsExample.DependentGeneric")
+                                              () -> context.getRecord("InterpolateGenericsExample.DependentGeneric").orElseThrow()
                                                            .withGenerics("java.lang.String"));
 
                                  assertThrows(IllegalArgumentException.class,
-                                              () -> context.getRecordOrThrow("SimpleRecord")
+                                              () -> context.getRecord("SimpleRecord").orElseThrow()
                                                            .withGenerics("java.io.Serializable"));
 
-                                 assertEquals(List.of(context.getClassOrThrow("java.lang.String")),
-                                              context.getRecordOrThrow("InterpolateGenericsExample.IndependentGeneric")
+                                 assertEquals(List.of(context.getClass("java.lang.String").orElseThrow()),
+                                              context.getRecord("InterpolateGenericsExample.IndependentGeneric").orElseThrow()
                                                      .withGenerics("java.lang.String")
                                                      .getGenericUsages());
 
-                                 assertEquals(List.of(context.getClassOrThrow("java.lang.String"),
-                                                      context.getClassOrThrow("java.lang.Number")),
-                                              context.getRecordOrThrow("InterpolateGenericsExample.DependentGeneric")
+                                 assertEquals(List.of(context.getClass("java.lang.String").orElseThrow(),
+                                                      context.getClass("java.lang.Number").orElseThrow()),
+                                              context.getRecord("InterpolateGenericsExample.DependentGeneric").orElseThrow()
                                                      .withGenerics("java.lang.String",
                                                                    "java.lang.Number")
                                                      .getGenericUsages());
@@ -61,8 +60,8 @@ class RecordTest
                                                                            """)
                      .process(context ->
                               {
-                                 JavaRecord declared = context.getRecordOrThrow("InterpolateGenericsExample")
-                                                              .withGenerics(context.getClassOrThrow("java.lang.String"),
+                                 JavaRecord declared = context.getRecord("InterpolateGenericsExample").orElseThrow()
+                                                              .withGenerics(context.getClass("java.lang.String").orElseThrow(),
                                                                            context.getConstants().getUnboundWildcard());
 
                                  JavaRecord capture = declared.capture();
@@ -72,26 +71,26 @@ class RecordTest
                                                                  .map(JavaInterface::getGenericUsages)
                                                                  .map(types -> types.get(0))
                                                                  .orElseThrow();
-                                 assertEquals(context.getClassOrThrow("java.lang.String"), interpolated);
+                                 assertEquals(context.getClass("java.lang.String").orElseThrow(), interpolated);
 
-                                 JavaRecord independentExample = context.getRecordOrThrow("InterpolateGenericsExample.IndependentGeneric")
+                                 JavaRecord independentExample = context.getRecord("InterpolateGenericsExample.IndependentGeneric").orElseThrow()
                                                                         .withGenerics(context.getConstants().getUnboundWildcard());
 
                                  JavaRecord independentCapture = independentExample.capture();
                                  JavaType interpolatedIndependent = Optional.of(((JavaGeneric) independentCapture.getGenericUsages().get(0)))
                                                                             .map(JavaGeneric::getBound)
                                                                             .orElseThrow();
-                                 assertEquals(context.getClassOrThrow("java.lang.Object"), interpolatedIndependent);
+                                 assertEquals(context.getClass("java.lang.Object").orElseThrow(), interpolatedIndependent);
 
-                                 JavaRecord dependentExample = context.getRecordOrThrow("InterpolateGenericsExample.DependentGeneric")
+                                 JavaRecord dependentExample = context.getRecord("InterpolateGenericsExample.DependentGeneric").orElseThrow()
                                                                       .withGenerics(context.getConstants().getUnboundWildcard(),
-                                                                                   context.getClassOrThrow("java.lang.String"));
+                                                                                   context.getClass("java.lang.String").orElseThrow());
 
                                  JavaRecord dependentCapture = dependentExample.capture();
                                  JavaType interpolatedDependent = Optional.of(((JavaGeneric) dependentCapture.getGenericUsages().get(0)))
                                                                           .map(JavaGeneric::getBound)
                                                                           .orElseThrow();
-                                 assertEquals(context.getClassOrThrow("java.lang.String"), interpolatedDependent);
+                                 assertEquals(context.getClass("java.lang.String").orElseThrow(), interpolatedDependent);
                               })
                      .run();
    }
@@ -102,14 +101,14 @@ class RecordTest
       processorTest().withCodeToCompile("RecordExample.java", "public record RecordExample(Long id) implements java.io.Serializable{}")
                      .process(context ->
                               {
-                                 JavaRecord example = context.getRecordOrThrow("RecordExample");
-                                 JavaClass cLong = context.getClassOrThrow("java.lang.Long");
+                                 JavaRecord example = context.getRecord("RecordExample").orElseThrow();
+                                 JavaClass cLong = context.getClass("java.lang.Long").orElseThrow();
 
-                                 JavaRecordComponent id = example.getRecordComponentOrThrow("id");
+                                 JavaRecordComponent id = example.getRecordComponent("id").orElseThrow();
                                  assertEquals("id", id.getName());
                                  assertEquals(cLong, id.getType());
 
-                                 assertThrows(NoSuchElementException.class, () -> example.getRecordComponentOrThrow("asdf"));
+                                 assertTrue(example.getRecordComponent("asdf").isEmpty());
                               })
                      .run();
    }
@@ -120,8 +119,8 @@ class RecordTest
       processorTest().withCodeToCompile("RecordExample.java", "public record RecordExample(Long id) implements java.io.Serializable{}")
                      .process(context ->
                               {
-                                 JavaRecord example = context.getRecordOrThrow("RecordExample");
-                                 JavaInterface serializable = context.getInterfaceOrThrow("java.io.Serializable");
+                                 JavaRecord example = context.getRecord("RecordExample").orElseThrow();
+                                 JavaInterface serializable = context.getInterface("java.io.Serializable").orElseThrow();
 
                                  assertEquals(List.of(serializable), example.getDirectInterfaces());
                               })
@@ -134,9 +133,9 @@ class RecordTest
       processorTest().withCodeToCompile("RecordExample.java", "public record RecordExample(Long id) implements java.io.Serializable{}")
                      .process(context ->
                               {
-                                 JavaRecord example = context.getRecordOrThrow("RecordExample");
-                                 JavaClass cRecord = context.getClassOrThrow("java.lang.Record");
-                                 JavaClass number = context.getClassOrThrow("java.lang.Number");
+                                 JavaRecord example = context.getRecord("RecordExample").orElseThrow();
+                                 JavaClass cRecord = context.getClass("java.lang.Record").orElseThrow();
+                                 JavaClass number = context.getClass("java.lang.Number").orElseThrow();
 
                                  assertTrue(example.isSubtypeOf(cRecord));
                                  assertTrue(example.isSubtypeOf(example));
@@ -159,14 +158,14 @@ class RecordTest
                                                                      }""")
                      .process(context ->
                               {
-                                 JavaClass cRecord = context.getClassOrThrow("java.lang.Record");
-                                 JavaInterface consumer = context.getInterfaceOrThrow("java.util.function.Consumer");
-                                 JavaInterface supplier = context.getInterfaceOrThrow("java.util.function.Supplier");
+                                 JavaClass cRecord = context.getClass("java.lang.Record").orElseThrow();
+                                 JavaInterface consumer = context.getInterface("java.util.function.Consumer").orElseThrow();
+                                 JavaInterface supplier = context.getInterface("java.util.function.Supplier").orElseThrow();
 
-                                 JavaRecord noParent = context.getRecordOrThrow("RecordNoParent");
+                                 JavaRecord noParent = context.getRecord("RecordNoParent").orElseThrow();
                                  assertEquals(List.of(cRecord), noParent.getDirectSuperTypes());
 
-                                 JavaRecord multiParent = context.getRecordOrThrow("RecordMultiParent");
+                                 JavaRecord multiParent = context.getRecord("RecordMultiParent").orElseThrow();
                                  assertEquals(List.of(cRecord, consumer, supplier), multiParent.getDirectSuperTypes());
                               })
                      .run();
@@ -186,16 +185,16 @@ class RecordTest
                                                                      }""")
                      .process(context ->
                               {
-                                 JavaClass object = context.getClassOrThrow("java.lang.Object");
-                                 JavaClass cRecord = context.getClassOrThrow("java.lang.Record");
-                                 JavaInterface consumer = context.getInterfaceOrThrow("java.util.function.Consumer");
-                                 JavaInterface supplier = context.getInterfaceOrThrow("java.util.function.Supplier");
+                                 JavaClass object = context.getClass("java.lang.Object").orElseThrow();
+                                 JavaClass cRecord = context.getClass("java.lang.Record").orElseThrow();
+                                 JavaInterface consumer = context.getInterface("java.util.function.Consumer").orElseThrow();
+                                 JavaInterface supplier = context.getInterface("java.util.function.Supplier").orElseThrow();
 
-                                 JavaRecord noParent = context.getRecordOrThrow("RecordNoParent");
+                                 JavaRecord noParent = context.getRecord("RecordNoParent").orElseThrow();
 
                                  assertEquals(Set.of(object, cRecord), noParent.getSuperTypes());
 
-                                 JavaRecord multiParent = context.getRecordOrThrow("RecordMultiParent");
+                                 JavaRecord multiParent = context.getRecord("RecordMultiParent").orElseThrow();
                                  assertEquals(Set.of(object, cRecord, consumer, supplier), multiParent.getSuperTypes());
                               })
                      .run();
@@ -211,9 +210,9 @@ class RecordTest
                                                       """)
                      .process(context ->
                               {
-                                 JavaDeclared inner = context.getDeclaredOrThrow("Outer.Inner");
+                                 JavaDeclared inner = context.getDeclared("Outer.Inner").orElseThrow();
                                  JavaDeclared outer = inner.getSurrounding().orElseThrow();
-                                 assertEquals(context.getDeclaredOrThrow("Outer"), outer);
+                                 assertEquals(context.getDeclared("Outer").orElseThrow(), outer);
                               })
                      .run();
    }

@@ -25,20 +25,20 @@ class InterfaceTest
                      .process(context ->
                               {
                                  assertThrows(IllegalArgumentException.class,
-                                              () -> context.getInterfaceOrThrow("InterpolateGenericsExample.DependentGeneric")
+                                              () -> context.getInterface("InterpolateGenericsExample.DependentGeneric").orElseThrow()
                                                            .withGenerics("java.lang.String"));
 
                                  assertThrows(IllegalArgumentException.class,
-                                              () -> context.getInterfaceOrThrow("java.io.Serializable").withGenerics("java.io.Serializable"));
+                                              () -> context.getInterface("java.io.Serializable").orElseThrow().withGenerics("java.io.Serializable"));
 
-                                 assertEquals(List.of(context.getClassOrThrow("java.lang.String")),
-                                              context.getInterfaceOrThrow("InterpolateGenericsExample.IndependentGeneric")
+                                 assertEquals(List.of(context.getClass("java.lang.String").orElseThrow()),
+                                              context.getInterface("InterpolateGenericsExample.IndependentGeneric").orElseThrow()
                                                      .withGenerics("java.lang.String")
                                                      .getGenericUsages());
 
-                                 assertEquals(List.of(context.getClassOrThrow("java.lang.String"),
-                                                      context.getClassOrThrow("java.lang.Number")),
-                                              context.getInterfaceOrThrow("InterpolateGenericsExample.DependentGeneric")
+                                 assertEquals(List.of(context.getClass("java.lang.String").orElseThrow(),
+                                                      context.getClass("java.lang.Number").orElseThrow()),
+                                              context.getInterface("InterpolateGenericsExample.DependentGeneric").orElseThrow()
                                                      .withGenerics("java.lang.String",
                                                                    "java.lang.Number")
                                                      .getGenericUsages());
@@ -57,8 +57,8 @@ class InterfaceTest
                                                                            """)
                      .process(context ->
                               {
-                                 JavaInterface declared = context.getInterfaceOrThrow("InterpolateGenericsExample")
-                                                                 .withGenerics(context.getClassOrThrow("java.lang.String"),
+                                 JavaInterface declared = context.getInterface("InterpolateGenericsExample").orElseThrow()
+                                                                 .withGenerics(context.getClass("java.lang.String").orElseThrow(),
                                                                               context.getConstants().getUnboundWildcard());
 
                                  JavaInterface capture = declared.capture();
@@ -68,27 +68,27 @@ class InterfaceTest
                                                                  .map(JavaInterface::getGenericUsages)
                                                                  .map(types -> types.get(0))
                                                                  .orElseThrow();
-                                 assertEquals(context.getClassOrThrow("java.lang.String"), interpolated);
+                                 assertEquals(context.getClass("java.lang.String").orElseThrow(), interpolated);
 
                                  JavaInterface
-                                       independentExample = context.getInterfaceOrThrow("InterpolateGenericsExample.IndependentGeneric")
+                                       independentExample = context.getInterface("InterpolateGenericsExample.IndependentGeneric").orElseThrow()
                                                                    .withGenerics(context.getConstants().getUnboundWildcard());
 
                                  JavaInterface independentCapture = independentExample.capture();
                                  JavaType interpolatedIndependent = Optional.of(((JavaGeneric) independentCapture.getGenericUsages().get(0)))
                                                                             .map(JavaGeneric::getBound)
                                                                             .orElseThrow();
-                                 assertEquals(context.getClassOrThrow("java.lang.Object"), interpolatedIndependent);
+                                 assertEquals(context.getClass("java.lang.Object").orElseThrow(), interpolatedIndependent);
 
-                                 JavaInterface dependentExample = context.getInterfaceOrThrow("InterpolateGenericsExample.DependentGeneric")
+                                 JavaInterface dependentExample = context.getInterface("InterpolateGenericsExample.DependentGeneric").orElseThrow()
                                                                          .withGenerics(context.getConstants().getUnboundWildcard(),
-                                                                                      context.getClassOrThrow("java.lang.String"));
+                                                                                      context.getClass("java.lang.String").orElseThrow());
 
                                  JavaInterface dependentCapture = dependentExample.capture();
                                  JavaType interpolatedDependent = Optional.of((JavaGeneric) dependentCapture.getGenericUsages().get(0))
                                                                           .map(JavaGeneric::getBound)
                                                                           .orElseThrow();
-                                 assertEquals(context.getClassOrThrow("java.lang.String"), interpolatedDependent);
+                                 assertEquals(context.getClass("java.lang.String").orElseThrow(), interpolatedDependent);
                               })
                      .run();
    }
@@ -98,8 +98,8 @@ class InterfaceTest
    {
       processorTest().process(context ->
                               {
-                                 JavaInterface function = context.getInterfaceOrThrow("java.util.function.Function");
-                                 JavaInterface unaryOperator = context.getInterfaceOrThrow("java.util.function.UnaryOperator");
+                                 JavaInterface function = context.getInterface("java.util.function.Function").orElseThrow();
+                                 JavaInterface unaryOperator = context.getInterface("java.util.function.UnaryOperator").orElseThrow();
 
                                  assertEquals(0, function.getDirectInterfaces().size());
 
@@ -115,7 +115,7 @@ class InterfaceTest
                               {
                                  Predicate<String> isFunctional = name ->
                                  {
-                                    JavaInterface cInterface = context.getInterfaceOrThrow(name);
+                                    JavaInterface cInterface = context.getInterface(name).orElseThrow();
                                     return cInterface.isFunctional();
                                  };
 
@@ -131,9 +131,9 @@ class InterfaceTest
    {
       processorTest().process(context ->
                               {
-                                 JavaInterface function = context.getInterfaceOrThrow("java.util.function.Function");
-                                 JavaClass object = context.getClassOrThrow("java.lang.Object");
-                                 JavaClass number = context.getClassOrThrow("java.lang.Number");
+                                 JavaInterface function = context.getInterface("java.util.function.Function").orElseThrow();
+                                 JavaClass object = context.getClass("java.lang.Object").orElseThrow();
+                                 JavaClass number = context.getClass("java.lang.Number").orElseThrow();
 
                                  assertTrue(function.isSubtypeOf(object));
                                  assertTrue(function.isSubtypeOf(function));
@@ -158,14 +158,14 @@ class InterfaceTest
                                                                        """)
                      .process(context ->
                               {
-                                 JavaClass object = context.getClassOrThrow("java.lang.Object");
-                                 JavaInterface comparable = context.getInterfaceOrThrow("java.lang.Comparable");
-                                 JavaInterface consumer = context.getInterfaceOrThrow("java.util.function.Consumer");
+                                 JavaClass object = context.getClass("java.lang.Object").orElseThrow();
+                                 JavaInterface comparable = context.getInterface("java.lang.Comparable").orElseThrow();
+                                 JavaInterface consumer = context.getInterface("java.util.function.Consumer").orElseThrow();
 
-                                 JavaInterface noParent = context.getInterfaceOrThrow("DirektSuperTypeExample.InterfaceNoParent");
+                                 JavaInterface noParent = context.getInterface("DirektSuperTypeExample.InterfaceNoParent").orElseThrow();
                                  assertEquals(List.of(object), noParent.getDirectSuperTypes());
 
-                                 JavaInterface parent = context.getInterfaceOrThrow("DirektSuperTypeExample.InterfaceParent");
+                                 JavaInterface parent = context.getInterface("DirektSuperTypeExample.InterfaceParent").orElseThrow();
                                  assertEquals(List.of(object, comparable, consumer), parent.getDirectSuperTypes());
                               })
                      .run();
@@ -187,14 +187,14 @@ class InterfaceTest
                                                                        """)
                      .process(context ->
                               {
-                                 JavaClass object = context.getClassOrThrow("java.lang.Object");
-                                 JavaInterface comparable = context.getInterfaceOrThrow("java.lang.Comparable");
-                                 JavaInterface consumer = context.getInterfaceOrThrow("java.util.function.Consumer");
+                                 JavaClass object = context.getClass("java.lang.Object").orElseThrow();
+                                 JavaInterface comparable = context.getInterface("java.lang.Comparable").orElseThrow();
+                                 JavaInterface consumer = context.getInterface("java.util.function.Consumer").orElseThrow();
 
-                                 JavaInterface noParent = context.getInterfaceOrThrow("DirektSuperTypeExample.InterfaceNoParent");
+                                 JavaInterface noParent = context.getInterface("DirektSuperTypeExample.InterfaceNoParent").orElseThrow();
                                  assertEquals(Set.of(object), noParent.getSuperTypes());
 
-                                 JavaInterface parent = context.getInterfaceOrThrow("DirektSuperTypeExample.InterfaceParent");
+                                 JavaInterface parent = context.getInterface("DirektSuperTypeExample.InterfaceParent").orElseThrow();
                                  assertEquals(Set.of(object, comparable, consumer), parent.getSuperTypes());
                               })
                      .run();
@@ -210,9 +210,9 @@ class InterfaceTest
                                                       """)
                      .process(context ->
                               {
-                                 JavaDeclared inner = context.getDeclaredOrThrow("Outer.Inner");
+                                 JavaDeclared inner = context.getDeclared("Outer.Inner").orElseThrow();
                                  JavaDeclared outer = inner.getSurrounding().orElseThrow();
-                                 assertEquals(context.getDeclaredOrThrow("Outer"), outer);
+                                 assertEquals(context.getDeclared("Outer").orElseThrow(), outer);
                               })
                      .run();
    }

@@ -24,8 +24,8 @@ class PackageTest
                               {
                                  assertTrue(context.getPackage("asdkfh").isEmpty());
 
-                                 JavaClass anyClass = context.getClassOrThrow(
-                                       "com.derivandi.example.processed.test.packagee.not_empty.AnyClass");
+                                 JavaClass anyClass = context.getClass(
+                                       "com.derivandi.example.processed.test.packagee.not_empty.AnyClass").orElseThrow();
 
                                  JavaPackage cPackage = context.getPackage("com.derivandi.example.processed.test.packagee.not_empty")
                                                                .get(0);

@@ -3,6 +3,7 @@ package com.derivandi.api.model;
 import com.derivandi.api.dsl.enum_.EnumRenderable;
 
 import java.util.List;
+import java.util.Optional;
 
 public non-sealed interface JavaEnum
       extends JavaDeclared,
@@ -13,8 +14,8 @@ public non-sealed interface JavaEnum
 
    List<JavaEnumConstant> getEnumConstants();
 
-   default JavaEnumConstant getEnumConstantOrThrow(String simpleName)
+   default Optional<JavaEnumConstant> getEnumConstant(String simpleName)
    {
-      return getEnumConstants().stream().filter(field -> field.getName().equals(simpleName)).findAny().orElseThrow();
+      return getEnumConstants().stream().filter(field -> field.getName().equals(simpleName)).findAny();
    }
 }
