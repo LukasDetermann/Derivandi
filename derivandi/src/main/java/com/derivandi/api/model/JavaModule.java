@@ -36,11 +36,11 @@ public interface JavaModule
 
    Optional<JavaDeclared> getDeclared(String qualifiedName);
 
-   default List<JavaAnnotationable> getAnnotations()
+   default List<JavaAnnotation> getAnnotations()
    {
       return getDeclared().stream()
                           .filter(JavaAnnotation.class::isInstance)
-                          .map(JavaAnnotationable.class::cast)
+                          .map(JavaAnnotation.class::cast)
                           .toList();
    }
 
