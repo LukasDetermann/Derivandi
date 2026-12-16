@@ -10,8 +10,7 @@ public sealed interface JavaVariable
               JavaModifiable
       permits JavaEnumConstant,
               JavaField,
-              JavaParameter
-{
+              JavaParameter {
    /**
     * returns true if this can be cast to that.
     * This can be useful if you want to check if a type implements for example a
@@ -30,9 +29,4 @@ public sealed interface JavaVariable
    boolean isDeprecated();
 
    JavaOrigin getOrigin();
-
-   /**
-    * The {@link Object} surrounding this {@link JavaVariable}
-    */
-   Object getSurrounding();
 }

@@ -23,6 +23,5 @@ public non-sealed interface JavaField
       return getConstantValue().orElseThrow();
    }
 
-   @Override
    JavaDeclared getSurrounding();
 }

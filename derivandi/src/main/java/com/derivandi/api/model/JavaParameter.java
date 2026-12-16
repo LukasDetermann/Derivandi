@@ -17,6 +17,5 @@ public non-sealed interface JavaParameter
     */
    boolean isVarArgs();
 
-   @Override
    JavaExecutable getSurrounding();
 }

@@ -6,6 +6,5 @@ public non-sealed interface JavaEnumConstant
       extends JavaVariable,
               EnumConstantRenderable
 {
-   @Override
    JavaEnum getSurrounding();
 }
