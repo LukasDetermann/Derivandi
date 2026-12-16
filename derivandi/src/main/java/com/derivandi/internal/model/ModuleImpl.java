@@ -115,7 +115,7 @@ public class ModuleImpl implements JavaModule
                                                         .filter(JavaProvides.class::isInstance)
                                                         .map(JavaProvides.class::cast)
                                                         .filter(collected -> collected.getService().isSameType(provides.getService()))
-                                                        .findAny();
+                                                        .findFirst();
 
                                         if (existing.isEmpty())
                                         {

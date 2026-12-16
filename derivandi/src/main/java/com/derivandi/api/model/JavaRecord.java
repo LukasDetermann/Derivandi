@@ -17,7 +17,7 @@ public non-sealed interface JavaRecord
    {
       return getRecordComponents().stream()
                                   .filter(field -> field.getName().equals(simpleName))
-                                  .findAny();
+                                  .findFirst();
    }
 
    List<JavaRecordComponent> getRecordComponents();

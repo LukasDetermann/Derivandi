@@ -28,22 +28,22 @@ class RecordTest
                               {
                                  assertThrows(IllegalArgumentException.class,
                                               () -> context.getRecord("InterpolateGenericsExample.DependentGeneric").orElseThrow()
-                                                           .withGenerics("java.lang.String"));
+                                                           .withGenerics(context.getClass("java.lang.String").orElseThrow()));
 
                                  assertThrows(IllegalArgumentException.class,
                                               () -> context.getRecord("SimpleRecord").orElseThrow()
-                                                           .withGenerics("java.io.Serializable"));
+                                                           .withGenerics(context.getInterface("java.io.Serializable").orElseThrow()));
 
                                  assertEquals(List.of(context.getClass("java.lang.String").orElseThrow()),
                                               context.getRecord("InterpolateGenericsExample.IndependentGeneric").orElseThrow()
-                                                     .withGenerics("java.lang.String")
+                                                     .withGenerics(context.getClass("java.lang.String").orElseThrow())
                                                      .getGenericUsages());
 
                                  assertEquals(List.of(context.getClass("java.lang.String").orElseThrow(),
                                                       context.getClass("java.lang.Number").orElseThrow()),
                                               context.getRecord("InterpolateGenericsExample.DependentGeneric").orElseThrow()
-                                                     .withGenerics("java.lang.String",
-                                                                   "java.lang.Number")
+                                                     .withGenerics(context.getClass("java.lang.String").orElseThrow(),
+                                                                   context.getClass("java.lang.Number").orElseThrow())
                                                      .getGenericUsages());
                               })
                      .run();

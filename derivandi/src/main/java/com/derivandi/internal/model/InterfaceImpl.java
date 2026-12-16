@@ -13,7 +13,6 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeMirror;
 import java.util.List;
-import java.util.Optional;
 
 import static com.derivandi.api.adapter.Adapters.adapt;
 import static com.derivandi.api.dsl.JavaDsl.innerInterface;
@@ -86,15 +85,6 @@ public class InterfaceImpl
             .toArray(TypeMirror[]::new);
 
       return (JavaInterface) adapt(getApi(), adapt(getApi()).toTypes().getDeclaredType(getElement(), typeMirrors));
-   }
-
-   @Override
-   public JavaInterface withGenerics(String... qualifiedGenerics)
-   {
-      return withGenerics(stream(qualifiedGenerics)
-                                .map(name -> getApi().getDeclared(name))
-                                .map(Optional::orElseThrow)
-                                .toArray(JavaType[]::new));
    }
 
    @Override

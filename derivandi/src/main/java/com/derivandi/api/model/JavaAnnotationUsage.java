@@ -19,7 +19,7 @@ public interface JavaAnnotationUsage
                         .stream()
                         .filter(entry -> entry.getKey().getName().equals(methodName))
                         .map(Map.Entry::getValue)
-                        .findAny();
+                        .findFirst();
    }
 
    JavaOrigin getOrigin();

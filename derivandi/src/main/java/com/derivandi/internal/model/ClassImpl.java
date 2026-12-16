@@ -115,15 +115,6 @@ public class ClassImpl
    }
 
    @Override
-   public JavaClass withGenerics(String... qualifiedGenerics)
-   {
-      return withGenerics(stream(qualifiedGenerics)
-                                .map(name -> getApi().getDeclared(name))
-                                .map(Optional::orElseThrow)
-                                .toArray(JavaType[]::new));
-   }
-
-   @Override
    public JavaClass capture()
    {
       return (JavaClass) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().capture(getMirror())));

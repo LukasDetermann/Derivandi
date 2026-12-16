@@ -31,26 +31,30 @@ class ClassTest
                               {
                                  assertThrows(IllegalArgumentException.class,
                                               () -> context.getClass("InterpolateGenericsExample.DependentGeneric").orElseThrow()
-                                                           .withGenerics("java.lang.String"));
+                                                           .withGenerics(context.getClass("java.lang.String").orElseThrow()));
 
                                  assertThrows(IllegalArgumentException.class,
-                                              () -> context.getClass("java.lang.String").orElseThrow().withGenerics("java.lang.String"));
+                                              () -> context.getClass("java.lang.String")
+                                                           .orElseThrow()
+                                                           .withGenerics(context.getClass("java.lang.String").orElseThrow()));
 
                                  assertEquals(context.getClass("java.lang.String").orElseThrow(),
-                                              context.getClass("WithGenericsExample.Inner").orElseThrow().withGenerics("java.lang.String")
+                                              context.getClass("WithGenericsExample.Inner")
+                                                     .orElseThrow()
+                                                     .withGenerics(context.getClass("java.lang.String").orElseThrow())
                                                      .getGenericUsages()
                                                      .get(0));
 
                                  assertEquals(List.of(context.getClass("java.lang.String").orElseThrow()),
                                               context.getClass("InterpolateGenericsExample.IndependentGeneric").orElseThrow()
-                                                     .withGenerics("java.lang.String")
+                                                     .withGenerics(context.getClass("java.lang.String").orElseThrow())
                                                      .getGenericUsages());
 
                                  assertEquals(List.of(context.getClass("java.lang.String").orElseThrow(),
                                                       context.getClass("java.lang.Number").orElseThrow()),
                                               context.getClass("InterpolateGenericsExample.DependentGeneric").orElseThrow()
-                                                     .withGenerics("java.lang.String",
-                                                                   "java.lang.Number")
+                                                     .withGenerics(context.getClass("java.lang.String").orElseThrow(),
+                                                                   context.getClass("java.lang.Number").orElseThrow())
                                                      .getGenericUsages());
                               })
                      .run();

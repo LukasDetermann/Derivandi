@@ -123,7 +123,7 @@ public class JdkBuilderProcessor extends AbstractProcessor
                      })
                 .filter(Optional::isPresent)
                 .map(Optional::get)
-                .findAny()
+                .findFirst()
                 .ifPresent(executableElement -> fieldSetter.put(field, executableElement));
       }
       return fieldSetter;

@@ -16,6 +16,6 @@ public non-sealed interface JavaEnum
 
    default Optional<JavaEnumConstant> getEnumConstant(String simpleName)
    {
-      return getEnumConstants().stream().filter(field -> field.getName().equals(simpleName)).findAny();
+      return getEnumConstants().stream().filter(field -> field.getName().equals(simpleName)).findFirst();
    }
 }

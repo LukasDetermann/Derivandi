@@ -418,7 +418,7 @@ public interface SimpleContext
 
    default Optional<JavaAnnotation> getAnnotation(String qualifiedName)
    {
-      return getDeclared(qualifiedName).map(JavaAnnotation.class::cast);
+      return getDeclared(qualifiedName).filter(JavaAnnotation.class::isInstance).map(JavaAnnotation.class::cast);
    }
 
    default List<JavaClass> getClasses()
@@ -431,7 +431,7 @@ public interface SimpleContext
 
    default Optional<JavaClass> getClass(String qualifiedName)
    {
-      return getDeclared(qualifiedName).map(JavaClass.class::cast);
+      return getDeclared(qualifiedName).filter(JavaClass.class::isInstance).map(JavaClass.class::cast);
    }
 
    default List<JavaEnum> getEnums()
@@ -444,7 +444,7 @@ public interface SimpleContext
 
    default Optional<JavaEnum> getEnum(String qualifiedName)
    {
-      return getDeclared(qualifiedName).map(JavaEnum.class::cast);
+      return getDeclared(qualifiedName).filter(JavaEnum.class::isInstance).map(JavaEnum.class::cast);
    }
 
    default List<JavaInterface> getInterfaces()
@@ -457,7 +457,7 @@ public interface SimpleContext
 
    default Optional<JavaInterface> getInterface(String qualifiedName)
    {
-      return getDeclared(qualifiedName).map(JavaInterface.class::cast);
+      return getDeclared(qualifiedName).filter(JavaInterface.class::isInstance).map(JavaInterface.class::cast);
    }
 
    default List<JavaRecord> getRecords()
@@ -470,7 +470,7 @@ public interface SimpleContext
 
    default Optional<JavaRecord> getRecord(String qualifiedName)
    {
-      return getDeclared(qualifiedName).map(JavaRecord.class::cast);
+      return getDeclared(qualifiedName).filter(JavaRecord.class::isInstance).map(JavaRecord.class::cast);
    }
 
    List<JavaModule> getModules();

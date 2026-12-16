@@ -25,7 +25,7 @@ public sealed interface JavaExecutable
 
    default Optional<JavaParameter> getParameter(String name)
    {
-      return getParameters().stream().filter(parameter -> parameter.getName().equals(name)).findAny();
+      return getParameters().stream().filter(parameter -> parameter.getName().equals(name)).findFirst();
    }
 
    List<JavaType> getParameterTypes();

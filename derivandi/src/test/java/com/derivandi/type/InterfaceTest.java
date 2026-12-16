@@ -26,21 +26,23 @@ class InterfaceTest
                               {
                                  assertThrows(IllegalArgumentException.class,
                                               () -> context.getInterface("InterpolateGenericsExample.DependentGeneric").orElseThrow()
-                                                           .withGenerics("java.lang.String"));
+                                                           .withGenerics(context.getClass("java.lang.String").orElseThrow()));
 
                                  assertThrows(IllegalArgumentException.class,
-                                              () -> context.getInterface("java.io.Serializable").orElseThrow().withGenerics("java.io.Serializable"));
+                                              () -> context.getInterface("java.io.Serializable")
+                                                           .orElseThrow()
+                                                           .withGenerics(context.getInterface("java.io.Serializable").orElseThrow()));
 
                                  assertEquals(List.of(context.getClass("java.lang.String").orElseThrow()),
                                               context.getInterface("InterpolateGenericsExample.IndependentGeneric").orElseThrow()
-                                                     .withGenerics("java.lang.String")
+                                                     .withGenerics(context.getClass("java.lang.String").orElseThrow())
                                                      .getGenericUsages());
 
                                  assertEquals(List.of(context.getClass("java.lang.String").orElseThrow(),
                                                       context.getClass("java.lang.Number").orElseThrow()),
                                               context.getInterface("InterpolateGenericsExample.DependentGeneric").orElseThrow()
-                                                     .withGenerics("java.lang.String",
-                                                                   "java.lang.Number")
+                                                     .withGenerics(context.getClass("java.lang.String").orElseThrow(),
+                                                                   context.getClass("java.lang.Number").orElseThrow())
                                                      .getGenericUsages());
                               })
                      .run();
@@ -59,7 +61,7 @@ class InterfaceTest
                               {
                                  JavaInterface declared = context.getInterface("InterpolateGenericsExample").orElseThrow()
                                                                  .withGenerics(context.getClass("java.lang.String").orElseThrow(),
-                                                                              context.getConstants().getUnboundWildcard());
+                                                                               context.getConstants().getUnboundWildcard());
 
                                  JavaInterface capture = declared.capture();
                                  JavaType interpolated = Optional.of(((JavaGeneric) capture.getGenericUsages().get(1)))
@@ -80,9 +82,10 @@ class InterfaceTest
                                                                             .orElseThrow();
                                  assertEquals(context.getClass("java.lang.Object").orElseThrow(), interpolatedIndependent);
 
-                                 JavaInterface dependentExample = context.getInterface("InterpolateGenericsExample.DependentGeneric").orElseThrow()
+                                 JavaInterface dependentExample = context.getInterface("InterpolateGenericsExample.DependentGeneric")
+                                                                         .orElseThrow()
                                                                          .withGenerics(context.getConstants().getUnboundWildcard(),
-                                                                                      context.getClass("java.lang.String").orElseThrow());
+                                                                                       context.getClass("java.lang.String").orElseThrow());
 
                                  JavaInterface dependentCapture = dependentExample.capture();
                                  JavaType interpolatedDependent = Optional.of((JavaGeneric) dependentCapture.getGenericUsages().get(0))

@@ -41,7 +41,7 @@ public sealed interface JavaDeclared
 
    default Optional<JavaField> getField(String simpleName)
    {
-      return getFields().stream().filter(field -> field.getName().equals(simpleName)).findAny();
+      return getFields().stream().filter(field -> field.getName().equals(simpleName)).findFirst();
    }
 
    List<JavaField> getFields();
@@ -69,7 +69,7 @@ public sealed interface JavaDeclared
    {
       return getInterfaces().stream()
                             .filter(anInterface -> anInterface.getQualifiedName().equals(qualifiedName))
-                            .findAny();
+                            .findFirst();
    }
 
    List<JavaInterface> getDirectInterfaces();
@@ -79,7 +79,7 @@ public sealed interface JavaDeclared
    {
       return getDirectInterfaces().stream()
                                   .filter(anInterface -> anInterface.getQualifiedName().equals(qualifiedName))
-                                  .findAny();
+                                  .findFirst();
    }
 
    JavaPackage getPackage();
