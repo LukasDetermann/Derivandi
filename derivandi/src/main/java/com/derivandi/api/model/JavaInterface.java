@@ -1,7 +1,6 @@
 package com.derivandi.api.model;
 
 import com.derivandi.api.dsl.interface_.InterfaceRenderable;
-import com.derivandi.api.processor.SimpleContext;
 
 import java.util.List;
 
@@ -32,11 +31,6 @@ public non-sealed interface JavaInterface
     * {@code context.getDeclared("java.util.List").orElseThrow().withGenerics(context.getDeclared("java.lang.String").orElseThrow())} represents {@code List<String>}
     */
    JavaInterface withGenerics(JavaType... generics);
-
-   /**
-    * like {@link #withGenerics(JavaType...)} but resolves the names using {@link SimpleContext#getDeclared(String)}
-    */
-   JavaInterface withGenerics(String... qualifiedGenerics);
 
    /**
     * Used when constructing types to compare to at compile time that contain multiple, on each other depended, generics.

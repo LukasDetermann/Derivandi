@@ -1,7 +1,6 @@
 package com.derivandi.api.model;
 
 import com.derivandi.api.dsl.class_.ClassRenderable;
-import com.derivandi.api.processor.SimpleContext;
 
 import java.util.List;
 import java.util.Optional;
@@ -47,11 +46,6 @@ public non-sealed interface JavaClass
     * {@code context.getDeclared("java.util.List").orElseThrow().withGenerics(context.getDeclared("java.lang.String").orElseThrow())} represents {@code List<String>}
     */
    JavaClass withGenerics(JavaType... generics);
-
-   /**
-    * like {@link #withGenerics(JavaType...)} but resolves the names using {@link SimpleContext#getDeclared(String)}
-    */
-   JavaClass withGenerics(String... qualifiedGenerics);
 
    /**
     * Used when constructing types to compare to at compile time that contain multiple, on each other depended, generics.

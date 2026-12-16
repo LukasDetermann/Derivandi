@@ -1,7 +1,6 @@
 package com.derivandi.api.model;
 
 import com.derivandi.api.dsl.record.RecordRenderable;
-import com.derivandi.api.processor.SimpleContext;
 
 import java.util.Collection;
 import java.util.List;
@@ -40,11 +39,6 @@ public non-sealed interface JavaRecord
     * {@code context.getRecord("org.example.MyRecord").orElseThrow().withGenerics(context.getDeclared("java.lang.String").orElseThrow())} represents {@code MyRecord<String>}
     */
    JavaRecord withGenerics(JavaType... generics);
-
-   /**
-    * like {@link #withGenerics(JavaType...)} but resolves the names using {@link SimpleContext#getDeclared(String)}
-    */
-   JavaRecord withGenerics(String... qualifiedGenerics);
 
    /**
     * Used when constructing types to compare to at compile time that contain multiple, on each other depended, generics.
