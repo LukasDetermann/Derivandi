@@ -1,11 +1,12 @@
 package com.derivandi.internal.structure;
 
-import com.derivandi.api.D;
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.parameter.ParameterAnnotateStep;
 import com.derivandi.api.dsl.parameter.ParameterTypeStep;
 import com.derivandi.api.dsl.parameter.ParameterVarargsStep;
+import com.derivandi.api.model.JavaExecutable;
+import com.derivandi.api.model.JavaParameter;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.ExecutableElement;
@@ -15,7 +16,7 @@ import java.util.Objects;
 
 import static com.derivandi.api.dsl.JavaDsl.parameter;
 
-public class ParameterImpl extends VariableImpl implements D.Parameter
+public class ParameterImpl extends VariableImpl implements JavaParameter
 {
    public ParameterImpl(SimpleContext context, VariableElement variableElement)
    {
@@ -25,7 +26,7 @@ public class ParameterImpl extends VariableImpl implements D.Parameter
    @Override
    public boolean isVarArgs()
    {
-      List<D.Parameter> parameters = getSurrounding().getParameters();
+      List<JavaParameter> parameters = getSurrounding().getParameters();
       return getSurrounding().isVarArgs() &&
              parameters.get(parameters.size() - 1).equals(this);
    }
@@ -65,7 +66,7 @@ public class ParameterImpl extends VariableImpl implements D.Parameter
    }
 
    @Override
-   public D.Executable getSurrounding()
+   public JavaExecutable getSurrounding()
    {
       return Adapters.adapt(getApi(), ((ExecutableElement) getElement().getEnclosingElement()));
    }
@@ -77,7 +78,7 @@ public class ParameterImpl extends VariableImpl implements D.Parameter
       {
          return true;
       }
-      if (!(other instanceof D.Parameter otherVariable))
+      if (!(other instanceof JavaParameter otherVariable))
       {
          return false;
       }

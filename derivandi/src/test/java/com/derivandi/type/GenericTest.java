@@ -1,6 +1,7 @@
 package com.derivandi.type;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.model.JavaGeneric;
 import org.junit.jupiter.api.Test;
 
 import static com.derivandi.api.test.ProcessorTest.processorTest;
@@ -15,9 +16,9 @@ class GenericTest
                                         "public class GenericsExample<T extends Number>{}")
                      .process(context ->
                               {
-                                 D.Class number = context.getClassOrThrow("java.lang.Number");
-                                 D.Class genericsExample = context.getClassOrThrow("GenericsExample");
-                                 D.Generic generic = (D.Generic) genericsExample.getGenericUsages().get(0);
+                                 JavaClass number = context.getClassOrThrow("java.lang.Number");
+                                 JavaClass genericsExample = context.getClassOrThrow("GenericsExample");
+                                 JavaGeneric generic = (JavaGeneric) genericsExample.getGenericUsages().get(0);
                                  assertEquals(number, generic.getBound());
                               })
                      .run();
@@ -30,8 +31,8 @@ class GenericTest
                                         "public class GenericsExample<T extends Number>{}")
                      .process(context ->
                               {
-                                 D.Class genericsExample = context.getClassOrThrow("GenericsExample");
-                                 D.Generic generic = (D.Generic) genericsExample.getGenericUsages().get(0);
+                                 JavaClass genericsExample = context.getClassOrThrow("GenericsExample");
+                                 JavaGeneric generic = (JavaGeneric) genericsExample.getGenericUsages().get(0);
                                  assertEquals(genericsExample, generic.getEnclosing());
                               })
                      .run();

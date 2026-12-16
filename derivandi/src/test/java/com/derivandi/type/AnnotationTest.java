@@ -1,6 +1,9 @@
 package com.derivandi.type;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaAnnotation;
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.model.JavaDeclared;
+import com.derivandi.api.model.JavaInterface;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -16,9 +19,9 @@ class AnnotationTest
    {
       processorTest().process(context ->
                               {
-                                 D.Annotation overwrite = context.getAnnotationOrThrow("java.lang.Override");
-                                 D.Interface annotation = context.getInterfaceOrThrow("java.lang.annotation.Annotation");
-                                 D.Class number = context.getClassOrThrow("java.lang.Number");
+                                 JavaAnnotation overwrite = context.getAnnotationOrThrow("java.lang.Override");
+                                 JavaInterface annotation = context.getInterfaceOrThrow("java.lang.annotation.Annotation");
+                                 JavaClass number = context.getClassOrThrow("java.lang.Number");
 
                                  assertTrue(overwrite.isSubtypeOf(annotation));
                                  assertTrue(overwrite.isSubtypeOf(overwrite));
@@ -37,10 +40,10 @@ class AnnotationTest
                                                                        """)
                      .process(context ->
                               {
-                                 List<D.Declared> expected = List.of(context.getClassOrThrow("java.lang.Object"),
-                                                                     context.getInterfaceOrThrow("java.lang.annotation.Annotation"));
+                                 List<JavaDeclared> expected = List.of(context.getClassOrThrow("java.lang.Object"),
+                                                                       context.getInterfaceOrThrow("java.lang.annotation.Annotation"));
 
-                                 D.Annotation annotation = context.getAnnotationOrThrow("DirektSuperTypeExample.AnnotationNoParent");
+                                 JavaAnnotation annotation = context.getAnnotationOrThrow("DirektSuperTypeExample.AnnotationNoParent");
                                  assertEquals(expected, annotation.getDirectSuperTypes());
                               })
                      .run();
@@ -56,10 +59,10 @@ class AnnotationTest
                                                                        """)
                      .process(context ->
                               {
-                                 Set<D.Declared> expected = Set.of(context.getClassOrThrow("java.lang.Object"),
-                                                                   context.getInterfaceOrThrow("java.lang.annotation.Annotation"));
+                                 Set<JavaDeclared> expected = Set.of(context.getClassOrThrow("java.lang.Object"),
+                                                                     context.getInterfaceOrThrow("java.lang.annotation.Annotation"));
 
-                                 D.Annotation annotation = context.getAnnotationOrThrow("DirektSuperTypeExample.AnnotationNoParent");
+                                 JavaAnnotation annotation = context.getAnnotationOrThrow("DirektSuperTypeExample.AnnotationNoParent");
                                  assertEquals(expected, annotation.getSuperTypes());
                               })
                      .run();
@@ -75,8 +78,8 @@ class AnnotationTest
                                                       """)
                      .process(context ->
                               {
-                                 D.Declared inner = context.getDeclaredOrThrow("Outer.Inner");
-                                 D.Declared outer = inner.getSurrounding().orElseThrow();
+                                 JavaDeclared inner = context.getDeclaredOrThrow("Outer.Inner");
+                                 JavaDeclared outer = inner.getSurrounding().orElseThrow();
                                  assertEquals(context.getDeclaredOrThrow("Outer"), outer);
                               })
                      .run();

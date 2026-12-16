@@ -1,6 +1,6 @@
 package com.derivandi.structure;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -22,10 +22,10 @@ class ReceiverTest
                                                                 """)
                      .process(context ->
                               {
-                                 D.Class outer = context.getClassOrThrow("ReceiverExample");
-                                 D.Class inner = context.getClassOrThrow("ReceiverExample.Inner");
-                                 D.Constructor cConstructor = inner.getConstructors().get(0);
-                                 D.Receiver cReceiver = cConstructor.getReceiverOrThrow();
+                                 JavaClass outer = context.getClassOrThrow("ReceiverExample");
+                                 JavaClass inner = context.getClassOrThrow("ReceiverExample.Inner");
+                                 JavaConstructor cConstructor = inner.getConstructors().get(0);
+                                 JavaReceiver cReceiver = cConstructor.getReceiverOrThrow();
 
                                  assertEquals(outer, cReceiver.getType());
                               })
@@ -46,16 +46,16 @@ class ReceiverTest
                                                                 """)
                      .process(context ->
                               {
-                                 D.Class outer = context.getClassOrThrow("ReceiverExample");
-                                 D.Class inner = context.getClassOrThrow("ReceiverExample.Inner");
-                                 D.Constructor cConstructor = inner.getConstructors().get(0);
-                                 D.Receiver cReceiver = cConstructor.getReceiverOrThrow();
+                                 JavaClass outer = context.getClassOrThrow("ReceiverExample");
+                                 JavaClass inner = context.getClassOrThrow("ReceiverExample.Inner");
+                                 JavaConstructor cConstructor = inner.getConstructors().get(0);
+                                 JavaReceiver cReceiver = cConstructor.getReceiverOrThrow();
 
                                  assertEquals(outer, cReceiver.getType());
 
-                                 List<D.AnnotationUsage> usages = cReceiver.getAnnotationUsages();
+                                 List<JavaAnnotationUsage> usages = cReceiver.getAnnotationUsages();
                                  assertEquals(1, usages.size());
-                                 D.AnnotationValue annotationValue = usages.get(0).getValueOrThrow("value");
+                                 JavaAnnotationValue annotationValue = usages.get(0).getValueOrThrow("value");
                                  assertEquals(2, annotationValue.getValue());
                               })
                      .run();

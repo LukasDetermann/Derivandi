@@ -1,28 +1,28 @@
 package com.derivandi.api.processor;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.*;
 
 public interface Constants
 {
-   D.Wildcard getUnboundWildcard();
+   JavaWildcard getUnboundWildcard();
 
-   D.Null getNull();
+   JavaNull getNull();
 
-   D.Void getVoid();
+   JavaVoid getVoid();
 
-   D.boolean_ getPrimitiveBoolean();
+   Javaboolean getPrimitiveBoolean();
 
-   D.byte_ getPrimitiveByte();
+   Javabyte getPrimitiveByte();
 
-   D.short_ getPrimitiveShort();
+   Javashort getPrimitiveShort();
 
-   D.int_ getPrimitiveInt();
+   Javaint getPrimitiveInt();
 
-   D.long_ getPrimitiveLong();
+   Javalong getPrimitiveLong();
 
-   D.char_ getPrimitiveChar();
+   Javachar getPrimitiveChar();
 
-   D.float_ getPrimitiveFloat();
+   Javafloat getPrimitiveFloat();
 
-   D.double_ getPrimitiveDouble();
+   Javadouble getPrimitiveDouble();
 }

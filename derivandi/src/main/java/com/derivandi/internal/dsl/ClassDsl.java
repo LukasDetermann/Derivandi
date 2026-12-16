@@ -1,7 +1,6 @@
 package com.derivandi.internal.dsl;
 
 
-import com.derivandi.api.Modifier;
 import com.derivandi.api.dsl.JavaDsl;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.TypeRenderable;
@@ -15,6 +14,7 @@ import com.derivandi.api.dsl.import_.ImportRenderable;
 import com.derivandi.api.dsl.interface_.InterfaceRenderable;
 import com.derivandi.api.dsl.method.MethodRenderable;
 import com.derivandi.api.dsl.package_.PackageRenderable;
+import com.derivandi.api.model.JavaModifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -133,7 +133,7 @@ public class ClassDsl
    }
 
    @Override
-   public ClassModifierStep modifier(Set<Modifier> modifiers)
+   public ClassModifierStep modifier(Set<JavaModifier> modifiers)
    {
       return addArray2(new ClassDsl(this),
                        modifiers,
@@ -144,7 +144,7 @@ public class ClassDsl
    public ClassModifierStep abstract_()
    {
       return setType(new ClassDsl(this),
-                     Modifier.ABSTRACT,
+                     JavaModifier.ABSTRACT,
                      (classDsl, modifier) -> classDsl.modifiers.add(modifier::render));
    }
 
@@ -152,7 +152,7 @@ public class ClassDsl
    public ClassModifierStep public_()
    {
       return setType(new ClassDsl(this),
-                     Modifier.PUBLIC,
+                     JavaModifier.PUBLIC,
                      (classDsl, modifier) -> classDsl.modifiers.add(modifier::render));
    }
 
@@ -160,7 +160,7 @@ public class ClassDsl
    public ClassModifierStep protected_()
    {
       return setType(new ClassDsl(this),
-                     Modifier.PROTECTED,
+                     JavaModifier.PROTECTED,
                      (classDsl, modifier) -> classDsl.modifiers.add(modifier::render));
    }
 
@@ -168,7 +168,7 @@ public class ClassDsl
    public ClassModifierStep private_()
    {
       return setType(new ClassDsl(this),
-                     Modifier.PRIVATE,
+                     JavaModifier.PRIVATE,
                      (classDsl, modifier) -> classDsl.modifiers.add(modifier::render));
    }
 
@@ -176,7 +176,7 @@ public class ClassDsl
    public ClassModifierStep final_()
    {
       return setType(new ClassDsl(this),
-                     Modifier.FINAL,
+                     JavaModifier.FINAL,
                      (classDsl, modifier) -> classDsl.modifiers.add(modifier::render));
    }
 
@@ -184,7 +184,7 @@ public class ClassDsl
    public ClassModifierStep sealed()
    {
       return setType(new ClassDsl(this),
-                     Modifier.SEALED,
+                     JavaModifier.SEALED,
                      (classDsl, modifier) -> classDsl.modifiers.add(modifier::render));
    }
 
@@ -192,7 +192,7 @@ public class ClassDsl
    public ClassModifierStep nonSealed()
    {
       return setType(new ClassDsl(this),
-                     Modifier.NON_SEALED,
+                     JavaModifier.NON_SEALED,
                      (classDsl, modifier) -> classDsl.modifiers.add(modifier::render));
    }
 
@@ -200,7 +200,7 @@ public class ClassDsl
    public ClassModifierStep static_()
    {
       return setType(new ClassDsl(this),
-                     Modifier.STATIC,
+                     JavaModifier.STATIC,
                      (classDsl, modifier) -> classDsl.modifiers.add(modifier::render));
    }
 
@@ -208,7 +208,7 @@ public class ClassDsl
    public ClassModifierStep strictfp_()
    {
       return setType(new ClassDsl(this),
-                     Modifier.STRICTFP,
+                     JavaModifier.STRICTFP,
                      (classDsl, modifier) -> classDsl.modifiers.add(modifier::render));
    }
 

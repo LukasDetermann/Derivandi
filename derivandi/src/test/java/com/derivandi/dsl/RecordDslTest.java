@@ -1,9 +1,9 @@
 package com.derivandi.dsl;
 
-import com.derivandi.api.Modifier;
 import com.derivandi.api.dsl.JavaDsl;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.record.RecordImportStep;
+import com.derivandi.api.model.JavaModifier;
 import org.junit.jupiter.api.Test;
 
 import static com.derivandi.api.dsl.JavaDsl.innerRecord;
@@ -52,7 +52,7 @@ class RecordDslTest
                    
                    public dings public protected private final static strictfp record MyRecord() {
                    }""",
-                   RECORD.modifier(Modifier.PUBLIC)
+                   RECORD.modifier(JavaModifier.PUBLIC)
                          .modifier("dings")
                          .public_()
                          .protected_()

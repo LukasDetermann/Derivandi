@@ -1,6 +1,6 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaGeneric;
 import com.derivandi.internal.type.GenericImpl;
 
 import javax.lang.model.element.TypeParameterElement;
@@ -8,9 +8,9 @@ import javax.lang.model.type.TypeVariable;
 
 public class GenericAdapter
 {
-   private final D.Generic generic;
+   private final JavaGeneric generic;
 
-   GenericAdapter(D.Generic generic)
+   GenericAdapter(JavaGeneric generic)
    {
       this.generic = generic;
    }

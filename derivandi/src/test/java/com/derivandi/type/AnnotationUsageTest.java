@@ -1,6 +1,6 @@
 package com.derivandi.type;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -25,8 +25,8 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.AnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
                                  assertEquals("string Value", defaultValues.getValueOrThrow("stingValue").getValue());
                               })
@@ -48,8 +48,8 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.AnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
                                  assertEquals(false, defaultValues.getValueOrThrow("booleanValue").getValue());
                               })
@@ -71,8 +71,8 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.AnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
                                  assertEquals((byte) 1, defaultValues.getValueOrThrow("byteValue").getValue());
                               })
@@ -94,8 +94,8 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.AnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
                                  assertEquals((short) 2, defaultValues.getValueOrThrow("shortValue").getValue());
                               })
@@ -117,8 +117,8 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.AnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
                                  assertEquals(3, defaultValues.getValueOrThrow("intValue").getValue());
                               })
@@ -140,8 +140,8 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.AnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
                                  assertEquals(4L, defaultValues.getValueOrThrow("longValue").getValue());
                               })
@@ -163,8 +163,8 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.AnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
                                  assertEquals('a', defaultValues.getValueOrThrow("charValue").getValue());
                               })
@@ -186,8 +186,8 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.AnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
                                  assertEquals(5f, defaultValues.getValueOrThrow("floatValue").getValue());
                               })
@@ -209,8 +209,8 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.AnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
                                  assertEquals(6D, defaultValues.getValueOrThrow("doubleValue").getValue());
                               })
@@ -232,8 +232,8 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.AnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
                                  assertEquals(context.getClassOrThrow("java.lang.String"),
                                               defaultValues.getValueOrThrow("typeValue").getValue());
@@ -258,11 +258,11 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.AnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
-                                 D.Enum elementType = context.getEnumOrThrow("java.lang.annotation.ElementType");
-                                 D.EnumConstant annotationType = elementType.getEnumConstantOrThrow("ANNOTATION_TYPE");
+                                 JavaEnum elementType = context.getEnumOrThrow("java.lang.annotation.ElementType");
+                                 JavaEnumConstant annotationType = elementType.getEnumConstantOrThrow("ANNOTATION_TYPE");
                                  assertEquals(annotationType, defaultValues.getValueOrThrow("enumValue").getValue());
                               })
                      .run();
@@ -286,15 +286,16 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.AnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
-                                 D.Enum retentionPolicy = context.getEnumOrThrow("java.lang.annotation.RetentionPolicy");
-                                 D.EnumConstant classPolicy = retentionPolicy.getEnumConstantOrThrow("CLASS");
+                                 JavaEnum retentionPolicy = context.getEnumOrThrow("java.lang.annotation.RetentionPolicy");
+                                 JavaEnumConstant classPolicy = retentionPolicy.getEnumConstantOrThrow("CLASS");
 
-                                 D.AnnotationUsage defaultUsage = (D.AnnotationUsage) defaultValues.getValueOrThrow("annotationUsageValue")
-                                                                                                   .getValue();
-                                 D.AnnotationValue defaultRetentionValue = defaultUsage.getValueOrThrow("value");
+                                 JavaAnnotationUsage
+                                       defaultUsage = (JavaAnnotationUsage) defaultValues.getValueOrThrow("annotationUsageValue")
+                                                                                         .getValue();
+                                 JavaAnnotationValue defaultRetentionValue = defaultUsage.getValueOrThrow("value");
                                  assertEquals(classPolicy, defaultRetentionValue.getValue());
                               })
                      .run();
@@ -315,13 +316,13 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.AnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
                                  //noinspection unchecked
-                                 List<D.AnnotationValue> values = (List<D.AnnotationValue>) defaultValues.getValueOrThrow("asListOfValues")
-                                                                                                         .getValue();
-                                 List<Object> list = values.stream().map(D.AnnotationValue::getValue).toList();
+                                 List<JavaAnnotationValue> values = (List<JavaAnnotationValue>) defaultValues.getValueOrThrow("asListOfValues")
+                                                                                                             .getValue();
+                                 List<Object> list = values.stream().map(JavaAnnotationValue::getValue).toList();
                               })
                      .run();
    }
@@ -357,12 +358,12 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.AnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
                                  assertTrue(defaultValues.getValues().values()
                                                          .stream()
-                                                         .allMatch(D.AnnotationValue::isDefault));
+                                                         .allMatch(JavaAnnotationValue::isDefault));
                               })
                      .run();
    }
@@ -384,10 +385,10 @@ class AnnotationUsageTest
                                                                        """)
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("AnnotationUsageExample");
-                                 D.Field field = cClass.getFieldOrThrow("testField");
-                                 D.AnnotationUsage overwrittenStringValue = field.getAnnotationUsages().get(0);
-                                 D.AnnotationValue annotationValue = overwrittenStringValue.getValueOrThrow("stingValue");
+                                 JavaClass cClass = context.getClassOrThrow("AnnotationUsageExample");
+                                 JavaField field = cClass.getFieldOrThrow("testField");
+                                 JavaAnnotationUsage overwrittenStringValue = field.getAnnotationUsages().get(0);
+                                 JavaAnnotationValue annotationValue = overwrittenStringValue.getValueOrThrow("stingValue");
                                  assertFalse(annotationValue.isDefault());
                                  assertEquals("custom Value", annotationValue.getValue());
                               })

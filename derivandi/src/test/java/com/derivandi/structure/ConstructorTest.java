@@ -1,6 +1,8 @@
 package com.derivandi.structure;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.model.JavaConstructor;
+import com.derivandi.api.model.JavaParameter;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -17,8 +19,8 @@ class ConstructorTest
       processorTest().withCodeToCompile("DefaultConstructorExample.java", "public class DefaultConstructorExample{}")
                      .process(context ->
                               {
-                                 D.Class example = context.getClassOrThrow("DefaultConstructorExample");
-                                 D.Constructor constructor = example.getConstructors().get(0);
+                                 JavaClass example = context.getClassOrThrow("DefaultConstructorExample");
+                                 JavaConstructor constructor = example.getConstructors().get(0);
 
                                  assertEquals(0, constructor.getParameters().size());
                               })
@@ -31,10 +33,10 @@ class ConstructorTest
       processorTest().withCodeToCompile("ConstructorExample.java", "public class ConstructorExample {public ConstructorExample(Long id) {}}")
                      .process(context ->
                               {
-                                 D.Class example = context.getClassOrThrow("ConstructorExample");
-                                 D.Class aLong = context.getClassOrThrow("java.lang.Long");
-                                 D.Constructor constructor = example.getConstructors().get(0);
-                                 List<D.Parameter> parameters = constructor.getParameters();
+                                 JavaClass example = context.getClassOrThrow("ConstructorExample");
+                                 JavaClass aLong = context.getClassOrThrow("java.lang.Long");
+                                 JavaConstructor constructor = example.getConstructors().get(0);
+                                 List<JavaParameter> parameters = constructor.getParameters();
 
                                  assertEquals(1, parameters.size());
                                  assertEquals(aLong, parameters.get(0).getType());
@@ -48,9 +50,9 @@ class ConstructorTest
       processorTest().withCodeToCompile("ConstructorExample.java", "public class ConstructorExample {public ConstructorExample(Long id) {}}")
                      .process(context ->
                               {
-                                 D.Class aLong = context.getClassOrThrow("java.lang.Long");
-                                 D.Class example = context.getClassOrThrow("ConstructorExample");
-                                 D.Constructor constructor = example.getConstructors().get(0);
+                                 JavaClass aLong = context.getClassOrThrow("java.lang.Long");
+                                 JavaClass example = context.getClassOrThrow("ConstructorExample");
+                                 JavaConstructor constructor = example.getConstructors().get(0);
 
                                  assertEquals(List.of(aLong), constructor.getParameterTypes());
                               })
@@ -70,9 +72,9 @@ class ConstructorTest
                                                                    """)
                      .process(context ->
                               {
-                                 D.Class ioException = context.getClassOrThrow("java.io.IOException");
-                                 D.Class example = context.getClassOrThrow("ConstructorExample");
-                                 List<D.Constructor> constructors = example.getConstructors();
+                                 JavaClass ioException = context.getClassOrThrow("java.io.IOException");
+                                 JavaClass example = context.getClassOrThrow("ConstructorExample");
+                                 List<JavaConstructor> constructors = example.getConstructors();
 
                                  assertEquals(emptyList(), constructors.get(0).getThrows());
                                  assertEquals(List.of(ioException), constructors.get(1).getThrows());
@@ -93,8 +95,8 @@ class ConstructorTest
                                                                    """)
                      .process(context ->
                               {
-                                 D.Class example = context.getClassOrThrow("ConstructorExample");
-                                 List<D.Constructor> constructors = example.getConstructors();
+                                 JavaClass example = context.getClassOrThrow("ConstructorExample");
+                                 List<JavaConstructor> constructors = example.getConstructors();
                                  assertFalse(constructors.get(0).isVarArgs());
                                  assertTrue(constructors.get(1).isVarArgs());
                               })
@@ -115,8 +117,8 @@ class ConstructorTest
                                                                    """)
                      .process(context ->
                               {
-                                 D.Class example = context.getClassOrThrow("ConstructorExample");
-                                 D.Constructor constructor = example.getConstructors().get(0);
+                                 JavaClass example = context.getClassOrThrow("ConstructorExample");
+                                 JavaConstructor constructor = example.getConstructors().get(0);
                                  assertEquals(example, constructor.getSurrounding());
                               })
                      .run();
@@ -135,13 +137,13 @@ class ConstructorTest
                                                                 """)
                      .process(context ->
                               {
-                                 D.Class defaultConstructorExample = context.getClassOrThrow("DefaultConstructorExample");
-                                 D.Constructor defaultConstructor = defaultConstructorExample.getConstructors().get(0);
+                                 JavaClass defaultConstructorExample = context.getClassOrThrow("DefaultConstructorExample");
+                                 JavaConstructor defaultConstructor = defaultConstructorExample.getConstructors().get(0);
                                  assertTrue(defaultConstructor.getReceiverType().isEmpty());
 
-                                 D.Class example = context.getClassOrThrow("ReceiverExample");
-                                 D.Class inner = context.getClassOrThrow("ReceiverExample.Inner");
-                                 D.Constructor constructor = inner.getConstructors().get(0);
+                                 JavaClass example = context.getClassOrThrow("ReceiverExample");
+                                 JavaClass inner = context.getClassOrThrow("ReceiverExample.Inner");
+                                 JavaConstructor constructor = inner.getConstructors().get(0);
                                  assertEquals(example, constructor.getReceiverType().orElseThrow());
                               })
                      .run();

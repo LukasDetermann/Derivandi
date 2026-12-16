@@ -1,6 +1,6 @@
 package com.derivandi;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaAnnotation;
 import org.junit.jupiter.api.Test;
 
 import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
@@ -40,7 +40,7 @@ class TypesafeUsageGeneratorTest
                                     return;
                                  }
 
-                                 D.Annotation myAnnotation = context.getAnnotationOrThrow("MyAnnotation");
+                                 JavaAnnotation myAnnotation = context.getAnnotationOrThrow("MyAnnotation");
 
                                  String declaration = createTypeSafeUsage(myAnnotation).renderDeclaration(createRenderingContext());
                                  String withTimeVariance = declaration.replaceFirst(

@@ -1,15 +1,15 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaVariable;
 import com.derivandi.internal.structure.VariableImpl;
 
 import javax.lang.model.element.VariableElement;
 
 public class VariableAdapter
 {
-   private final D.Variable variable;
+   private final JavaVariable variable;
 
-   VariableAdapter(D.Variable variable)
+   VariableAdapter(JavaVariable variable)
    {
       this.variable = variable;
    }

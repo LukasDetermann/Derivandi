@@ -1,15 +1,15 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaNull;
 import com.derivandi.internal.type.NullImpl;
 
 import javax.lang.model.type.NullType;
 
 public class NullAdapter
 {
-   private final D.Null aNull;
+   private final JavaNull aNull;
 
-   NullAdapter(D.Null aNull)
+   NullAdapter(JavaNull aNull)
    {
       this.aNull = aNull;
    }

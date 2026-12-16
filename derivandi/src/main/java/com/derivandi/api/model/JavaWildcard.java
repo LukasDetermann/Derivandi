@@ -1,0 +1,46 @@
+package com.derivandi.api.model;
+
+import java.util.Collection;
+import java.util.Optional;
+
+/**
+ * {@snippet id = "test":
+ *  List<? extends Number>//@highlight substring="? extends Number"
+ * }
+ * or
+ * {@snippet :
+ *  List<? super Number>//@highlight substring="? super Number"
+ * }
+ */
+non-sealed public interface JavaWildcard
+      extends JavaType,
+              JavaErasable
+{
+   /**
+    * {@snippet :
+    *  List<? extends Number>//@highlight substring="? extends Number"* }
+    */
+   Optional<JavaType> getExtends();
+
+   /**
+    * {@snippet :
+    *  List<? super Number>//@highlight substring="? super Number"
+    * }
+    */
+   Optional<JavaType> getSuper();
+
+   /**
+    * {@snippet class = "com.derivandi.javadoc.WildcardTest" region = "Wildcard.contains"}
+    */
+   boolean contains(JavaReferenceType referenceType);
+
+   /**
+    * Information regarding generics is lost after the compilation. For Example {@code List<String>} becomes {@code List}. This method Does the same.
+    * This can be useful if you want to check if a derivandi implements for example {@link Collection}
+    * {@code typeToTest.erasure().isSubtypeOf(context.getDeclaredOrThrow("java.util.Collection").erasure())}
+    * <p>
+    * for {@link JavaWildcard}s this means for example {@code ? extends java.lang.Number} -&gt; {@code java.lang.Number}
+    */
+   @Override
+   JavaWildcard erasure();
+}

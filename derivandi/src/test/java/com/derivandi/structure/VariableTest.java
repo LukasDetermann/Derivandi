@@ -1,6 +1,9 @@
 package com.derivandi.structure;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.model.JavaConstructor;
+import com.derivandi.api.model.JavaField;
+import com.derivandi.api.model.JavaParameter;
 import org.junit.jupiter.api.Test;
 
 import static com.derivandi.api.test.ProcessorTest.processorTest;
@@ -21,10 +24,10 @@ abstract class VariableTest
                                                                  """)
                      .process(context ->
                               {
-                                 D.Class string = context.getClassOrThrow("java.lang.String");
-                                 D.Class example = context.getClassOrThrow("ParameterExample");
-                                 D.Constructor constructor = example.getConstructors().get(0);
-                                 D.Parameter parameter = constructor.getParameters().get(0);
+                                 JavaClass string = context.getClassOrThrow("java.lang.String");
+                                 JavaClass example = context.getClassOrThrow("ParameterExample");
+                                 JavaConstructor constructor = example.getConstructors().get(0);
+                                 JavaParameter parameter = constructor.getParameters().get(0);
                                  assertTrue(parameter.isSubtypeOf(string));
                               })
                      .run();
@@ -36,9 +39,9 @@ abstract class VariableTest
       processorTest().withCodeToCompile("FieldExample.java", "public class FieldExample{public static final int ID = 2;}")
                      .process(context ->
                               {
-                                 D.Class integer = context.getClassOrThrow("java.lang.Integer");
-                                 D.Class example = context.getClassOrThrow("FieldExample");
-                                 D.Field field = example.getFields().get(0);
+                                 JavaClass integer = context.getClassOrThrow("java.lang.Integer");
+                                 JavaClass example = context.getClassOrThrow("FieldExample");
+                                 JavaField field = example.getFields().get(0);
                                  assertTrue(field.isAssignableFrom(integer));
                               })
                      .run();

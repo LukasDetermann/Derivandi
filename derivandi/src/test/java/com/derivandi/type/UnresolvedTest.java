@@ -1,7 +1,10 @@
 package com.derivandi.type;
 
-import com.derivandi.api.D;
 import com.derivandi.api.dsl.JavaDsl;
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.model.JavaField;
+import com.derivandi.api.model.JavaUnresolved;
+import com.derivandi.api.model.JavaVariableType;
 import org.junit.jupiter.api.Test;
 
 import static com.derivandi.api.test.ProcessorTest.processorTest;
@@ -16,21 +19,21 @@ class UnresolvedTest
       processorTest().withCodeToCompile("HasMissingClass.java", "public class HasMissingClass {Missing field;}")
                      .process(context ->
                               {
-                                 D.Class hasMissingClass = context.getClassOrThrow("HasMissingClass");
-                                 D.Field field = hasMissingClass.getFields().getFirst();
-                                 D.VariableType fieldType = field.getType();
+                                 JavaClass hasMissingClass = context.getClassOrThrow("HasMissingClass");
+                                 JavaField field = hasMissingClass.getFields().getFirst();
+                                 JavaVariableType fieldType = field.getType();
 
                                  if (context.isFirstRound())
                                  {
-                                    assertInstanceOf(D.Unresolved.class, fieldType);
-                                    D.Unresolved unresolved = (D.Unresolved) fieldType;
+                                    assertInstanceOf(JavaUnresolved.class, fieldType);
+                                    JavaUnresolved unresolved = (JavaUnresolved) fieldType;
                                     assertEquals("Missing", unresolved.getName());
 
                                     context.writeAndCompileSourceFile(JavaDsl.class_().noPackage().name("Missing"));
                                  }
                                  else
                                  {
-                                    assertInstanceOf(D.Class.class, fieldType);
+                                    assertInstanceOf(JavaClass.class, fieldType);
                                  }
                               })
                      .run();

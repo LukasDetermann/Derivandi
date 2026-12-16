@@ -1,8 +1,10 @@
 package com.derivandi.internal.directive;
 
-import com.derivandi.api.D;
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.JavaExports;
+import com.derivandi.api.model.JavaModule;
+import com.derivandi.api.model.JavaPackage;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.ModuleElement;
@@ -12,7 +14,7 @@ import java.util.Objects;
 
 import static com.derivandi.api.dsl.JavaDsl.exports;
 
-public class ExportsImpl extends DirectiveImpl implements D.Exports
+public class ExportsImpl extends DirectiveImpl implements JavaExports
 {
 
    private final ModuleElement.ExportsDirective exportsDirective;
@@ -24,13 +26,13 @@ public class ExportsImpl extends DirectiveImpl implements D.Exports
    }
 
    @Override
-   public D.Package getPackage()
+   public JavaPackage getPackage()
    {
       return Adapters.adapt(getApi(), exportsDirective.getPackage());
    }
 
    @Override
-   public List<D.Module> getTargetModules()
+   public List<JavaModule> getTargetModules()
    {
       return exportsDirective.getTargetModules() == null ?
              Collections.emptyList() :
@@ -63,7 +65,7 @@ public class ExportsImpl extends DirectiveImpl implements D.Exports
    @Override
    public final boolean equals(Object o)
    {
-      return o instanceof D.Exports exports &&
+      return o instanceof JavaExports exports &&
              Objects.equals(getPackage(), exports.getPackage()) &&
              Objects.equals(getTargetModules(), exports.getTargetModules());
    }

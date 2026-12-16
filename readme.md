@@ -66,23 +66,27 @@ It is based on Annotation Processing, also called Annotation Processing Tool (AP
 ```java
 package org.example;
 
-import com.derivandi.api.D;
 import com.derivandi.api.processor.*;
 
 
-public final class MyProcessor extends DerivandiProcessor {
-   
-	@Override
-	public ProcessorConfiguration buildProcessor(ProcessorBuilder builder) {
-		return builder.process(BuildableProcessor::process);
-	}
+public final class MyProcessor
+      extends DerivandiProcessor
+{
 
-	private static void process(SimpleContext context) {
+   @Override
+   public ProcessorConfiguration buildProcessor(ProcessorBuilder builder)
+   {
+      return builder.process(BuildableProcessor::process);
+   }
 
-		for (D.Class annotated : context.getClassesAnnotatedWith(/** todo */)) {
+   private static void process(SimpleContext context)
+   {
+
+      for (D.Class annotated : context.getClassesAnnotatedWith(/** todo */))
+      {
          //do stuff
-		}
-	}
+      }
+   }
 }
 ```
 ### Register the Processor

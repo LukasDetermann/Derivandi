@@ -1,7 +1,9 @@
 package com.derivandi.internal.type;
 
-import com.derivandi.api.D;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.JavaArray;
+import com.derivandi.api.model.JavaType;
+import com.derivandi.api.model.JavaWildcard;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.type.ArrayType;
@@ -10,7 +12,7 @@ import java.util.Objects;
 
 import static com.derivandi.api.adapter.Adapters.adapt;
 
-public final class ArrayImpl extends TypeImpl<ArrayType> implements D.Array
+public final class ArrayImpl extends TypeImpl<ArrayType> implements JavaArray
 {
 
    public ArrayImpl(SimpleContext context, ArrayType arrayType)
@@ -19,19 +21,19 @@ public final class ArrayImpl extends TypeImpl<ArrayType> implements D.Array
    }
 
    @Override
-   public boolean isSubtypeOf(D.Type type)
+   public boolean isSubtypeOf(JavaType type)
    {
       return adapt(getApi()).toTypes().isSubtype(adapt(type).toTypeMirror(), getMirror());
    }
 
    @Override
-   public D.Type getComponentType()
+   public JavaType getComponentType()
    {
       return adapt(getApi(), getMirror().getComponentType());
    }
 
    @Override
-   public List<D.Type> getDirectSuperTypes()
+   public List<JavaType> getDirectSuperTypes()
    {
       return adapt(getApi()).toTypes()
                        .directSupertypes(getMirror())
@@ -41,31 +43,31 @@ public final class ArrayImpl extends TypeImpl<ArrayType> implements D.Array
    }
 
    @Override
-   public D.Array asArray()
+   public JavaArray asArray()
    {
       return adapt(getApi(), adapt(getApi()).toTypes().getArrayType(getMirror()));
    }
 
    @Override
-   public D.Wildcard asExtendsWildcard()
+   public JavaWildcard asExtendsWildcard()
    {
       return adapt(getApi(), adapt(getApi()).toTypes().getWildcardType(getMirror(), null));
    }
 
    @Override
-   public D.Wildcard asSuperWildcard()
+   public JavaWildcard asSuperWildcard()
    {
       return adapt(getApi(), adapt(getApi()).toTypes().getWildcardType(null, getMirror()));
    }
 
    @Override
-   public boolean isSameType(D.Type type)
+   public boolean isSameType(JavaType type)
    {
       return equals(type);
    }
 
    @Override
-   public D.Array erasure()
+   public JavaArray erasure()
    {
       return adapt(getApi(), ((ArrayType) adapt(getApi()).toTypes().erasure(getMirror())));
    }
@@ -85,7 +87,7 @@ public final class ArrayImpl extends TypeImpl<ArrayType> implements D.Array
    @Override
    public boolean equals(Object other)
    {
-      return other instanceof D.Array array &&
+      return other instanceof JavaArray array &&
              Objects.equals(getComponentType(), array.getComponentType());
    }
 

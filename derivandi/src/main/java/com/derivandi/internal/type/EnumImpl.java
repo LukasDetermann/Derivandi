@@ -1,8 +1,9 @@
 package com.derivandi.internal.type;
 
-import com.derivandi.api.D;
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.JavaEnum;
+import com.derivandi.api.model.JavaEnumConstant;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.ElementKind;
@@ -16,7 +17,7 @@ import static com.derivandi.api.dsl.JavaDsl.innerEnum;
 
 public class EnumImpl
       extends DeclaredImpl
-      implements D.Enum
+      implements JavaEnum
 {
    public EnumImpl(SimpleContext context, DeclaredType declaredTypeMirror)
    {
@@ -29,14 +30,14 @@ public class EnumImpl
    }
 
    @Override
-   public List<D.EnumConstant> getEnumConstants()
+   public List<JavaEnumConstant> getEnumConstants()
    {
       return getElement().getEnclosedElements()
                          .stream()
                          .filter(element -> ElementKind.ENUM_CONSTANT.equals(element.getKind()))
                          .map(VariableElement.class::cast)
                          .map(variableElement -> Adapters.adapt(getApi(), variableElement))
-                         .map(D.EnumConstant.class::cast)
+                         .map(JavaEnumConstant.class::cast)
                          .toList();
    }
 
@@ -90,7 +91,7 @@ public class EnumImpl
    @Override
    public boolean equals(Object other)
    {
-      return equals(D.Enum.class, other);
+      return equals(JavaEnum.class, other);
    }
 
    @Override

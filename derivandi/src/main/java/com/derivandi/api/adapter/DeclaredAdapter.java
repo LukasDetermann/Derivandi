@@ -1,6 +1,6 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaDeclared;
 import com.derivandi.internal.type.DeclaredImpl;
 
 import javax.lang.model.element.TypeElement;
@@ -8,9 +8,9 @@ import javax.lang.model.type.DeclaredType;
 
 public class DeclaredAdapter
 {
-   private final D.Declared declared;
+   private final JavaDeclared declared;
 
-   DeclaredAdapter(D.Declared declared)
+   DeclaredAdapter(JavaDeclared declared)
    {
       this.declared = declared;
    }

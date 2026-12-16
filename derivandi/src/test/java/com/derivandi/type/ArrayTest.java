@@ -1,6 +1,6 @@
 package com.derivandi.type;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -15,16 +15,16 @@ class ArrayTest
    {
       processorTest().process(context ->
                               {
-                                 D.Class string = context.getClassOrThrow("java.lang.String");
-                                 D.Array stringArray1 = string.asArray();
-                                 D.Array stringArray2 = string.asArray();
+                                 JavaClass string = context.getClassOrThrow("java.lang.String");
+                                 JavaArray stringArray1 = string.asArray();
+                                 JavaArray stringArray2 = string.asArray();
 
                                  assertTrue(stringArray1.isSubtypeOf(stringArray2));
 
-                                 D.Interface collection = context.getInterfaceOrThrow("java.util.Collection");
-                                 D.Array collectionArray = collection.asArray();
-                                 D.Interface iterable = context.getInterfaceOrThrow("java.lang.Iterable");
-                                 D.Array iterableArray = iterable.asArray();
+                                 JavaInterface collection = context.getInterfaceOrThrow("java.util.Collection");
+                                 JavaArray collectionArray = collection.asArray();
+                                 JavaInterface iterable = context.getInterfaceOrThrow("java.lang.Iterable");
+                                 JavaArray iterableArray = iterable.asArray();
                                  assertFalse(collectionArray.isSubtypeOf(iterableArray));
                               })
                      .run();
@@ -35,8 +35,8 @@ class ArrayTest
    {
       processorTest().process(context ->
                               {
-                                 D.Class string = context.getClassOrThrow("java.lang.String");
-                                 D.Array stringArray = string.asArray();
+                                 JavaClass string = context.getClassOrThrow("java.lang.String");
+                                 JavaArray stringArray = string.asArray();
                                  assertEquals(string, stringArray.getComponentType());
                               })
                      .run();
@@ -47,24 +47,24 @@ class ArrayTest
    {
       processorTest().process(context ->
                               {
-                                 D.Class string = context.getClassOrThrow("java.lang.String");
-                                 D.Class object = context.getClassOrThrow("java.lang.Object");
-                                 D.Array stringArray = string.asArray();
-                                 D.Array objectArray = object.asArray();
+                                 JavaClass string = context.getClassOrThrow("java.lang.String");
+                                 JavaClass object = context.getClassOrThrow("java.lang.Object");
+                                 JavaArray stringArray = string.asArray();
+                                 JavaArray objectArray = object.asArray();
 
-                                 List<D.Type> superTypes = stringArray.getDirectSuperTypes();
+                                 List<JavaType> superTypes = stringArray.getDirectSuperTypes();
                                  assertEquals(1, superTypes.size());
                                  assertEquals(objectArray, superTypes.get(0));
 
-                                 D.Primitive cint = context.getConstants().getPrimitiveInt();
+                                 JavaPrimitive cint = context.getConstants().getPrimitiveInt();
 
-                                 D.Array intArray = cint.asArray();
-                                 D.Interface serializable = context.getInterfaceOrThrow("java.io.Serializable");
-                                 D.Interface cloneable = context.getInterfaceOrThrow("java.lang.Cloneable");
+                                 JavaArray intArray = cint.asArray();
+                                 JavaInterface serializable = context.getInterfaceOrThrow("java.io.Serializable");
+                                 JavaInterface cloneable = context.getInterfaceOrThrow("java.lang.Cloneable");
 
-                                 List<D.Type> intArraySuperTypes = intArray.getDirectSuperTypes();
+                                 List<JavaType> intArraySuperTypes = intArray.getDirectSuperTypes();
                                  assertEquals(1, intArraySuperTypes.size());
-                                 List<D.Type> bounds = ((D.Generic) intArraySuperTypes.get(0)).getBounds();
+                                 List<JavaType> bounds = ((JavaGeneric) intArraySuperTypes.get(0)).getBounds();
                                  assertEquals(List.of(serializable, cloneable), bounds);
                               })
                      .run();

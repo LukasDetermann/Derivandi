@@ -1,6 +1,7 @@
 package com.derivandi.structure;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.model.JavaPackage;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -23,11 +24,11 @@ class PackageTest
                               {
                                  assertTrue(context.getPackage("asdkfh").isEmpty());
 
-                                 D.Class anyClass = context.getClassOrThrow(
+                                 JavaClass anyClass = context.getClassOrThrow(
                                        "com.derivandi.example.processed.test.packagee.not_empty.AnyClass");
 
-                                 D.Package cPackage = context.getPackage("com.derivandi.example.processed.test.packagee.not_empty")
-                                                             .get(0);
+                                 JavaPackage cPackage = context.getPackage("com.derivandi.example.processed.test.packagee.not_empty")
+                                                               .get(0);
 
                                  assertEquals(List.of(anyClass), cPackage.getDeclared());
                               })

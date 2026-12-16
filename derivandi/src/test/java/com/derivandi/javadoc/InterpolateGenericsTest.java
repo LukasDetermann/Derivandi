@@ -1,6 +1,6 @@
 package com.derivandi.javadoc;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -21,22 +21,22 @@ public class InterpolateGenericsTest
                      .process(context ->
                               {
                                  //@start region="InterpolateGenerics.interpolateGenerics"
-                                 D.Class myClass = context.getClassOrThrow("MyClass");
-                                 D.Declared string = context.getDeclaredOrThrow("java.lang.String");
+                                 JavaClass myClass = context.getClassOrThrow("MyClass");
+                                 JavaDeclared string = context.getDeclaredOrThrow("java.lang.String");
 
-                                 D.Class withGenerics = myClass.withGenerics(string,
-                                                                             //the unboundWildcard will be replaced with the result
-                                                                             context.getConstants().getUnboundWildcard());
+                                 JavaClass withGenerics = myClass.withGenerics(string,
+                                                                               //the unboundWildcard will be replaced with the result
+                                                                               context.getConstants().getUnboundWildcard());
 
-                                 D.Class capture = withGenerics.capture();
+                                 JavaClass capture = withGenerics.capture();
 
-                                 D.Type stringRep = Optional.of(capture.getGenericUsages().get(1))
-                                                            .map(D.Generic.class::cast)
-                                                            .map(D.Generic::getBound)
-                                                            .map(D.Interface.class::cast)
-                                                            .map(D.Interface::getGenericUsages)
-                                                            .map(types -> types.get(0))
-                                                            .orElseThrow();
+                                 JavaType stringRep = Optional.of(capture.getGenericUsages().get(1))
+                                                              .map(JavaGeneric.class::cast)
+                                                              .map(JavaGeneric::getBound)
+                                                              .map(JavaInterface.class::cast)
+                                                              .map(JavaInterface::getGenericUsages)
+                                                              .map(types -> types.get(0))
+                                                              .orElseThrow();
 
                                  Assertions.assertEquals(string, stringRep);
                                  //@end

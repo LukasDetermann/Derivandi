@@ -1,15 +1,15 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaRequires;
 import com.derivandi.internal.directive.RequiresImpl;
 
 import javax.lang.model.element.ModuleElement;
 
 public class RequiresAdapter
 {
-   private final D.Requires requires;
+   private final JavaRequires requires;
 
-   RequiresAdapter(D.Requires requires)
+   RequiresAdapter(JavaRequires requires)
    {
       this.requires = requires;
    }

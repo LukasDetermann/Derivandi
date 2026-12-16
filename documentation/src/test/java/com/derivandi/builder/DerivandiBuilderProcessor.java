@@ -1,7 +1,8 @@
 package com.derivandi.builder;
 
-import com.derivandi.api.D;
 import com.derivandi.api.dsl.class_.ClassBodyStep;
+import com.derivandi.api.model.JavaBeanProperty;
+import com.derivandi.api.model.JavaClass;
 import com.derivandi.api.processor.DerivandiProcessor;
 import com.derivandi.api.processor.ProcessorBuilder;
 import com.derivandi.api.processor.ProcessorConfiguration;
@@ -30,7 +31,7 @@ public class DerivandiBuilderProcessor
    private static void process(SimpleContext context)
    {
       // iterate over every class annotated with the BuilderPattern annotation
-      for (D.Class toBuild : context.getClassesAnnotatedWith(BUILDER_PATTERN))
+      for (JavaClass toBuild : context.getClassesAnnotatedWith(BUILDER_PATTERN))
       {
          // create the Builder Class
          ClassBodyStep step = class_().package_(toBuild.getPackage().getQualifiedName())
@@ -40,10 +41,10 @@ public class DerivandiBuilderProcessor
          List<String> setterInvocations = new ArrayList<>();
 
          // loop over all needed properties
-         for (D.Property property : toBuild.getProperties()
-                                           .stream()
-                                           .filter(D.Property::isMutable)
-                                           .toList())
+         for (JavaBeanProperty property : toBuild.getProperties()
+                                                 .stream()
+                                                 .filter(JavaBeanProperty::isMutable)
+                                                 .toList())
          {
             String propertyName = property.getName();
 

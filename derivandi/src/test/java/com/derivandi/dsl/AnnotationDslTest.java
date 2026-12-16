@@ -1,9 +1,9 @@
 package com.derivandi.dsl;
 
-import com.derivandi.api.Modifier;
 import com.derivandi.api.dsl.JavaDsl;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.annotation.AnnotationImportStep;
+import com.derivandi.api.model.JavaModifier;
 import org.junit.jupiter.api.Test;
 
 import static com.derivandi.api.dsl.JavaDsl.annotation;
@@ -52,7 +52,7 @@ class AnnotationDslTest
                    
                    public dings abstract public protected private sealed non-sealed strictfp @interface MyInterface {
                    }""",
-                   ANNOTATION.modifier(Modifier.PUBLIC)
+                   ANNOTATION.modifier(JavaModifier.PUBLIC)
                              .modifier("dings")
                              .abstract_()
                              .public_()

@@ -1,15 +1,15 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaArray;
 import com.derivandi.internal.type.ArrayImpl;
 
 import javax.lang.model.type.ArrayType;
 
 public class ArrayAdapter
 {
-   private final D.Array array;
+   private final JavaArray array;
 
-   ArrayAdapter(D.Array array)
+   ArrayAdapter(JavaArray array)
    {
       this.array = array;
    }

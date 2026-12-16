@@ -1,7 +1,7 @@
 package com.derivandi.internal.type;
 
-import com.derivandi.api.D;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.JavaVoid;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.type.NoType;
@@ -9,7 +9,7 @@ import java.util.Objects;
 
 public class VoidImpl
       extends TypeImpl<NoType>
-      implements D.Void
+      implements JavaVoid
 {
    public VoidImpl(SimpleContext context, NoType typeMirror)
    {
@@ -19,13 +19,13 @@ public class VoidImpl
    @Override
    public boolean equals(Object other)
    {
-      return other instanceof D.Void;
+      return other instanceof JavaVoid;
    }
 
    @Override
    public int hashCode()
    {
-      return Objects.hash(D.Void.class);
+      return Objects.hash(JavaVoid.class);
    }
 
    @Override

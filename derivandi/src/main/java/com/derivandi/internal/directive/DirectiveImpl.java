@@ -1,6 +1,6 @@
 package com.derivandi.internal.directive;
 
-import com.derivandi.api.Origin;
+import com.derivandi.api.model.JavaOrigin;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.ModuleElement;
@@ -23,7 +23,7 @@ public abstract class DirectiveImpl
       return context;
    }
 
-   public Origin getOrigin()
+   public JavaOrigin getOrigin()
    {
       return adapt(adapt(getApi()).toElements().getOrigin(declaringModule, getMirror()));
    }

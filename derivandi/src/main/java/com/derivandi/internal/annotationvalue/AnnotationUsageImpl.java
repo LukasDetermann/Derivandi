@@ -1,10 +1,9 @@
 package com.derivandi.internal.annotationvalue;
 
-import com.derivandi.api.D;
-import com.derivandi.api.Origin;
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.annotation_usage.AnnotationUsageNameStep;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.AnnotatedConstruct;
@@ -19,13 +18,13 @@ import static com.derivandi.api.adapter.Adapters.adapt;
 import static com.derivandi.api.dsl.JavaDsl.annotationUsage;
 
 public class AnnotationUsageImpl
-      implements D.AnnotationUsage
+      implements JavaAnnotationUsage
 {
    private final SimpleContext context;
    private final AnnotationMirror annotationMirror;
    private final AnnotatedConstruct annotated;
 
-   private Map<D.Method, D.AnnotationValue> values;
+   private Map<JavaMethod, JavaAnnotationValue> values;
 
    public AnnotationUsageImpl(SimpleContext context, AnnotatedConstruct annotated, AnnotationMirror annotationMirror)
    {
@@ -35,7 +34,7 @@ public class AnnotationUsageImpl
    }
 
    @Override
-   public Map<D.Method, D.AnnotationValue> getValues()
+   public Map<JavaMethod, JavaAnnotationValue> getValues()
    {
       if (values == null)
       {
@@ -48,7 +47,7 @@ public class AnnotationUsageImpl
 
          for (Map.Entry<? extends ExecutableElement, ? extends AnnotationValue> entry : withDefaults.entrySet())
          {
-            values.put((D.Method) Adapters.adapt(context, entry.getKey()),
+            values.put((JavaMethod) Adapters.adapt(context, entry.getKey()),
                        Adapters.adapt(context, withoutDefaults.get(entry.getKey()), withDefaults.get(entry.getKey())));
          }
       }
@@ -56,7 +55,7 @@ public class AnnotationUsageImpl
    }
 
    @Override
-   public Origin getOrigin()
+   public JavaOrigin getOrigin()
    {
       if (annotated == null)
       {
@@ -66,9 +65,9 @@ public class AnnotationUsageImpl
    }
 
    @Override
-   public D.Annotation getAnnotation()
+   public JavaAnnotation getAnnotation()
    {
-      return (D.Annotation) adapt(getApi(), annotationMirror.getAnnotationType());
+      return (JavaAnnotation) adapt(getApi(), annotationMirror.getAnnotationType());
    }
 
    @Override
@@ -92,7 +91,7 @@ public class AnnotationUsageImpl
    {
       AnnotationUsageNameStep nameStep = annotationUsage().type(getAnnotation());
 
-      for (Map.Entry<? extends D.Method, ? extends D.AnnotationValue> entry : getValues().entrySet())
+      for (Map.Entry<? extends JavaMethod, ? extends JavaAnnotationValue> entry : getValues().entrySet())
       {
          nameStep = nameStep.name(entry.getKey().getName()).value(entry.getValue());
       }
@@ -113,7 +112,7 @@ public class AnnotationUsageImpl
       {
          return true;
       }
-      if (!(other instanceof D.AnnotationUsage otherAnnotationUsage))
+      if (!(other instanceof JavaAnnotationUsage otherAnnotationUsage))
       {
          return false;
       }

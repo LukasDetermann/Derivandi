@@ -1,9 +1,12 @@
 package com.derivandi.internal.type;
 
-import com.derivandi.api.D;
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.adapter.TypeAdapter;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.JavaGeneric;
+import com.derivandi.api.model.JavaRecord;
+import com.derivandi.api.model.JavaRecordComponent;
+import com.derivandi.api.model.JavaType;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.TypeElement;
@@ -18,7 +21,7 @@ import static java.util.Arrays.stream;
 
 public class RecordImpl
       extends DeclaredImpl
-      implements D.Record
+      implements JavaRecord
 {
    public RecordImpl(SimpleContext context, DeclaredType declaredTypeMirror)
    {
@@ -31,7 +34,7 @@ public class RecordImpl
    }
 
    @Override
-   public List<D.RecordComponent> getRecordComponents()
+   public List<JavaRecordComponent> getRecordComponents()
    {
       return getElement().getRecordComponents()
                          .stream()
@@ -40,7 +43,7 @@ public class RecordImpl
    }
 
    @Override
-   public List<D.Type> getGenericUsages()
+   public List<JavaType> getGenericUsages()
    {
       return getMirror().getTypeArguments()
                         .stream()
@@ -49,7 +52,7 @@ public class RecordImpl
    }
 
    @Override
-   public List<D.Generic> getGenericDeclarations()
+   public List<JavaGeneric> getGenericDeclarations()
    {
       return getElement().getTypeParameters()
                          .stream()
@@ -58,7 +61,7 @@ public class RecordImpl
    }
 
    @Override
-   public D.Record withGenerics(D.Type... generics)
+   public JavaRecord withGenerics(JavaType... generics)
    {
       if (generics.length == 0 || getGenericDeclarations().size() != generics.length)
       {
@@ -74,27 +77,27 @@ public class RecordImpl
             .map(TypeAdapter::toTypeMirror)
             .toArray(TypeMirror[]::new);
 
-      return (D.Record) adapt(getApi(), adapt(getApi()).toTypes().getDeclaredType(getElement(), typeMirrors));
+      return (JavaRecord) adapt(getApi(), adapt(getApi()).toTypes().getDeclaredType(getElement(), typeMirrors));
    }
 
    @Override
-   public D.Record withGenerics(String... qualifiedGenerics)
+   public JavaRecord withGenerics(String... qualifiedGenerics)
    {
       return withGenerics(stream(qualifiedGenerics)
                                 .map(name -> getApi().getDeclaredOrThrow(name))
-                                .toArray(D.Type[]::new));
+                                .toArray(JavaType[]::new));
    }
 
    @Override
-   public D.Record capture()
+   public JavaRecord capture()
    {
-      return (D.Record) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().capture(getMirror())));
+      return (JavaRecord) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().capture(getMirror())));
    }
 
    @Override
-   public D.Record erasure()
+   public JavaRecord erasure()
    {
-      return (D.Record) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().erasure(getMirror())));
+      return (JavaRecord) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().erasure(getMirror())));
    }
 
    @Override
@@ -151,7 +154,7 @@ public class RecordImpl
    @Override
    public boolean equals(Object other)
    {
-      return equals(D.Record.class, other);
+      return equals(JavaRecord.class, other);
    }
 
    @Override

@@ -1,6 +1,6 @@
 package com.derivandi.api.dsl.field;
 
-import com.derivandi.api.Modifier;
+import com.derivandi.api.model.JavaModifier;
 import org.jetbrains.annotations.Contract;
 
 import java.util.Set;
@@ -12,13 +12,13 @@ public interface FieldModifierStep
    FieldModifierStep modifier(String... modifiers);
 
    @Contract(value = "_ -> new", pure = true)
-   default FieldModifierStep modifier(Modifier... modifiers)
+   default FieldModifierStep modifier(JavaModifier... modifiers)
    {
       return modifier(Set.of(modifiers));
    }
 
    @Contract(value = "_ -> new", pure = true)
-   FieldModifierStep modifier(Set<Modifier> modifiers);
+   FieldModifierStep modifier(Set<JavaModifier> modifiers);
 
    @Contract(value = " -> new", pure = true)
    FieldModifierStep public_();

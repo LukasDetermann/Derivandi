@@ -1,6 +1,7 @@
 package com.derivandi.type;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.model.JavaPrimitive;
 import org.junit.jupiter.api.Test;
 
 import static com.derivandi.api.test.ProcessorTest.processorTest;
@@ -15,10 +16,10 @@ class PrimitiveTest
    {
       processorTest().process(context ->
                               {
-                                 D.Primitive primitiveInt = context.getConstants().getPrimitiveInt();
+                                 JavaPrimitive primitiveInt = context.getConstants().getPrimitiveInt();
 
-                                 D.Class number = context.getClassOrThrow("java.lang.Number");
-                                 D.Class string = context.getClassOrThrow("java.lang.String");
+                                 JavaClass number = context.getClassOrThrow("java.lang.Number");
+                                 JavaClass string = context.getClassOrThrow("java.lang.String");
 
                                  assertTrue(primitiveInt.isAssignableFrom(number));
                                  assertTrue(primitiveInt.isAssignableFrom(primitiveInt));

@@ -1,9 +1,9 @@
 package com.derivandi.api.processor;
 
-import com.derivandi.api.D;
 import com.derivandi.api.dsl.declared.DeclaredRenderable;
 import com.derivandi.api.dsl.module.ModuleRenderable;
 import com.derivandi.api.dsl.package_.PackageRenderable;
+import com.derivandi.api.model.*;
 
 import javax.tools.FileObject;
 import javax.tools.StandardLocation;
@@ -25,11 +25,11 @@ import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
  *    <li>get anything that is annotated {@link #getAnnotatedWith(String)}</li>
  *    <li>get already compiled sources {@link #getDeclaredOrThrow(String)} for example</li>
  *    <li>get constants {@link #getConstants()}</li>
- *    <li>log using {@link #logAndRaiseError(String)} or log at {@link #logAndRaiseErrorAt(D.Annotationable, String)}</li>
+ *    <li>log using {@link #logAndRaiseError(String)} or log at {@link #logAndRaiseErrorAt(JavaAnnotationable, String)}</li>
  * </ul>
  *
  * @see DerivandiProcessor
- * @see D.Type
+ * @see JavaType
  */
 public interface SimpleContext
 {
@@ -41,7 +41,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Annotationable> getAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaAnnotationable> getAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -51,7 +51,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Annotationable> getAnnotatedWith(D.Annotation annotation);
+   Set<JavaAnnotationable> getAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -61,7 +61,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Declared> getDeclaredAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaDeclared> getDeclaredAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -71,7 +71,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Declared> getDeclaredAnnotatedWith(D.Annotation annotation);
+   Set<JavaDeclared> getDeclaredAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -81,7 +81,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Class> getClassesAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaClass> getClassesAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -91,7 +91,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Class> getClassesAnnotatedWith(D.Annotation annotation);
+   Set<JavaClass> getClassesAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -101,7 +101,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Enum> getEnumsAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaEnum> getEnumsAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -111,7 +111,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Enum> getEnumsAnnotatedWith(D.Annotation annotation);
+   Set<JavaEnum> getEnumsAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -121,7 +121,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Interface> getInterfacesAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaInterface> getInterfacesAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -131,7 +131,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Interface> getInterfacesAnnotatedWith(D.Annotation annotation);
+   Set<JavaInterface> getInterfacesAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -141,7 +141,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Record> getRecordsAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaRecord> getRecordsAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -151,7 +151,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Record> getRecordsAnnotatedWith(D.Annotation annotation);
+   Set<JavaRecord> getRecordsAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -161,7 +161,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Field> getFieldsAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaField> getFieldsAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -171,7 +171,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Field> getFieldsAnnotatedWith(D.Annotation annotation);
+   Set<JavaField> getFieldsAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -181,7 +181,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Parameter> getParametersAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaParameter> getParametersAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -191,7 +191,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Parameter> getParametersAnnotatedWith(D.Annotation annotation);
+   Set<JavaParameter> getParametersAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -201,7 +201,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Method> getMethodsAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaMethod> getMethodsAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -211,7 +211,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Method> getMethodsAnnotatedWith(D.Annotation annotation);
+   Set<JavaMethod> getMethodsAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -221,7 +221,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Constructor> getConstructorsAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaConstructor> getConstructorsAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -231,7 +231,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Constructor> getConstructorsAnnotatedWith(D.Annotation annotation);
+   Set<JavaConstructor> getConstructorsAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -241,7 +241,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Annotation> getAnnotationsAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaAnnotation> getAnnotationsAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -251,7 +251,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Annotation> getAnnotationsAnnotatedWith(D.Annotation annotation);
+   Set<JavaAnnotation> getAnnotationsAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -261,7 +261,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Package> getPackagesAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaPackage> getPackagesAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -271,7 +271,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Package> getPackagesAnnotatedWith(D.Annotation annotation);
+   Set<JavaPackage> getPackagesAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -281,7 +281,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Generic> getGenericDeclarationsAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaGeneric> getGenericDeclarationsAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -291,7 +291,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Generic> getGenericsAnnotatedWith(D.Annotation annotation);
+   Set<JavaGeneric> getGenericsAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -301,7 +301,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Module> getModulesAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaModule> getModulesAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -311,7 +311,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.Module> getModulesAnnotatedWith(D.Annotation annotation);
+   Set<JavaModule> getModulesAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -321,7 +321,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.RecordComponent> getRecordComponentsAnnotatedWith(String qualifiedAnnotation);
+   Set<JavaRecordComponent> getRecordComponentsAnnotatedWith(String qualifiedAnnotation);
 
    /**
     * Looks up annotated elements in currently compiled code. <br>
@@ -331,7 +331,7 @@ public interface SimpleContext
     * @see #writeAndCompileSourceFile(String, String)
     * @see #writeClassFile(String, String)
     */
-   Set<D.RecordComponent> getRecordComponentsAnnotatedWith(D.Annotation annotation);
+   Set<JavaRecordComponent> getRecordComponentsAnnotatedWith(JavaAnnotation annotation);
 
    /**
     * the created file will be registered for the next annotation processor round. writes .java files
@@ -398,131 +398,131 @@ public interface SimpleContext
 
    void logWarning(String msg);
 
-   void logAndRaiseErrorAt(D.Annotationable annotationable, String msg);
+   void logAndRaiseErrorAt(JavaAnnotationable annotationable, String msg);
 
-   void logInfoAt(D.Annotationable annotationable, String msg);
+   void logInfoAt(JavaAnnotationable annotationable, String msg);
 
-   void logWarningAt(D.Annotationable annotationable, String msg);
+   void logWarningAt(JavaAnnotationable annotationable, String msg);
 
-   List<D.Declared> getDeclared();
+   List<JavaDeclared> getDeclared();
 
-   Optional<D.Declared> getDeclared(String qualifiedName);
+   Optional<JavaDeclared> getDeclared(String qualifiedName);
 
-   default D.Declared getDeclaredOrThrow(String qualifiedName)
+   default JavaDeclared getDeclaredOrThrow(String qualifiedName)
    {
       return getDeclared(qualifiedName).orElseThrow();
    }
 
-   default List<D.Annotation> getAnnotations()
+   default List<JavaAnnotation> getAnnotations()
    {
       return getDeclared().stream()
-                          .filter(D.Annotation.class::isInstance)
-                          .map(D.Annotation.class::cast)
+                          .filter(JavaAnnotation.class::isInstance)
+                          .map(JavaAnnotation.class::cast)
                           .toList();
    }
 
-   default Optional<D.Annotation> getAnnotation(String qualifiedName)
+   default Optional<JavaAnnotation> getAnnotation(String qualifiedName)
    {
-      return getDeclared(qualifiedName).map(D.Annotation.class::cast);
+      return getDeclared(qualifiedName).map(JavaAnnotation.class::cast);
    }
 
-   default D.Annotation getAnnotationOrThrow(String qualifiedName)
+   default JavaAnnotation getAnnotationOrThrow(String qualifiedName)
    {
-      return ((D.Annotation) getDeclaredOrThrow(qualifiedName));
+      return ((JavaAnnotation) getDeclaredOrThrow(qualifiedName));
    }
 
-   default List<D.Class> getClasses()
+   default List<JavaClass> getClasses()
    {
       return getDeclared().stream()
-                          .filter(D.Class.class::isInstance)
-                          .map(D.Class.class::cast)
+                          .filter(JavaClass.class::isInstance)
+                          .map(JavaClass.class::cast)
                           .toList();
    }
 
-   default Optional<D.Class> getClass(String qualifiedName)
+   default Optional<JavaClass> getClass(String qualifiedName)
    {
-      return getDeclared(qualifiedName).map(D.Class.class::cast);
+      return getDeclared(qualifiedName).map(JavaClass.class::cast);
    }
 
-   default D.Class getClassOrThrow(String qualifiedName)
+   default JavaClass getClassOrThrow(String qualifiedName)
    {
-      return ((D.Class) getDeclaredOrThrow(qualifiedName));
+      return ((JavaClass) getDeclaredOrThrow(qualifiedName));
    }
 
-   default List<D.Enum> getEnums()
+   default List<JavaEnum> getEnums()
    {
       return getDeclared().stream()
-                          .filter(D.Enum.class::isInstance)
-                          .map(D.Enum.class::cast)
+                          .filter(JavaEnum.class::isInstance)
+                          .map(JavaEnum.class::cast)
                           .toList();
    }
 
-   default Optional<D.Enum> getEnum(String qualifiedName)
+   default Optional<JavaEnum> getEnum(String qualifiedName)
    {
-      return getDeclared(qualifiedName).map(D.Enum.class::cast);
+      return getDeclared(qualifiedName).map(JavaEnum.class::cast);
    }
 
-   default D.Enum getEnumOrThrow(String qualifiedName)
+   default JavaEnum getEnumOrThrow(String qualifiedName)
    {
-      return ((D.Enum) getDeclaredOrThrow(qualifiedName));
+      return ((JavaEnum) getDeclaredOrThrow(qualifiedName));
    }
 
-   default List<D.Interface> getInterfaces()
+   default List<JavaInterface> getInterfaces()
    {
       return getDeclared().stream()
-                          .filter(D.Interface.class::isInstance)
-                          .map(D.Interface.class::cast)
+                          .filter(JavaInterface.class::isInstance)
+                          .map(JavaInterface.class::cast)
                           .toList();
    }
 
-   default Optional<D.Interface> getInterface(String qualifiedName)
+   default Optional<JavaInterface> getInterface(String qualifiedName)
    {
-      return getDeclared(qualifiedName).map(D.Interface.class::cast);
+      return getDeclared(qualifiedName).map(JavaInterface.class::cast);
    }
 
-   default D.Interface getInterfaceOrThrow(String qualifiedName)
+   default JavaInterface getInterfaceOrThrow(String qualifiedName)
    {
-      return ((D.Interface) getDeclaredOrThrow(qualifiedName));
+      return ((JavaInterface) getDeclaredOrThrow(qualifiedName));
    }
 
-   default List<D.Record> getRecords()
+   default List<JavaRecord> getRecords()
    {
       return getDeclared().stream()
-                          .filter(D.Record.class::isInstance)
-                          .map(D.Record.class::cast)
+                          .filter(JavaRecord.class::isInstance)
+                          .map(JavaRecord.class::cast)
                           .toList();
    }
 
-   default Optional<D.Record> getRecord(String qualifiedName)
+   default Optional<JavaRecord> getRecord(String qualifiedName)
    {
-      return getDeclared(qualifiedName).map(D.Record.class::cast);
+      return getDeclared(qualifiedName).map(JavaRecord.class::cast);
    }
 
-   default D.Record getRecordOrThrow(String qualifiedName)
+   default JavaRecord getRecordOrThrow(String qualifiedName)
    {
-      return ((D.Record) getDeclaredOrThrow(qualifiedName));
+      return ((JavaRecord) getDeclaredOrThrow(qualifiedName));
    }
 
-   List<D.Module> getModules();
+   List<JavaModule> getModules();
 
-   Optional<D.Module> getModule(String name);
+   Optional<JavaModule> getModule(String name);
 
-   D.Module getModuleOrThrow(String name);
+   JavaModule getModuleOrThrow(String name);
 
    /**
     * a package is unique per module. With multiple modules there can be multiple packages with the same name
     */
-   List<D.Package> getPackage(String qualifiedName);
+   List<JavaPackage> getPackage(String qualifiedName);
 
-   List<D.Package> getPackages();
+   List<JavaPackage> getPackages();
 
-   Optional<D.Package> getPackage(String qualifiedModuleName, String qualifiedPackageName);
+   Optional<JavaPackage> getPackage(String qualifiedModuleName, String qualifiedPackageName);
 
-   D.Package getPackageOrThrow(String qualifiedModuleName, String qualifiedPackageName);
+   JavaPackage getPackageOrThrow(String qualifiedModuleName, String qualifiedPackageName);
 
-   Optional<D.Package> getPackage(D.Module module, String qualifiedPackageName);
+   Optional<JavaPackage> getPackage(JavaModule module, String qualifiedPackageName);
 
-   D.Package getPackageOrThrow(D.Module module, String qualifiedPackageName);
+   JavaPackage getPackageOrThrow(JavaModule module, String qualifiedPackageName);
 
    Constants getConstants();
 }

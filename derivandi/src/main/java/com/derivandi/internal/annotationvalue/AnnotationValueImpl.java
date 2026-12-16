@@ -1,8 +1,8 @@
 package com.derivandi.internal.annotationvalue;
 
-import com.derivandi.api.D;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.annotation_value.AnnotationValueRenderable;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.SimpleContext;
 import org.jetbrains.annotations.Nullable;
 
@@ -23,7 +23,7 @@ public abstract class AnnotationValueImpl<R>
 
    public static class StringValueImpl
          extends AnnotationValueImpl<String>
-         implements D.AnnotationValue.StringValue
+         implements JavaAnnotationValue.StringValue
    {
       public StringValueImpl(SimpleContext context,
                              AnnotationValue annotationValue,
@@ -37,7 +37,7 @@ public abstract class AnnotationValueImpl<R>
 
    public static class BooleanValueImpl
          extends AnnotationValueImpl<Boolean>
-         implements D.AnnotationValue.BooleanValue
+         implements JavaAnnotationValue.BooleanValue
    {
       public BooleanValueImpl(SimpleContext context,
                               AnnotationValue annotationValue,
@@ -51,7 +51,7 @@ public abstract class AnnotationValueImpl<R>
 
    public static class ByteValueImpl
          extends AnnotationValueImpl<Byte>
-         implements D.AnnotationValue.ByteValue
+         implements JavaAnnotationValue.ByteValue
    {
       public ByteValueImpl(SimpleContext context,
                            AnnotationValue annotationValue,
@@ -65,7 +65,7 @@ public abstract class AnnotationValueImpl<R>
 
    public static class ShortValueImpl
          extends AnnotationValueImpl<Short>
-         implements D.AnnotationValue.ShortValue
+         implements JavaAnnotationValue.ShortValue
    {
       public ShortValueImpl(SimpleContext context,
                             AnnotationValue annotationValue,
@@ -79,7 +79,7 @@ public abstract class AnnotationValueImpl<R>
 
    public static class IntegerValueImpl
          extends AnnotationValueImpl<Integer>
-         implements D.AnnotationValue.IntegerValue
+         implements JavaAnnotationValue.IntegerValue
    {
       public IntegerValueImpl(SimpleContext context,
                               AnnotationValue annotationValue,
@@ -93,7 +93,7 @@ public abstract class AnnotationValueImpl<R>
 
    public static class LongValueImpl
          extends AnnotationValueImpl<Long>
-         implements D.AnnotationValue.LongValue
+         implements JavaAnnotationValue.LongValue
    {
       public LongValueImpl(SimpleContext context,
                            AnnotationValue annotationValue,
@@ -107,7 +107,7 @@ public abstract class AnnotationValueImpl<R>
 
    public static class CharacterValueImpl
          extends AnnotationValueImpl<Character>
-         implements D.AnnotationValue.CharacterValue
+         implements JavaAnnotationValue.CharacterValue
    {
       public CharacterValueImpl(SimpleContext context,
                                 AnnotationValue annotationValue,
@@ -121,7 +121,7 @@ public abstract class AnnotationValueImpl<R>
 
    public static class FloatValueImpl
          extends AnnotationValueImpl<Float>
-         implements D.AnnotationValue.FloatValue
+         implements JavaAnnotationValue.FloatValue
    {
       public FloatValueImpl(SimpleContext context,
                             AnnotationValue annotationValue,
@@ -135,7 +135,7 @@ public abstract class AnnotationValueImpl<R>
 
    public static class DoubleValueImpl
          extends AnnotationValueImpl<Double>
-         implements D.AnnotationValue.DoubleValue
+         implements JavaAnnotationValue.DoubleValue
    {
       public DoubleValueImpl(SimpleContext context,
                              AnnotationValue annotationValue,
@@ -148,28 +148,28 @@ public abstract class AnnotationValueImpl<R>
    }
 
    public static class TypeValueImpl
-         extends AnnotationValueImpl<D.Type>
-         implements D.AnnotationValue.TypeValue
+         extends AnnotationValueImpl<JavaType>
+         implements JavaAnnotationValue.TypeValue
    {
       public TypeValueImpl(SimpleContext context,
                            AnnotationValue annotationValue,
-                           @Nullable D.Type value,
+                           @Nullable JavaType value,
                            AnnotationValue defaultAnnotationValue,
-                           D.Type valueOrDefault)
+                           JavaType valueOrDefault)
       {
          super(context, annotationValue, value, defaultAnnotationValue, valueOrDefault);
       }
    }
 
    public static class EnumValueImpl
-         extends AnnotationValueImpl<D.EnumConstant>
-         implements D.AnnotationValue.EnumValue
+         extends AnnotationValueImpl<JavaEnumConstant>
+         implements JavaAnnotationValue.EnumValue
    {
       public EnumValueImpl(SimpleContext context,
                            AnnotationValue annotationValue,
-                           @Nullable D.EnumConstant value,
+                           @Nullable JavaEnumConstant value,
                            AnnotationValue defaultAnnotationValue,
-                           D.EnumConstant valueOrDefault)
+                           JavaEnumConstant valueOrDefault)
       {
          super(context,
                annotationValue,
@@ -180,22 +180,22 @@ public abstract class AnnotationValueImpl<R>
    }
 
    public static class AnnotationUsageValueImpl
-         extends AnnotationValueImpl<D.AnnotationUsage>
-         implements D.AnnotationValue.AnnotationUsageValue
+         extends AnnotationValueImpl<JavaAnnotationUsage>
+         implements JavaAnnotationValue.AnnotationUsageValue
    {
       public AnnotationUsageValueImpl(SimpleContext context,
                                       AnnotationValue annotationValue,
-                                      @Nullable D.AnnotationUsage value,
+                                      @Nullable JavaAnnotationUsage value,
                                       AnnotationValue defaultAnnotationValue,
-                                      D.AnnotationUsage valueOrDefault)
+                                      JavaAnnotationUsage valueOrDefault)
       {
          super(context, annotationValue, value, defaultAnnotationValue, valueOrDefault);
       }
    }
 
-   public static class ValuesImpl<T extends D.NestedAnnotationValue>
+   public static class ValuesImpl<T extends JavaNestedAnnotationValue>
          extends AnnotationValueImpl<List<T>>
-         implements D.AnnotationValue.Values<T>
+         implements JavaAnnotationValue.Values<T>
    {
       public ValuesImpl(SimpleContext context,
                         AnnotationValue annotationValue,
@@ -259,9 +259,9 @@ public abstract class AnnotationValueImpl<R>
                  case Integer i -> annotationValue(i);
                  case Long l -> annotationValue(l);
                  case Float f -> annotationValue(f);
-                 case D.EnumConstant e -> annotationValue(e);
-                 case D.Type t -> annotationValue(t);
-                 case D.AnnotationUsage a -> annotationValue(a);
+                 case JavaEnumConstant e -> annotationValue(e);
+                 case JavaType t -> annotationValue(t);
+                 case JavaAnnotationUsage a -> annotationValue(a);
                  case List<?> l ->
                     //noinspection unchecked
                        annotationValue((List<AnnotationValueRenderable>) l);
@@ -273,7 +273,7 @@ public abstract class AnnotationValueImpl<R>
    @Override
    public boolean equals(Object other)
    {
-      return other instanceof D.AnnotationValue annotationValue1 &&
+      return other instanceof JavaAnnotationValue annotationValue1 &&
              Objects.equals(getValue(), annotationValue1.getValue());
    }
 

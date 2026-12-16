@@ -1,10 +1,10 @@
 package com.derivandi.internal.structure;
 
-import com.derivandi.api.D;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.constructor.ConstructorGenericStep;
 import com.derivandi.api.dsl.constructor.ConstructorParameterStep;
 import com.derivandi.api.dsl.constructor.ConstructorReceiverStep;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.ExecutableElement;
@@ -14,7 +14,7 @@ import static com.derivandi.api.dsl.JavaDsl.constructor;
 
 public class ConstructorImpl
       extends ExecutableImpl
-      implements D.Constructor
+      implements JavaConstructor
 {
    public ConstructorImpl(SimpleContext context, ExecutableElement executableElement)
    {
@@ -41,12 +41,12 @@ public class ConstructorImpl
             .modifier(getModifiers()).
             genericDeclaration(getGenericDeclarations());
 
-      D.Declared type = getSurrounding();
+      JavaDeclared type = getSurrounding();
       ConstructorReceiverStep receiverStep = switch (type)
       {
-         case D.Class cClass -> genericStep.type(cClass);
-         case D.Enum cEnum -> genericStep.type(cEnum);
-         case D.Record cRecord -> genericStep.type(cRecord);
+         case JavaClass cClass -> genericStep.type(cClass);
+         case JavaEnum cEnum -> genericStep.type(cEnum);
+         case JavaRecord cRecord -> genericStep.type(cRecord);
          default -> throw new IllegalStateException("Unexpected value: " + type);
       };
 

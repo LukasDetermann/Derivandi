@@ -1,19 +1,19 @@
 package com.derivandi.internal.structure;
 
-import com.derivandi.api.D;
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.field.FieldInitializationStep;
+import com.derivandi.api.model.JavaDeclared;
+import com.derivandi.api.model.JavaField;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
-
 import java.util.Optional;
 
 import static com.derivandi.api.dsl.JavaDsl.field;
 
-public class FieldImpl extends VariableImpl implements D.Field
+public class FieldImpl extends VariableImpl implements JavaField
 {
    public FieldImpl(SimpleContext context, VariableElement variableElement)
    {
@@ -21,7 +21,7 @@ public class FieldImpl extends VariableImpl implements D.Field
    }
 
    @Override
-   public D.Declared getSurrounding()
+   public JavaDeclared getSurrounding()
    {
       return Adapters.adapt(getApi(), ((TypeElement) getElement().getEnclosingElement()));
    }

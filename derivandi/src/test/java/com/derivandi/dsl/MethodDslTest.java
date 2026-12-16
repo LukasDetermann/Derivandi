@@ -1,9 +1,10 @@
 package com.derivandi.dsl;
 
 import com.derivandi.TestFactory;
-import com.derivandi.api.D;
-import com.derivandi.api.Modifier;
 import com.derivandi.api.dsl.JavaDsl;
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.model.JavaEnum;
+import com.derivandi.api.model.JavaModifier;
 import org.junit.jupiter.api.Test;
 
 import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
@@ -40,7 +41,7 @@ class MethodDslTest
    {
       assertEquals("myModifier private abstract public protected private default final native static strictfp MyType foo() {}",
                    JavaDsl.method().modifier("myModifier")
-                          .modifier(Modifier.PRIVATE)
+                          .modifier(JavaModifier.PRIVATE)
                           .abstract_()
                           .public_()
                           .protected_()
@@ -71,7 +72,7 @@ class MethodDslTest
    @Test
    void type()
    {
-      D.Enum cEnum = TestFactory.create(D.Enum.class, "renderType", "MyEnum");
+      JavaEnum cEnum = TestFactory.create(JavaEnum.class, "renderType", "MyEnum");
 
       assertEquals("MyEnum foo() {}", JavaDsl.method().resultType(cEnum).name("foo").renderDeclaration(createRenderingContext()));
    }
@@ -101,7 +102,7 @@ class MethodDslTest
    @Test
    void throws_()
    {
-      D.Class cClass = TestFactory.create(D.Class.class, "renderName", "MyException3");
+      JavaClass cClass = TestFactory.create(JavaClass.class, "renderName", "MyException3");
 
       assertEquals("MyType foo() throws MyException1, MyException2, MyException3 {}",
                    JavaDsl.method()

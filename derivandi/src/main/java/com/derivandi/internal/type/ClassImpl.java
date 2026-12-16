@@ -1,10 +1,10 @@
 package com.derivandi.internal.type;
 
-import com.derivandi.api.D;
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.adapter.TypeAdapter;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.class_.ClassGenericStep;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.SimpleContext;
 import com.derivandi.internal.structure.PropertyFactory;
 
@@ -22,7 +22,7 @@ import static java.util.Arrays.stream;
 
 public class ClassImpl
       extends DeclaredImpl
-      implements D.Class
+      implements JavaClass
 {
    public ClassImpl(SimpleContext context, DeclaredType declaredTypeMirror)
    {
@@ -35,49 +35,49 @@ public class ClassImpl
    }
 
    @Override
-   public boolean isAssignableFrom(D.Type type)
+   public boolean isAssignableFrom(JavaType type)
    {
       return adapt(getApi()).toTypes().isAssignable(getMirror(), adapt(type).toTypeMirror());
    }
 
    @Override
-   public Optional<D.Class> getSuperClass()
+   public Optional<JavaClass> getSuperClass()
    {
       TypeMirror superclass = getElement().getSuperclass();
       if (TypeKind.NONE.equals(superclass.getKind()))
       {
          return Optional.empty();
       }
-      return Optional.of((D.Class) adapt(getApi(), ((DeclaredType) superclass)));
+      return Optional.of((JavaClass) adapt(getApi(), ((DeclaredType) superclass)));
    }
 
    @Override
-   public List<D.Class> getPermittedSubclasses()
+   public List<JavaClass> getPermittedSubclasses()
    {
       return getElement().getPermittedSubclasses()
                          .stream()
                          .map(typeMirror -> adapt(getApi(), ((DeclaredType) typeMirror)))
-                         .map(D.Class.class::cast)
+                         .map(JavaClass.class::cast)
                          .toList();
    }
 
    @Override
-   public List<D.Property> getProperties()
+   public List<JavaBeanProperty> getProperties()
    {
       return PropertyFactory.of(this);
    }
 
    @Override
-   public List<D.Type> getGenericUsages()
+   public List<JavaType> getGenericUsages()
    {
       return getMirror().getTypeArguments()
                         .stream()
-                        .map(typeMirror -> Adapters.<D.Type>adapt(getApi(), typeMirror))
+                        .map(typeMirror -> Adapters.<JavaType>adapt(getApi(), typeMirror))
                         .toList();
    }
 
    @Override
-   public List<D.Generic> getGenericDeclarations()
+   public List<JavaGeneric> getGenericDeclarations()
    {
       return getElement().getTypeParameters()
                          .stream()
@@ -86,7 +86,7 @@ public class ClassImpl
    }
 
    @Override
-   public D.Class withGenerics(D.Type... generics)
+   public JavaClass withGenerics(JavaType... generics)
    {
       if (generics.length == 0 || getGenericDeclarations().size() != generics.length)
       {
@@ -97,11 +97,11 @@ public class ClassImpl
                                             generics.length +
                                             " are provided");
       }
-      Optional<D.Declared> outerType = getSurrounding();
+      Optional<JavaDeclared> outerType = getSurrounding();
       if (!isStatic() && outerType.isPresent() &&
-          (outerType.get() instanceof D.Interface anInterface &&
+          (outerType.get() instanceof JavaInterface anInterface &&
            !anInterface.getGenericDeclarations().isEmpty() ||
-           outerType.get() instanceof D.Class aClass1 && !aClass1.getGenericDeclarations().isEmpty()))
+           outerType.get() instanceof JavaClass aClass1 && !aClass1.getGenericDeclarations().isEmpty()))
       {
          throw new IllegalArgumentException("cant add generics to " +
                                             getQualifiedName() +
@@ -112,33 +112,33 @@ public class ClassImpl
             .map(TypeAdapter::toTypeMirror)
             .toArray(TypeMirror[]::new);
 
-      return (D.Class) adapt(getApi(), adapt(getApi()).toTypes().getDeclaredType(getElement(), typeMirrors));
+      return (JavaClass) adapt(getApi(), adapt(getApi()).toTypes().getDeclaredType(getElement(), typeMirrors));
    }
 
    @Override
-   public D.Class withGenerics(String... qualifiedGenerics)
+   public JavaClass withGenerics(String... qualifiedGenerics)
    {
       return withGenerics(stream(qualifiedGenerics)
                                 .map(name -> getApi().getDeclaredOrThrow(name))
-                                .toArray(D.Type[]::new));
+                                .toArray(JavaType[]::new));
    }
 
    @Override
-   public D.Class capture()
+   public JavaClass capture()
    {
-      return (D.Class) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().capture(getMirror())));
+      return (JavaClass) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().capture(getMirror())));
    }
 
    @Override
-   public D.Primitive asUnboxed()
+   public JavaPrimitive asUnboxed()
    {
       return adapt(getApi(), adapt(getApi()).toTypes().unboxedType(getMirror()));
    }
 
    @Override
-   public D.Class erasure()
+   public JavaClass erasure()
    {
-      return (D.Class) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().erasure(getMirror())));
+      return (JavaClass) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().erasure(getMirror())));
    }
 
    @Override
@@ -199,7 +199,7 @@ public class ClassImpl
    @Override
    public boolean equals(Object other)
    {
-      return equals(D.Class.class, other);
+      return equals(JavaClass.class, other);
    }
 
    @Override

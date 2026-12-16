@@ -2,11 +2,11 @@ package com.derivandi.article.intro.generation;
 
 //@formatter:off
 //tag::content[]
-import com.derivandi.api.D;
 import com.derivandi.api.dsl.JavaDsl;
 import com.derivandi.api.dsl.class_.ClassBodyStep;
 import com.derivandi.api.dsl.constructor.ConstructorRenderable;
 import com.derivandi.api.dsl.method.MethodRenderable;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.DerivandiProcessor;
 import com.derivandi.api.processor.ProcessorBuilder;
 import com.derivandi.api.processor.ProcessorConfiguration;
@@ -26,11 +26,11 @@ public class GenerationProcessor extends DerivandiProcessor {
    }
 
    private static void process(SimpleContext context) {
-      D.Annotation proxyAnnotation = context.getAnnotationOrThrow(Proxy.class.getName());
-      D.Annotation delegateAnnotation = context.getAnnotationOrThrow(Delegate.class.getName());
+      JavaAnnotation proxyAnnotation = context.getAnnotationOrThrow(Proxy.class.getName());
+      JavaAnnotation delegateAnnotation = context.getAnnotationOrThrow(Delegate.class.getName());
 
-      for (D.Class annotated : context.getClassesAnnotatedWith(proxyAnnotation)) {
-         D.Declared delegate = getValid(context, annotated, delegateAnnotation);
+      for (JavaClass annotated : context.getClassesAnnotatedWith(proxyAnnotation)) {
+         JavaDeclared delegate = getValid(context, annotated, delegateAnnotation);
          if (delegate == null) {
             continue;
          }
@@ -38,11 +38,11 @@ public class GenerationProcessor extends DerivandiProcessor {
       }
    }
 
-   private static D.Declared getValid(SimpleContext context,
-                                      D.Class annotated,
-                                      D.Annotation delegateAnnotation) {
+   private static JavaDeclared getValid(SimpleContext context,
+                                      JavaClass annotated,
+                                      JavaAnnotation delegateAnnotation) {
 
-      List<D.Field> delegates = annotated.getFields()
+      List<JavaField> delegates = annotated.getFields()
                                          .stream()
                                          .filter(field -> field.isAnnotatedWith(delegateAnnotation))
                                          .toList();
@@ -59,12 +59,12 @@ public class GenerationProcessor extends DerivandiProcessor {
          context.logAndRaiseErrorAt(annotated, "A Proxy has to have one Delegate");
          return null;
       }
-      D.Field delegate = delegates.getFirst();
+      JavaField delegate = delegates.getFirst();
       if (!delegate.isProtected() && !delegate.isPublic()) {
          context.logAndRaiseErrorAt(delegate, "Delegate needs to be accessible to child classes");
          return null;
       }
-      if (!(delegate.getType() instanceof D.Declared declaredDelegate)) {
+      if (!(delegate.getType() instanceof JavaDeclared declaredDelegate)) {
          context.logAndRaiseErrorAt(delegate, "Delegate must be a Declared Type");
          return null;
       }
@@ -83,8 +83,8 @@ public class GenerationProcessor extends DerivandiProcessor {
    }
 
    private static ClassBodyStep renderProxyImpl(SimpleContext context,
-                                                D.Class annotated,
-                                                D.Declared delegate) {
+                                                JavaClass annotated,
+                                                JavaDeclared delegate) {
       return class_()
             .package_(annotated.getPackage())
             .public_().name(annotated.getName() + "Impl")
@@ -94,7 +94,7 @@ public class GenerationProcessor extends DerivandiProcessor {
             .method(renderProxyMethods(context, annotated, delegate));
    }
 
-   private static ConstructorRenderable renderConstructors(D.Declared delegate)
+   private static ConstructorRenderable renderConstructors(JavaDeclared delegate)
    {
       return constructor().surroundingType()
                           .parameter(JavaDsl.parameter(delegate, "delegate"))
@@ -102,11 +102,11 @@ public class GenerationProcessor extends DerivandiProcessor {
    }
 
    private static List<MethodRenderable> renderProxyMethods(SimpleContext context,
-                                                              D.Class annotated,
-                                                              D.Declared delegate) {
+                                                              JavaClass annotated,
+                                                              JavaDeclared delegate) {
       return delegate.getMethods()
                      .stream()
-                     .filter(not(D.StaticModifiable::isStatic))
+                     .filter(not(JavaStaticModifiable::isStatic))
                      .filter(method -> annotated.getMethods()
                                                 .stream()
                                                 .noneMatch(method1 -> method1.overrides(method)))
@@ -115,7 +115,7 @@ public class GenerationProcessor extends DerivandiProcessor {
    }
 
    private static MethodRenderable renderProxyMethod(SimpleContext context,
-                                                     D.Method method) {
+                                                     JavaMethod method) {
       return method()
             .annotate(annotationUsage().type(annotation().package_(
                   "java.lang").name("Override")))
@@ -128,11 +128,11 @@ public class GenerationProcessor extends DerivandiProcessor {
    }
 
    private static String renderBody(SimpleContext context,
-                                    D.Method method) {
+                                    JavaMethod method) {
 
       String parameters = method.getParameters()
                              .stream()
-                             .map(D.Nameable::getName)
+                             .map(JavaNameable::getName)
                              .collect(Collectors.joining(", "));
 
       if (method.getResultType().equals(context.getConstants().getVoid())) {

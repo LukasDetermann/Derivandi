@@ -1,14 +1,14 @@
 package com.derivandi.type;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static com.derivandi.api.NestingKind.INNER;
-import static com.derivandi.api.NestingKind.OUTER;
+import static com.derivandi.api.model.JavaNestingKind.INNER;
+import static com.derivandi.api.model.JavaNestingKind.OUTER;
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -19,8 +19,8 @@ class DeclaredTest
    {
       processorTest().process(context ->
                               {
-                                 D.Interface comparable = context.getInterfaceOrThrow("java.lang.Comparable");
-                                 D.Generic generics = comparable.getGenericDeclarations().get(0);
+                                 JavaInterface comparable = context.getInterfaceOrThrow("java.lang.Comparable");
+                                 JavaGeneric generics = comparable.getGenericDeclarations().get(0);
                                  assertEquals("T", generics.getName());
                               })
                      .run();
@@ -32,10 +32,10 @@ class DeclaredTest
       processorTest().withCodeToCompile("NestingExample.java", "public class NestingExample {private class Inner{}}")
                      .process(context ->
                               {
-                                 D.Class outer = context.getClassOrThrow("NestingExample");
+                                 JavaClass outer = context.getClassOrThrow("NestingExample");
                                  assertEquals(OUTER, outer.getNesting());
 
-                                 D.Class inner = context.getClassOrThrow("NestingExample.Inner");
+                                 JavaClass inner = context.getClassOrThrow("NestingExample.Inner");
                                  assertEquals(INNER, inner.getNesting());
                               })
                      .run();
@@ -46,8 +46,8 @@ class DeclaredTest
    {
       processorTest().process(context ->
                               {
-                                 D.Class math = context.getClassOrThrow("java.lang.Math");
-                                 D.Field e = math.getFieldOrThrow("E");
+                                 JavaClass math = context.getClassOrThrow("java.lang.Math");
+                                 JavaField e = math.getFieldOrThrow("E");
                                  assertEquals(2.7182818284590452354D, e.getConstantValueOrThrow());
                               })
                      .run();
@@ -59,10 +59,10 @@ class DeclaredTest
       processorTest().withCodeToCompile("MyClass.java", "class MyClass{int a,b; private static final long C = 5;}")
                      .process(context ->
                               {
-                                 D.Class myClass = context.getClassOrThrow("MyClass");
+                                 JavaClass myClass = context.getClassOrThrow("MyClass");
                                  List<String> fields = myClass.getFields()
                                                               .stream()
-                                                              .map(D.Nameable::getName)
+                                                              .map(JavaNameable::getName)
                                                               .toList();
                                  assertEquals(Arrays.asList("a", "b", "C"), fields);
                               })
@@ -76,10 +76,10 @@ class DeclaredTest
                                         "class MyClass{int fooMethod(){return 0;}@Override public String toString() {return \"\";}}")
                      .process(context ->
                               {
-                                 D.Class myClass = context.getClassOrThrow("MyClass");
+                                 JavaClass myClass = context.getClassOrThrow("MyClass");
                                  String methods = myClass.getMethods()
                                                          .stream()
-                                                         .map(D.Nameable::getName)
+                                                         .map(JavaNameable::getName)
                                                          .collect(Collectors.joining(", "));
                                  assertEquals("fooMethod, toString", methods);
                               })
@@ -92,7 +92,7 @@ class DeclaredTest
       processorTest().withCodeToCompile("Test.java", "class Test{}")
                      .process(context ->
                               {
-                                 D.Class cClass = context.getClassOrThrow("Test");
+                                 JavaClass cClass = context.getClassOrThrow("Test");
                                  assertEquals(1, cClass.getConstructors().size());
                               })
                      .run();
@@ -103,8 +103,8 @@ class DeclaredTest
    {
       processorTest().process(context ->
                               {
-                                 D.Class object = context.getClassOrThrow("java.lang.Object");
-                                 D.Package cPackage = object.getPackage();
+                                 JavaClass object = context.getClassOrThrow("java.lang.Object");
+                                 JavaPackage cPackage = object.getPackage();
                                  assertEquals("java.lang", cPackage.getQualifiedName());
                               })
                      .run();
@@ -115,10 +115,10 @@ class DeclaredTest
    {
       processorTest().process(context ->
                               {
-                                 D.Class object = context.getClassOrThrow("java.lang.Object");
+                                 JavaClass object = context.getClassOrThrow("java.lang.Object");
                                  assertEquals("java.lang.Object", object.getBinaryName());
 
-                                 D.Class randomNumberGeneratorHolder = context.getClassOrThrow("java.lang.Math.RandomNumberGeneratorHolder");
+                                 JavaClass randomNumberGeneratorHolder = context.getClassOrThrow("java.lang.Math.RandomNumberGeneratorHolder");
                                  assertEquals("java.lang.Math$RandomNumberGeneratorHolder", randomNumberGeneratorHolder.getBinaryName());
                               })
                      .run();

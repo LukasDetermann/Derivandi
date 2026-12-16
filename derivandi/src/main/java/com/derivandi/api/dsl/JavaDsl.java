@@ -1,6 +1,5 @@
 package com.derivandi.api.dsl;
 
-import com.derivandi.api.D;
 import com.derivandi.api.dsl.annotation.AnnotationCopyrightHeaderStep;
 import com.derivandi.api.dsl.annotation.AnnotationOuterStep;
 import com.derivandi.api.dsl.annotation_usage.AnnotationUsageNameStep;
@@ -38,6 +37,7 @@ import com.derivandi.api.dsl.record_component.RecordComponentAnnotateStep;
 import com.derivandi.api.dsl.requires.RequiresModifierStep;
 import com.derivandi.api.dsl.result.ResultAnnotateStep;
 import com.derivandi.api.dsl.uses.UsesRenderable;
+import com.derivandi.api.model.*;
 import com.derivandi.internal.dsl.*;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
@@ -211,7 +211,7 @@ public interface JavaDsl
 
    /// {@snippet class = "com.derivandi.dsl.DirectiveDslTest" region = "uses-api-type"}
    @Contract(value = "_ -> new", pure = true)
-   static UsesRenderable uses(D.Declared service)
+   static UsesRenderable uses(JavaDeclared service)
    {
       return uses(service.getQualifiedName());
    }
@@ -355,7 +355,7 @@ public interface JavaDsl
 
    /// {@code Dsl.annotationValue(cEnumConstant).render(DEFAULT)} -> {@code org.example.Enum.CONSTANT}
    @Contract(value = "_ -> new", pure = true)
-   static AnnotationValueRenderable annotationValue(D.EnumConstant value)
+   static AnnotationValueRenderable annotationValue(JavaEnumConstant value)
    {
       requireNonNull(value);
       return value::renderDeclaration;
@@ -379,26 +379,26 @@ public interface JavaDsl
 
    /// {@code Dsl.annotationValue(cArray).render(DEFAULT)} -> {@code boolean[].class}
    @Contract(value = "_ -> new", pure = true)
-   static AnnotationValueRenderable annotationValue(D.Type value)
+   static AnnotationValueRenderable annotationValue(JavaType value)
    {
       requireNonNull(value);
       return renderingContext ->
             switch (value)
             {
-               case D.Array array -> array.renderType(renderingContext);
-               case D.Declared declared -> declared.getQualifiedName();
-               case D.Generic unused -> throw new IllegalArgumentException("generic can not be used as an Annotation Value " + value);
-               case D.Null unused -> throw new IllegalArgumentException("null can not be used as an Annotation Value " + value);
-               case D.Void unused -> "void";
-               case D.Wildcard unused -> throw new IllegalArgumentException("Wildcard can not be used as an Annotation Value " + value);
-               case D.Primitive primitive -> primitive.renderType(renderingContext);
+               case JavaArray array -> array.renderType(renderingContext);
+               case JavaDeclared declared -> declared.getQualifiedName();
+               case JavaGeneric unused -> throw new IllegalArgumentException("generic can not be used as an Annotation Value " + value);
+               case JavaNull unused -> throw new IllegalArgumentException("null can not be used as an Annotation Value " + value);
+               case JavaVoid unused -> "void";
+               case JavaWildcard unused -> throw new IllegalArgumentException("Wildcard can not be used as an Annotation Value " + value);
+               case JavaPrimitive primitive -> primitive.renderType(renderingContext);
             }
             + ".class";
    }
 
    /// {@code Dsl.annotationValue(cAnnotationUsage).render(DEFAULT)} -> {@code @org.example.MyAnnotation}
    @Contract(value = "_ -> new", pure = true)
-   static AnnotationValueRenderable annotationValue(D.AnnotationUsage value)
+   static AnnotationValueRenderable annotationValue(JavaAnnotationUsage value)
    {
       requireNonNull(value);
       return value::renderDeclaration;

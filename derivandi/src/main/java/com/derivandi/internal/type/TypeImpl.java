@@ -1,6 +1,6 @@
 package com.derivandi.internal.type;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaType;
 import com.derivandi.api.processor.SimpleContext;
 import com.derivandi.internal.ApiHolder;
 
@@ -20,7 +20,7 @@ public abstract class TypeImpl<MIRROR extends TypeMirror> implements ApiHolder
       this.typeMirror = typeMirror;
    }
 
-   public boolean isSameType(D.Type type)
+   public boolean isSameType(JavaType type)
    {
       return adapt(getApi()).toTypes().isSameType(getMirror(), adapt(type).toTypeMirror());
    }

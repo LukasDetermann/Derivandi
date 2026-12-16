@@ -1,0 +1,44 @@
+package com.derivandi.api.model;
+
+import java.util.Collection;
+
+/**
+ * represents primitive types, but not there wrapper classes. for example int, long, short
+ */
+sealed public interface JavaPrimitive
+      extends JavaNameable,
+              JavaVariableType
+      permits Javaboolean,
+              Javabyte,
+              Javachar,
+              Javadouble,
+              Javafloat,
+              Javaint,
+              Javalong,
+              Javashort
+{
+   /**
+    * returns true if this can be cast to that.
+    * This can be useful if you want to check if a type implements for example a
+    * {@link Collection} {@snippet class = "com.derivandi.javadoc.GenericUsageTest" region = "GenericUsage.isSubtypeOf"}
+    */
+   boolean isSubtypeOf(JavaType type);
+
+   /**
+    * Equivalent to {@link #isSubtypeOf(JavaType)} except for primitives.
+    * if one is a primitive and the other is not it tries to convert them
+    */
+   boolean isAssignableFrom(JavaType type);
+
+   /**
+    * int -&gt; Integer<br>
+    * long -&gt; Long<br>
+    * etc...
+    */
+   JavaClass asBoxed();
+
+   /**
+    * int -&gt; int[]
+    */
+   JavaArray asArray();
+}

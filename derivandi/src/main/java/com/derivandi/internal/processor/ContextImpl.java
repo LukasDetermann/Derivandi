@@ -1,8 +1,7 @@
 package com.derivandi.internal.processor;
 
-import com.derivandi.api.D;
-import com.derivandi.api.Modifier;
 import com.derivandi.api.adapter.Adapters;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.Constants;
 import com.derivandi.api.processor.Context;
 import com.derivandi.api.processor.SimpleContext;
@@ -68,18 +67,18 @@ public class ContextImpl
                                {
                                   if (element.getKind().isExecutable())
                                   {
-                                     return (D.Annotationable) Adapters.adapt(getApi(), ((ExecutableElement) element));
+                                     return (JavaAnnotationable) Adapters.adapt(getApi(), ((ExecutableElement) element));
                                   }
-                                  return ((D.Annotationable) Adapters.adapt(getApi(), element));
+                                  return ((JavaAnnotationable) Adapters.adapt(getApi(), element));
                                })
                           .filter(typeClass::isInstance)
                           .map(typeClass::cast)
                           .collect(toSet());
    }
 
-   private <RESULT> Set<RESULT> getAnnotated(D.QualifiedNameable input, java.lang.Class<RESULT> resultClass)
+   private <RESULT> Set<RESULT> getAnnotated(JavaQualifiedNameable input, java.lang.Class<RESULT> resultClass)
    {
-      if (input instanceof D.Annotation annotationLangModel)
+      if (input instanceof JavaAnnotation annotationLangModel)
       {
          return getAnnotated(adapt(annotationLangModel).toTypeElement(), resultClass);
       }
@@ -87,183 +86,183 @@ public class ContextImpl
    }
 
    @Override
-   public Set<D.Annotationable> getAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaAnnotationable> getAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.Annotationable.class);
+      return getAnnotated(qualifiedAnnotation, JavaAnnotationable.class);
    }
 
    @Override
-   public Set<D.Annotationable> getAnnotatedWith(D.Annotation annotation)
+   public Set<JavaAnnotationable> getAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.Annotationable.class);
+      return getAnnotated(annotation, JavaAnnotationable.class);
    }
 
    @Override
-   public Set<D.Declared> getDeclaredAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaDeclared> getDeclaredAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.Declared.class);
+      return getAnnotated(qualifiedAnnotation, JavaDeclared.class);
    }
 
    @Override
-   public Set<D.Declared> getDeclaredAnnotatedWith(D.Annotation annotation)
+   public Set<JavaDeclared> getDeclaredAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.Declared.class);
+      return getAnnotated(annotation, JavaDeclared.class);
    }
 
    @Override
-   public Set<D.Class> getClassesAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaClass> getClassesAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.Class.class);
+      return getAnnotated(qualifiedAnnotation, JavaClass.class);
    }
 
    @Override
-   public Set<D.Class> getClassesAnnotatedWith(D.Annotation annotation)
+   public Set<JavaClass> getClassesAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.Class.class);
+      return getAnnotated(annotation, JavaClass.class);
    }
 
    @Override
-   public Set<D.Enum> getEnumsAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaEnum> getEnumsAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.Enum.class);
+      return getAnnotated(qualifiedAnnotation, JavaEnum.class);
    }
 
    @Override
-   public Set<D.Enum> getEnumsAnnotatedWith(D.Annotation annotation)
+   public Set<JavaEnum> getEnumsAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.Enum.class);
+      return getAnnotated(annotation, JavaEnum.class);
    }
 
    @Override
-   public Set<D.Interface> getInterfacesAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaInterface> getInterfacesAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.Interface.class);
+      return getAnnotated(qualifiedAnnotation, JavaInterface.class);
    }
 
    @Override
-   public Set<D.Interface> getInterfacesAnnotatedWith(D.Annotation annotation)
+   public Set<JavaInterface> getInterfacesAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.Interface.class);
+      return getAnnotated(annotation, JavaInterface.class);
    }
 
    @Override
-   public Set<D.Record> getRecordsAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaRecord> getRecordsAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.Record.class);
+      return getAnnotated(qualifiedAnnotation, JavaRecord.class);
    }
 
    @Override
-   public Set<D.Record> getRecordsAnnotatedWith(D.Annotation annotation)
+   public Set<JavaRecord> getRecordsAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.Record.class);
+      return getAnnotated(annotation, JavaRecord.class);
    }
 
    @Override
-   public Set<D.Field> getFieldsAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaField> getFieldsAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.Field.class);
+      return getAnnotated(qualifiedAnnotation, JavaField.class);
    }
 
    @Override
-   public Set<D.Field> getFieldsAnnotatedWith(D.Annotation annotation)
+   public Set<JavaField> getFieldsAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.Field.class);
+      return getAnnotated(annotation, JavaField.class);
    }
 
    @Override
-   public Set<D.Parameter> getParametersAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaParameter> getParametersAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.Parameter.class);
+      return getAnnotated(qualifiedAnnotation, JavaParameter.class);
    }
 
    @Override
-   public Set<D.Parameter> getParametersAnnotatedWith(D.Annotation annotation)
+   public Set<JavaParameter> getParametersAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.Parameter.class);
+      return getAnnotated(annotation, JavaParameter.class);
    }
 
    @Override
-   public Set<D.Method> getMethodsAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaMethod> getMethodsAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.Method.class);
+      return getAnnotated(qualifiedAnnotation, JavaMethod.class);
    }
 
    @Override
-   public Set<D.Method> getMethodsAnnotatedWith(D.Annotation annotation)
+   public Set<JavaMethod> getMethodsAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.Method.class);
+      return getAnnotated(annotation, JavaMethod.class);
    }
 
    @Override
-   public Set<D.Constructor> getConstructorsAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaConstructor> getConstructorsAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.Constructor.class);
+      return getAnnotated(qualifiedAnnotation, JavaConstructor.class);
    }
 
    @Override
-   public Set<D.Constructor> getConstructorsAnnotatedWith(D.Annotation annotation)
+   public Set<JavaConstructor> getConstructorsAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.Constructor.class);
+      return getAnnotated(annotation, JavaConstructor.class);
    }
 
    @Override
-   public Set<D.Annotation> getAnnotationsAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaAnnotation> getAnnotationsAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.Annotation.class);
+      return getAnnotated(qualifiedAnnotation, JavaAnnotation.class);
    }
 
    @Override
-   public Set<D.Annotation> getAnnotationsAnnotatedWith(D.Annotation annotation)
+   public Set<JavaAnnotation> getAnnotationsAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.Annotation.class);
+      return getAnnotated(annotation, JavaAnnotation.class);
    }
 
    @Override
-   public Set<D.Package> getPackagesAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaPackage> getPackagesAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.Package.class);
+      return getAnnotated(qualifiedAnnotation, JavaPackage.class);
    }
 
    @Override
-   public Set<D.Package> getPackagesAnnotatedWith(D.Annotation annotation)
+   public Set<JavaPackage> getPackagesAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.Package.class);
+      return getAnnotated(annotation, JavaPackage.class);
    }
 
    @Override
-   public Set<D.Generic> getGenericDeclarationsAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaGeneric> getGenericDeclarationsAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.Generic.class);
+      return getAnnotated(qualifiedAnnotation, JavaGeneric.class);
    }
 
    @Override
-   public Set<D.Generic> getGenericsAnnotatedWith(D.Annotation annotation)
+   public Set<JavaGeneric> getGenericsAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.Generic.class);
+      return getAnnotated(annotation, JavaGeneric.class);
    }
 
    @Override
-   public Set<D.Module> getModulesAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaModule> getModulesAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.Module.class);
+      return getAnnotated(qualifiedAnnotation, JavaModule.class);
    }
 
    @Override
-   public Set<D.Module> getModulesAnnotatedWith(D.Annotation annotation)
+   public Set<JavaModule> getModulesAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.Module.class);
+      return getAnnotated(annotation, JavaModule.class);
    }
 
    @Override
-   public Set<D.RecordComponent> getRecordComponentsAnnotatedWith(String qualifiedAnnotation)
+   public Set<JavaRecordComponent> getRecordComponentsAnnotatedWith(String qualifiedAnnotation)
    {
-      return getAnnotated(qualifiedAnnotation, D.RecordComponent.class);
+      return getAnnotated(qualifiedAnnotation, JavaRecordComponent.class);
    }
 
    @Override
-   public Set<D.RecordComponent> getRecordComponentsAnnotatedWith(D.Annotation annotation)
+   public Set<JavaRecordComponent> getRecordComponentsAnnotatedWith(JavaAnnotation annotation)
    {
-      return getAnnotated(annotation, D.RecordComponent.class);
+      return getAnnotated(annotation, JavaRecordComponent.class);
    }
 
    @Override
@@ -348,25 +347,25 @@ public class ContextImpl
    }
 
    @Override
-   public void logAndRaiseErrorAt(D.Annotationable annotationable, String msg)
+   public void logAndRaiseErrorAt(JavaAnnotationable annotationable, String msg)
    {
       processingEnv.getMessager().printMessage(Diagnostic.Kind.ERROR, msg, adapt(annotationable).toElement());
    }
 
    @Override
-   public void logInfoAt(D.Annotationable annotationable, String msg)
+   public void logInfoAt(JavaAnnotationable annotationable, String msg)
    {
       processingEnv.getMessager().printMessage(Diagnostic.Kind.NOTE, msg, adapt(annotationable).toElement());
    }
 
    @Override
-   public void logWarningAt(D.Annotationable annotationable, String msg)
+   public void logWarningAt(JavaAnnotationable annotationable, String msg)
    {
       processingEnv.getMessager().printMessage(Diagnostic.Kind.MANDATORY_WARNING, msg, adapt(annotationable).toElement());
    }
 
    @Override
-   public List<D.Module> getModules()
+   public List<JavaModule> getModules()
    {
       return elements.getAllModuleElements()
                      .stream()
@@ -375,20 +374,20 @@ public class ContextImpl
    }
 
    @Override
-   public Optional<D.Module> getModule(String name)
+   public Optional<JavaModule> getModule(String name)
    {
       return ofNullable(elements.getModuleElement(name))
             .map(moduleElement -> adapt(this, moduleElement));
    }
 
    @Override
-   public D.Module getModuleOrThrow(String name)
+   public JavaModule getModuleOrThrow(String name)
    {
       return getModule(name).orElseThrow();
    }
 
    @Override
-   public List<D.Package> getPackage(String qualifiedName)
+   public List<JavaPackage> getPackage(String qualifiedName)
    {
       return elements.getAllPackageElements(qualifiedName)
                      .stream()
@@ -397,7 +396,7 @@ public class ContextImpl
    }
 
    @Override
-   public List<D.Package> getPackages()
+   public List<JavaPackage> getPackages()
    {
       return elements.getAllModuleElements()
                      .stream()
@@ -408,39 +407,39 @@ public class ContextImpl
    }
 
    @Override
-   public Optional<D.Package> getPackage(String qualifiedModuleName, String qualifiedPackageName)
+   public Optional<JavaPackage> getPackage(String qualifiedModuleName, String qualifiedPackageName)
    {
       return getPackage(getModuleOrThrow(qualifiedModuleName), qualifiedPackageName);
    }
 
    @Override
-   public D.Package getPackageOrThrow(String qualifiedModuleName, String qualifiedPackageName)
+   public JavaPackage getPackageOrThrow(String qualifiedModuleName, String qualifiedPackageName)
    {
       return getPackage(qualifiedModuleName, qualifiedPackageName).orElseThrow();
    }
 
    @Override
-   public Optional<D.Package> getPackage(D.Module module, String qualifiedPackageName)
+   public Optional<JavaPackage> getPackage(JavaModule module, String qualifiedPackageName)
    {
       return ofNullable(elements.getPackageElement(adapt(module).toModuleElement(), qualifiedPackageName))
             .map(packageElement -> adapt(this, packageElement));
    }
 
    @Override
-   public D.Package getPackageOrThrow(D.Module module, String qualifiedPackageName)
+   public JavaPackage getPackageOrThrow(JavaModule module, String qualifiedPackageName)
    {
       return getPackage(module, qualifiedPackageName).orElseThrow();
    }
 
    @Override
-   public Optional<D.Declared> getDeclared(String qualifiedName)
+   public Optional<JavaDeclared> getDeclared(String qualifiedName)
    {
       return ofNullable(elements.getTypeElement(qualifiedName))
             .map(typeElement -> adapt(this, typeElement));
    }
 
    @Override
-   public List<D.Declared> getDeclared()
+   public List<JavaDeclared> getDeclared()
    {
       return getPackages()
             .stream()
@@ -454,37 +453,37 @@ public class ContextImpl
       return new ApConstantsImpl(this);
    }
 
-   public static Set<Modifier> getModifiers(Element element)
+   public static Set<JavaModifier> getModifiers(Element element)
    {
-      Set<Modifier> result = element.getModifiers().stream().map(ContextImpl::mapModifier).collect(Collectors.toSet());
+      Set<JavaModifier> result = element.getModifiers().stream().map(ContextImpl::mapModifier).collect(Collectors.toSet());
       if ((element.getKind().isExecutable() || element.getKind().isDeclaredType() || element.getKind().isVariable()) &&
-          !result.contains(Modifier.PUBLIC) &&
-          !result.contains(Modifier.PROTECTED) &&
-          !result.contains(Modifier.PRIVATE))
+          !result.contains(JavaModifier.PUBLIC) &&
+          !result.contains(JavaModifier.PROTECTED) &&
+          !result.contains(JavaModifier.PRIVATE))
       {
-         result.add(Modifier.PACKAGE_PRIVATE);
+         result.add(JavaModifier.PACKAGE_PRIVATE);
       }
       return Collections.unmodifiableSet(result);
    }
 
-   private static Modifier mapModifier(javax.lang.model.element.Modifier modifier)
+   private static JavaModifier mapModifier(javax.lang.model.element.Modifier modifier)
    {
       return switch (modifier)
       {
-         case PUBLIC -> Modifier.PUBLIC;
-         case PROTECTED -> Modifier.PROTECTED;
-         case PRIVATE -> Modifier.PRIVATE;
-         case ABSTRACT -> Modifier.ABSTRACT;
-         case STATIC -> Modifier.STATIC;
-         case SEALED -> Modifier.SEALED;
-         case NON_SEALED -> Modifier.NON_SEALED;
-         case FINAL -> Modifier.FINAL;
-         case STRICTFP -> Modifier.STRICTFP;
-         case DEFAULT -> Modifier.DEFAULT;
-         case TRANSIENT -> Modifier.TRANSIENT;
-         case VOLATILE -> Modifier.VOLATILE;
-         case SYNCHRONIZED -> Modifier.SYNCHRONIZED;
-         case NATIVE -> Modifier.NATIVE;
+         case PUBLIC -> JavaModifier.PUBLIC;
+         case PROTECTED -> JavaModifier.PROTECTED;
+         case PRIVATE -> JavaModifier.PRIVATE;
+         case ABSTRACT -> JavaModifier.ABSTRACT;
+         case STATIC -> JavaModifier.STATIC;
+         case SEALED -> JavaModifier.SEALED;
+         case NON_SEALED -> JavaModifier.NON_SEALED;
+         case FINAL -> JavaModifier.FINAL;
+         case STRICTFP -> JavaModifier.STRICTFP;
+         case DEFAULT -> JavaModifier.DEFAULT;
+         case TRANSIENT -> JavaModifier.TRANSIENT;
+         case VOLATILE -> JavaModifier.VOLATILE;
+         case SYNCHRONIZED -> JavaModifier.SYNCHRONIZED;
+         case NATIVE -> JavaModifier.NATIVE;
       };
    }
 

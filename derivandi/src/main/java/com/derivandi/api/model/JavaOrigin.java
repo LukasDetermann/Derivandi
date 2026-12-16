@@ -1,6 +1,6 @@
-package com.derivandi.api;
+package com.derivandi.api.model;
 
-public enum Origin
+public enum JavaOrigin
 {
    SOURCE_DECLARED,
    LANGUAGE_REQUIRED,

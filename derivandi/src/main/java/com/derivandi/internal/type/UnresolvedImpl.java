@@ -1,14 +1,14 @@
 package com.derivandi.internal.type;
 
-import com.derivandi.api.D;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.JavaUnresolved;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.type.ErrorType;
 
 public class UnresolvedImpl
       extends DeclaredImpl
-      implements D.Unresolved
+      implements JavaUnresolved
 {
    public UnresolvedImpl(SimpleContext context, ErrorType declaredTypeMirror)
    {
@@ -48,7 +48,7 @@ public class UnresolvedImpl
    @Override
    public boolean equals(Object other)
    {
-      return equals(D.Unresolved.class, other);
+      return equals(JavaUnresolved.class, other);
    }
 
    @Override

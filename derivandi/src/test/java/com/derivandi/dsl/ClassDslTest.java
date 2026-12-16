@@ -1,9 +1,9 @@
 package com.derivandi.dsl;
 
-import com.derivandi.api.Modifier;
 import com.derivandi.api.dsl.JavaDsl;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.class_.ClassImportStep;
+import com.derivandi.api.model.JavaModifier;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -50,7 +50,7 @@ class ClassDslTest
                    
                    public dings abstract public protected private final sealed non-sealed static strictfp class MyClass {
                    }""",
-                   CLASS.modifier(Modifier.PUBLIC)
+                   CLASS.modifier(JavaModifier.PUBLIC)
                       .modifier("dings")
                       .abstract_()
                       .public_()

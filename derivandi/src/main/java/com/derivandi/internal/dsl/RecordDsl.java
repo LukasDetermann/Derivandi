@@ -1,7 +1,6 @@
 package com.derivandi.internal.dsl;
 
 
-import com.derivandi.api.Modifier;
 import com.derivandi.api.dsl.JavaDsl;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.TypeRenderable;
@@ -17,6 +16,7 @@ import com.derivandi.api.dsl.method.MethodRenderable;
 import com.derivandi.api.dsl.package_.PackageRenderable;
 import com.derivandi.api.dsl.record.*;
 import com.derivandi.api.dsl.record_component.RecordComponentRenderable;
+import com.derivandi.api.model.JavaModifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -131,7 +131,7 @@ public class RecordDsl
    }
 
    @Override
-   public RecordModifierStep modifier(Set<Modifier> modifiers)
+   public RecordModifierStep modifier(Set<JavaModifier> modifiers)
    {
       return addArray2(new RecordDsl(this),
                        modifiers,
@@ -142,7 +142,7 @@ public class RecordDsl
    public RecordModifierStep public_()
    {
       return setType(new RecordDsl(this),
-                     Modifier.PUBLIC,
+                     JavaModifier.PUBLIC,
                      (recordDsl, modifier) -> recordDsl.modifiers.add(modifier::render));
    }
 
@@ -150,7 +150,7 @@ public class RecordDsl
    public RecordModifierStep protected_()
    {
       return setType(new RecordDsl(this),
-                     Modifier.PROTECTED,
+                     JavaModifier.PROTECTED,
                      (recordDsl, modifier) -> recordDsl.modifiers.add(modifier::render));
    }
 
@@ -158,7 +158,7 @@ public class RecordDsl
    public RecordModifierStep private_()
    {
       return setType(new RecordDsl(this),
-                     Modifier.PRIVATE,
+                     JavaModifier.PRIVATE,
                      (recordDsl, modifier) -> recordDsl.modifiers.add(modifier::render));
    }
 
@@ -166,7 +166,7 @@ public class RecordDsl
    public RecordModifierStep final_()
    {
       return setType(new RecordDsl(this),
-                     Modifier.FINAL,
+                     JavaModifier.FINAL,
                      (recordDsl, modifier) -> recordDsl.modifiers.add(modifier::render));
    }
 
@@ -174,7 +174,7 @@ public class RecordDsl
    public RecordModifierStep static_()
    {
       return setType(new RecordDsl(this),
-                     Modifier.STATIC,
+                     JavaModifier.STATIC,
                      (recordDsl, modifier) -> recordDsl.modifiers.add(modifier::render));
    }
 
@@ -182,7 +182,7 @@ public class RecordDsl
    public RecordModifierStep strictfp_()
    {
       return setType(new RecordDsl(this),
-                     Modifier.STRICTFP,
+                     JavaModifier.STRICTFP,
                      (recordDsl, modifier) -> recordDsl.modifiers.add(modifier::render));
    }
 

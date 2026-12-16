@@ -1,8 +1,7 @@
 package com.derivandi.internal.structure;
 
-import com.derivandi.api.D;
-import com.derivandi.api.Origin;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.RecordComponentElement;
@@ -14,7 +13,7 @@ import java.util.Objects;
 import static com.derivandi.api.adapter.Adapters.adapt;
 import static com.derivandi.api.dsl.JavaDsl.recordComponent;
 
-public class RecordComponentImpl implements D.RecordComponent
+public class RecordComponentImpl implements JavaRecordComponent
 {
    private final RecordComponentElement recordComponentElement;
    private final SimpleContext context;
@@ -28,37 +27,37 @@ public class RecordComponentImpl implements D.RecordComponent
    }
 
    @Override
-   public boolean isSubtypeOf(D.Type type)
+   public boolean isSubtypeOf(JavaType type)
    {
       return adapt(getApi()).toTypes().isSubtype(getMirror(), adapt(type).toTypeMirror());
    }
 
    @Override
-   public boolean isAssignableFrom(D.Type type)
+   public boolean isAssignableFrom(JavaType type)
    {
       return adapt(getApi()).toTypes().isAssignable(getMirror(), adapt(type).toTypeMirror());
    }
 
    @Override
-   public D.Record getRecord()
+   public JavaRecord getRecord()
    {
-      return (D.Record) adapt(getApi(), ((TypeElement) getElement().getEnclosingElement()));
+      return (JavaRecord) adapt(getApi(), ((TypeElement) getElement().getEnclosingElement()));
    }
 
    @Override
-   public D.Type getType()
+   public JavaType getType()
    {
       return adapt(getApi(), getElement().asType());
    }
 
    @Override
-   public D.Method getGetter()
+   public JavaMethod getGetter()
    {
-      return (D.Method) adapt(getApi(), getElement().getAccessor());
+      return (JavaMethod) adapt(getApi(), getElement().getAccessor());
    }
 
    @Override
-   public Origin getOrigin()
+   public JavaOrigin getOrigin()
    {
       return adapt(adapt(getApi()).toElements().getOrigin(getElement()));
    }
@@ -69,7 +68,7 @@ public class RecordComponentImpl implements D.RecordComponent
    }
 
    @Override
-   public D.Module getModule()
+   public JavaModule getModule()
    {
       return adapt(getApi(), adapt(getApi()).toElements().getModuleOf(getElement()));
    }
@@ -81,13 +80,13 @@ public class RecordComponentImpl implements D.RecordComponent
    }
 
    @Override
-   public List<D.AnnotationUsage> getAnnotationUsages()
+   public List<JavaAnnotationUsage> getAnnotationUsages()
    {
       return adapt(getApi(), getElement(), adapt(getApi()).toElements().getAllAnnotationMirrors(getElement()));
    }
 
    @Override
-   public List<D.AnnotationUsage> getDirectAnnotationUsages()
+   public List<JavaAnnotationUsage> getDirectAnnotationUsages()
    {
       return adapt(getApi(), getElement(), getElement().getAnnotationMirrors());
    }
@@ -120,7 +119,7 @@ public class RecordComponentImpl implements D.RecordComponent
       {
          return true;
       }
-      if (!(other instanceof D.RecordComponent otherRecordComponent))
+      if (!(other instanceof JavaRecordComponent otherRecordComponent))
       {
          return false;
       }

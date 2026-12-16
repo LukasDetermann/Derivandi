@@ -1,7 +1,7 @@
 package com.derivandi.internal.type;
 
-import com.derivandi.api.D;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.type.DeclaredType;
@@ -14,7 +14,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
 {
    private final String name;
 
-   public static class LM_booleanImpl extends PrimitiveImpl implements D.boolean_
+   public static class LM_booleanImpl extends PrimitiveImpl implements Javaboolean
    {
       public LM_booleanImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -22,7 +22,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       }
    }
 
-   public static class LM_byteImpl extends PrimitiveImpl implements D.byte_
+   public static class LM_byteImpl extends PrimitiveImpl implements Javabyte
    {
       public LM_byteImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -30,7 +30,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       }
    }
 
-   public static class LM_charImpl extends PrimitiveImpl implements D.char_
+   public static class LM_charImpl extends PrimitiveImpl implements Javachar
    {
       public LM_charImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -38,7 +38,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       }
    }
 
-   public static class LM_doubleImpl extends PrimitiveImpl implements D.double_
+   public static class LM_doubleImpl extends PrimitiveImpl implements Javadouble
    {
       public LM_doubleImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -46,7 +46,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       }
    }
 
-   public static class LM_floatImpl extends PrimitiveImpl implements D.float_
+   public static class LM_floatImpl extends PrimitiveImpl implements Javafloat
    {
       public LM_floatImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -54,7 +54,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       }
    }
 
-   public static class LM_intImpl extends PrimitiveImpl implements D.int_
+   public static class LM_intImpl extends PrimitiveImpl implements Javaint
    {
       public LM_intImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -62,7 +62,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       }
    }
 
-   public static class LM_longImpl extends PrimitiveImpl implements D.long_
+   public static class LM_longImpl extends PrimitiveImpl implements Javalong
    {
       public LM_longImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -70,7 +70,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       }
    }
 
-   public static class LM_shortImpl extends PrimitiveImpl implements D.short_
+   public static class LM_shortImpl extends PrimitiveImpl implements Javashort
    {
       public LM_shortImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -84,22 +84,22 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       this.name = name;
    }
 
-   public boolean isSubtypeOf(D.Type type)
+   public boolean isSubtypeOf(JavaType type)
    {
       return adapt(getApi()).toTypes().isSubtype(adapt(type).toTypeMirror(), getMirror());
    }
 
-   public boolean isAssignableFrom(D.Type type)
+   public boolean isAssignableFrom(JavaType type)
    {
       return adapt(getApi()).toTypes().isAssignable(getMirror(), adapt(type).toTypeMirror());
    }
 
-   public D.Class asBoxed()
+   public JavaClass asBoxed()
    {
-      return (D.Class) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().boxedClass(getMirror()).asType()));
+      return (JavaClass) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().boxedClass(getMirror()).asType()));
    }
 
-   public D.Array asArray()
+   public JavaArray asArray()
    {
       return adapt(getApi(), adapt(getApi()).toTypes().getArrayType(getMirror()));
    }
@@ -122,7 +122,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
    @Override
    public boolean equals(Object other)
    {
-      return other instanceof D.Primitive primitive &&
+      return other instanceof JavaPrimitive primitive &&
              Objects.equals(getName(), primitive.getName());
    }
 

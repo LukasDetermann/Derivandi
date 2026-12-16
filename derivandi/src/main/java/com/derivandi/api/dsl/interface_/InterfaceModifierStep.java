@@ -1,6 +1,6 @@
 package com.derivandi.api.dsl.interface_;
 
-import com.derivandi.api.Modifier;
+import com.derivandi.api.model.JavaModifier;
 import org.jetbrains.annotations.Contract;
 
 import java.util.Set;
@@ -12,13 +12,13 @@ public interface InterfaceModifierStep
    InterfaceModifierStep modifier(String... modifiers);
 
    @Contract(value = "_ -> new", pure = true)
-   default InterfaceModifierStep modifier(Modifier... modifiers)
+   default InterfaceModifierStep modifier(JavaModifier... modifiers)
    {
       return modifier(Set.of(modifiers));
    }
 
    @Contract(value = "_ -> new", pure = true)
-   InterfaceModifierStep modifier(Set<Modifier> modifiers);
+   InterfaceModifierStep modifier(Set<JavaModifier> modifiers);
 
    @Contract(value = " -> new", pure = true)
    InterfaceModifierStep abstract_();

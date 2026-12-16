@@ -1,15 +1,15 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaVoid;
 import com.derivandi.internal.type.VoidImpl;
 
 import javax.lang.model.type.NoType;
 
 public class VoidAdapter
 {
-   private final D.Void aVoid;
+   private final JavaVoid aVoid;
 
-   VoidAdapter(D.Void aVoid)
+   VoidAdapter(JavaVoid aVoid)
    {
       this.aVoid = aVoid;
    }

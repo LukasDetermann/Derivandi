@@ -1,9 +1,8 @@
 package com.derivandi.internal.structure;
 
-import com.derivandi.api.D;
-import com.derivandi.api.Origin;
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.PackageElement;
@@ -17,7 +16,7 @@ import static com.derivandi.api.adapter.Adapters.adapt;
 import static com.derivandi.api.dsl.JavaDsl.packageInfo;
 import static java.util.Optional.ofNullable;
 
-public class PackageImpl implements D.Package
+public class PackageImpl implements JavaPackage
 {
    private final PackageElement packageElement;
    private final SimpleContext context;
@@ -49,7 +48,7 @@ public class PackageImpl implements D.Package
    }
 
    @Override
-   public Origin getOrigin()
+   public JavaOrigin getOrigin()
    {
       return adapt(adapt(getApi()).toElements().getOrigin(getElement()));
    }
@@ -60,17 +59,17 @@ public class PackageImpl implements D.Package
    }
 
    @Override
-   public List<D.Declared> getDeclared()
+   public List<JavaDeclared> getDeclared()
    {
       return getElement().getEnclosedElements()
                          .stream()
                          .map(TypeElement.class::cast)
-                         .map(typeElement -> Adapters.<D.Declared>adapt(getApi(), typeElement))
+                         .map(typeElement -> Adapters.<JavaDeclared>adapt(getApi(), typeElement))
                          .toList();
    }
 
    @Override
-   public Optional<D.Declared> getDeclared(String qualifiedName)
+   public Optional<JavaDeclared> getDeclared(String qualifiedName)
    {
       return getDeclared().stream()
                           .filter(declared -> declared.getQualifiedName().equals(qualifiedName))
@@ -78,7 +77,7 @@ public class PackageImpl implements D.Package
    }
 
    @Override
-   public D.Module getModule()
+   public JavaModule getModule()
    {
       return Adapters.adapt(getApi(), adapt(getApi()).toElements().getModuleOf(getElement()));
    }
@@ -96,13 +95,13 @@ public class PackageImpl implements D.Package
    }
 
    @Override
-   public List<D.AnnotationUsage> getAnnotationUsages()
+   public List<JavaAnnotationUsage> getAnnotationUsages()
    {
       return Adapters.adapt(getApi(), getMirror(), adapt(getApi()).toElements().getAllAnnotationMirrors(getElement()));
    }
 
    @Override
-   public List<D.AnnotationUsage> getDirectAnnotationUsages()
+   public List<JavaAnnotationUsage> getDirectAnnotationUsages()
    {
       return adapt(getApi(), getElement(), getElement().getAnnotationMirrors());
    }
@@ -140,7 +139,7 @@ public class PackageImpl implements D.Package
       {
          return true;
       }
-      if (!(other instanceof D.Package otherPackage))
+      if (!(other instanceof JavaPackage otherPackage))
       {
          return false;
       }

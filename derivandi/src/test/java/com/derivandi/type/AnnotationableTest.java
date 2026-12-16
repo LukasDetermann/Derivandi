@@ -1,6 +1,8 @@
 package com.derivandi.type;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaAnnotation;
+import com.derivandi.api.model.JavaAnnotationUsage;
+import com.derivandi.api.model.JavaDeclared;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -16,7 +18,7 @@ class AnnotationableTest
       processorTest().withCodeToCompile("NotAnnotated.java", "class NotAnnotated{}")
                      .process(context ->
                               {
-                                 D.Declared cDeclared = context.getDeclaredOrThrow("NotAnnotated");
+                                 JavaDeclared cDeclared = context.getDeclaredOrThrow("NotAnnotated");
                                  assertTrue(cDeclared.getAnnotationUsages().isEmpty());
                                  assertTrue(cDeclared.getDirectAnnotationUsages().isEmpty());
                               })
@@ -32,9 +34,9 @@ class AnnotationableTest
                      .withCodeToCompile("Child.java", "class Child extends Parent{}")
                      .process(context ->
                               {
-                                 D.Declared cDeclared = context.getDeclaredOrThrow("Child");
-                                 D.Annotation standaloneAnnotation = context.getAnnotationOrThrow("StandaloneAnnotation");
-                                 D.Annotation inheritedAnnotation = context.getAnnotationOrThrow("InheritedAnnotation");
+                                 JavaDeclared cDeclared = context.getDeclaredOrThrow("Child");
+                                 JavaAnnotation standaloneAnnotation = context.getAnnotationOrThrow("StandaloneAnnotation");
+                                 JavaAnnotation inheritedAnnotation = context.getAnnotationOrThrow("InheritedAnnotation");
 
                                  //direct
                                  assertTrue(cDeclared.getDirectAnnotationUsages().isEmpty());
@@ -45,9 +47,9 @@ class AnnotationableTest
                                  assertTrue(cDeclared.getDirectUsagesOf(inheritedAnnotation).isEmpty());
 
                                  //inherited
-                                 List<D.AnnotationUsage> usages = cDeclared.getAnnotationUsages();
+                                 List<JavaAnnotationUsage> usages = cDeclared.getAnnotationUsages();
                                  assertEquals(1, usages.size());
-                                 D.Annotation cAnnotation = usages.get(0).getAnnotation();
+                                 JavaAnnotation cAnnotation = usages.get(0).getAnnotation();
                                  assertEquals("InheritedAnnotation", cAnnotation.getQualifiedName());
                                  assertFalse(cDeclared.isAnnotatedWith(standaloneAnnotation));
                                  assertTrue(cDeclared.isAnnotatedWith(inheritedAnnotation));

@@ -1,8 +1,8 @@
 package com.derivandi.internal.structure;
 
-import com.derivandi.api.D;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.method.MethodReceiverStep;
+import com.derivandi.api.model.JavaMethod;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.ExecutableElement;
@@ -11,7 +11,7 @@ import static com.derivandi.api.dsl.JavaDsl.method;
 
 public class MethodImpl
       extends ExecutableImpl
-      implements D.Method
+      implements JavaMethod
 {
    public MethodImpl(SimpleContext context, ExecutableElement executableElement)
    {

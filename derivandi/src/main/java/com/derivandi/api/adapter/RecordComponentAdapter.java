@@ -1,15 +1,15 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaRecordComponent;
 import com.derivandi.internal.structure.RecordComponentImpl;
 
 import javax.lang.model.element.RecordComponentElement;
 
 public class RecordComponentAdapter
 {
-   private final D.RecordComponent recordComponent;
+   private final JavaRecordComponent recordComponent;
 
-   RecordComponentAdapter(D.RecordComponent recordComponent)
+   RecordComponentAdapter(JavaRecordComponent recordComponent)
    {
       this.recordComponent = recordComponent;
    }

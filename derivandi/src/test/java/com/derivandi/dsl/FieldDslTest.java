@@ -1,7 +1,7 @@
 package com.derivandi.dsl;
 
-import com.derivandi.api.Modifier;
 import com.derivandi.api.dsl.JavaDsl;
+import com.derivandi.api.model.JavaModifier;
 import org.junit.jupiter.api.Test;
 
 import static com.derivandi.api.dsl.JavaDsl.class_;
@@ -46,7 +46,7 @@ class FieldDslTest
       assertEquals("myModifier abstract public protected private final static strictfp transient volatile MyType modified;",
                    field()
                           .modifier("myModifier")
-                          .modifier(Modifier.ABSTRACT)
+                          .modifier(JavaModifier.ABSTRACT)
                           .public_()
                           .protected_()
                           .private_()

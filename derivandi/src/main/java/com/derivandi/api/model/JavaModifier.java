@@ -1,9 +1,9 @@
-package com.derivandi.api;
+package com.derivandi.api.model;
 
 
 import com.derivandi.api.dsl.RenderingContext;
 
-public enum Modifier
+public enum JavaModifier
 {
    PUBLIC("public"),
    PROTECTED("protected"),
@@ -23,7 +23,7 @@ public enum Modifier
 
    private final String rendered;
 
-   Modifier(String rendered)
+   JavaModifier(String rendered)
    {
       this.rendered = rendered;
    }

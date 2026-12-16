@@ -1,14 +1,14 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.*;
 
 import javax.lang.model.element.Element;
 
 public class AnnotationableAdapter
 {
-   private final D.Annotationable annotationable;
+   private final JavaAnnotationable annotationable;
 
-   AnnotationableAdapter(D.Annotationable annotationable)
+   AnnotationableAdapter(JavaAnnotationable annotationable)
    {
       this.annotationable = annotationable;
    }
@@ -17,13 +17,13 @@ public class AnnotationableAdapter
    {
       return switch (annotationable)
       {
-         case D.Declared declared -> new DeclaredAdapter(declared).toTypeElement();
-         case D.Executable executable -> new ExecutableAdapter(executable).toExecutableElement();
-         case D.Generic generic -> new GenericAdapter(generic).toTypeParameterElement();
-         case D.Module module -> new ModuleAdapter(module).toModuleElement();
-         case D.Package aPackage -> new PackageAdapter(aPackage).toPackageElement();
-         case D.RecordComponent recordComponent -> new RecordComponentAdapter(recordComponent).toRecordComponentElement();
-         case D.Variable variable -> new VariableAdapter(variable).toVariableElement();
+         case JavaDeclared declared -> new DeclaredAdapter(declared).toTypeElement();
+         case JavaExecutable executable -> new ExecutableAdapter(executable).toExecutableElement();
+         case JavaGeneric generic -> new GenericAdapter(generic).toTypeParameterElement();
+         case JavaModule module -> new ModuleAdapter(module).toModuleElement();
+         case JavaPackage aPackage -> new PackageAdapter(aPackage).toPackageElement();
+         case JavaRecordComponent recordComponent -> new RecordComponentAdapter(recordComponent).toRecordComponentElement();
+         case JavaVariable variable -> new VariableAdapter(variable).toVariableElement();
          case null, default -> throw new IllegalArgumentException();
       };
    }

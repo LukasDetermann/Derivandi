@@ -1,6 +1,6 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaModule;
 import com.derivandi.internal.structure.ModuleImpl;
 
 import javax.lang.model.element.ModuleElement;
@@ -8,9 +8,9 @@ import javax.lang.model.type.NoType;
 
 public class ModuleAdapter
 {
-   private final D.Module module;
+   private final JavaModule module;
 
-   ModuleAdapter(D.Module module)
+   ModuleAdapter(JavaModule module)
    {
       this.module = module;
    }

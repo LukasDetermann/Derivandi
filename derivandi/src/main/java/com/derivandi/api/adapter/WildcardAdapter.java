@@ -1,15 +1,15 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaWildcard;
 import com.derivandi.internal.type.WildcardImpl;
 
 import javax.lang.model.type.WildcardType;
 
 public class WildcardAdapter
 {
-   private final D.Wildcard wildcard;
+   private final JavaWildcard wildcard;
 
-   WildcardAdapter(D.Wildcard wildcard)
+   WildcardAdapter(JavaWildcard wildcard)
    {
       this.wildcard = wildcard;
    }

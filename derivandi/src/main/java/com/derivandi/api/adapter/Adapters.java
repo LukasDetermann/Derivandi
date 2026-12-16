@@ -1,7 +1,6 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
-import com.derivandi.api.Origin;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.SimpleContext;
 import com.derivandi.internal.annotationvalue.AnnotationUsageImpl;
 import com.derivandi.internal.annotationvalue.AnnotationValueImpl;
@@ -28,114 +27,114 @@ public interface Adapters
 {
    //derivandi -> jdk
 
-   static AnnotationUsageAdapter adapt(D.AnnotationUsage annotationUsage)
+   static AnnotationUsageAdapter adapt(JavaAnnotationUsage annotationUsage)
    {
       return new AnnotationUsageAdapter(annotationUsage);
    }
 
-   static AnnotationValueAdapter adapt(D.AnnotationValue annotationValue)
+   static AnnotationValueAdapter adapt(JavaAnnotationValue annotationValue)
    {
       return new AnnotationValueAdapter(annotationValue);
    }
 
-   static DeclaredAdapter adapt(D.Declared declared)
+   static DeclaredAdapter adapt(JavaDeclared declared)
    {
       return new DeclaredAdapter(declared);
    }
 
-   static ArrayAdapter adapt(D.Array array)
+   static ArrayAdapter adapt(JavaArray array)
    {
       return new ArrayAdapter(array);
    }
 
-   static ExecutableAdapter adapt(D.Executable executable)
+   static ExecutableAdapter adapt(JavaExecutable executable)
    {
       return new ExecutableAdapter(executable);
    }
 
-   static TypeAdapter adapt(D.Type type)
+   static TypeAdapter adapt(JavaType type)
    {
       return new TypeAdapter(type);
    }
 
-   static GenericAdapter adapt(D.Generic generic)
+   static GenericAdapter adapt(JavaGeneric generic)
    {
       return new GenericAdapter(generic);
    }
 
-   static ModuleAdapter adapt(D.Module module)
+   static ModuleAdapter adapt(JavaModule module)
    {
       return new ModuleAdapter(module);
    }
 
-   static NullAdapter adapt(D.Null aNull)
+   static NullAdapter adapt(JavaNull aNull)
    {
       return new NullAdapter(aNull);
    }
 
-   static PackageAdapter adapt(D.Package aPackage)
+   static PackageAdapter adapt(JavaPackage aPackage)
    {
       return new PackageAdapter(aPackage);
    }
 
-   static PrimitiveAdapter adapt(D.Primitive primitive)
+   static PrimitiveAdapter adapt(JavaPrimitive primitive)
    {
       return new PrimitiveAdapter(primitive);
    }
 
-   static VoidAdapter adapt(D.Void aVoid)
+   static VoidAdapter adapt(JavaVoid aVoid)
    {
       return new VoidAdapter(aVoid);
    }
 
-   static WildcardAdapter adapt(D.Wildcard wildcard)
+   static WildcardAdapter adapt(JavaWildcard wildcard)
    {
       return new WildcardAdapter(wildcard);
    }
 
-   static AnnotationableAdapter adapt(D.Annotationable annotationable)
+   static AnnotationableAdapter adapt(JavaAnnotationable annotationable)
    {
       return new AnnotationableAdapter(annotationable);
    }
 
-   static RecordComponentAdapter adapt(D.RecordComponent recordComponent)
+   static RecordComponentAdapter adapt(JavaRecordComponent recordComponent)
    {
       return new RecordComponentAdapter(recordComponent);
    }
 
-   static VariableAdapter adapt(D.Variable variable)
+   static VariableAdapter adapt(JavaVariable variable)
    {
       return new VariableAdapter(variable);
    }
 
-   static ExportsAdapter adapt(D.Exports exports)
+   static ExportsAdapter adapt(JavaExports exports)
    {
       return new ExportsAdapter(exports);
    }
 
-   static OpensAdapter adapt(D.Opens opens)
+   static OpensAdapter adapt(JavaOpens opens)
    {
       return new OpensAdapter(opens);
    }
 
-   static ProvidesAdapter adapt(D.Provides provides)
+   static ProvidesAdapter adapt(JavaProvides provides)
    {
       return new ProvidesAdapter(provides);
    }
 
-   static RequiresAdapter adapt(D.Requires requires)
+   static RequiresAdapter adapt(JavaRequires requires)
    {
       return new RequiresAdapter(requires);
    }
 
-   static UsesAdapter adapt(D.Uses uses)
+   static UsesAdapter adapt(JavaUses uses)
    {
       return new UsesAdapter(uses);
    }
 
    //jdk -> derivandi
 
-   static D.Executable adapt(SimpleContext context, ExecutableElement element)
+   static JavaExecutable adapt(SimpleContext context, ExecutableElement element)
    {
       return switch (element.getKind())
       {
@@ -146,7 +145,7 @@ public interface Adapters
       };
    }
 
-   static D.Variable adapt(SimpleContext context, VariableElement element)
+   static JavaVariable adapt(SimpleContext context, VariableElement element)
    {
       return switch (element.getKind())
       {
@@ -158,22 +157,22 @@ public interface Adapters
       };
    }
 
-   static D.RecordComponent adapt(SimpleContext context, RecordComponentElement recordComponentElement)
+   static JavaRecordComponent adapt(SimpleContext context, RecordComponentElement recordComponentElement)
    {
       return new RecordComponentImpl(context, recordComponentElement);
    }
 
-   static D.Module adapt(SimpleContext context, ModuleElement moduleElement)
+   static JavaModule adapt(SimpleContext context, ModuleElement moduleElement)
    {
       return new ModuleImpl(context, moduleElement);
    }
 
-   static D.Wildcard adapt(SimpleContext context, WildcardType wildcardType)
+   static JavaWildcard adapt(SimpleContext context, WildcardType wildcardType)
    {
       return new WildcardImpl(context, wildcardType);
    }
 
-   static D.Declared adapt(SimpleContext context, TypeElement typeElement)
+   static JavaDeclared adapt(SimpleContext context, TypeElement typeElement)
    {
       return switch (typeElement.getKind())
       {
@@ -187,7 +186,7 @@ public interface Adapters
       };
    }
 
-   static D.Generic adapt(SimpleContext context, TypeParameterElement typeParameterElement)
+   static JavaGeneric adapt(SimpleContext context, TypeParameterElement typeParameterElement)
    {
       return new GenericImpl(context, typeParameterElement);
    }
@@ -211,12 +210,12 @@ public interface Adapters
       };
    }
 
-   /// This Method constructs [D.Type]s based on [TypeMirror]s. They represent the abstract code. `List<T>` for example.
+   /// This Method constructs [JavaType]s based on [TypeMirror]s. They represent the abstract code. `List<T>` for example.
    /// If you want a specific usage like `List<String>` then you should use the specific [Element].
    ///
    /// [TypeKind#EXECUTABLE], [TypeKind#NONE], [TypeKind#PACKAGE], [TypeKind#MODULE] can not be used with this method as information would be
    /// missing, that is needed for there creation. Use [Element]s to create them.
-   static D.Type adapt(SimpleContext context, TypeMirror typeMirror)
+   static JavaType adapt(SimpleContext context, TypeMirror typeMirror)
    {
       return switch (typeMirror.getKind())
       {
@@ -232,13 +231,13 @@ public interface Adapters
          case EXECUTABLE, NONE, PACKAGE, MODULE -> throw new IllegalArgumentException(
                "for " +
                typeMirror.getKind() +
-               " use Ap.Adapters.adapt(LM_Context, javax.lang.model.element.Element) as they don't extend " + D.Type.class.getSimpleName());
+               " use Ap.Adapters.adapt(LM_Context, javax.lang.model.element.Element) as they don't extend " + JavaType.class.getSimpleName());
          case OTHER, UNION ->
                throw new IllegalArgumentException(typeMirror.getKind() + " is not exposed through annotation processing and not supported");
       };
    }
 
-   static D.Declared adapt(SimpleContext context, DeclaredType declaredType)
+   static JavaDeclared adapt(SimpleContext context, DeclaredType declaredType)
    {
       if (TypeKind.ERROR.equals(declaredType.getKind()))
       {
@@ -257,15 +256,15 @@ public interface Adapters
       };
    }
 
-   static D.Unresolved adapt(SimpleContext context, ErrorType errorType)
+   static JavaUnresolved adapt(SimpleContext context, ErrorType errorType)
    {
       return new UnresolvedImpl(context, errorType);
    }
 
-   /// used to create [D.Void].
+   /// used to create [JavaVoid].
    /// For [TypeKind#PACKAGE] use [#adapt(SimpleContext , PackageElement)] and for [TypeKind#MODULE] use [#adapt(SimpleContext , ModuleElement)].
    /// javax.lang.model has no specific type that represents [Void], this api can therefore not be more specific.
-   static D.Void adapt(SimpleContext context, NoType noType)
+   static JavaVoid adapt(SimpleContext context, NoType noType)
    {
       if (!TypeKind.VOID.equals(noType.getKind()))
       {
@@ -275,27 +274,27 @@ public interface Adapters
       return new VoidImpl(context, noType);
    }
 
-   static D.Generic adapt(SimpleContext context, IntersectionType intersectionType)
+   static JavaGeneric adapt(SimpleContext context, IntersectionType intersectionType)
    {
       return new IntersectionImpl(context, intersectionType);
    }
 
-   static D.Generic adapt(SimpleContext context, TypeVariable typeVariable)
+   static JavaGeneric adapt(SimpleContext context, TypeVariable typeVariable)
    {
       return new GenericImpl(context, typeVariable);
    }
 
-   static D.Null adapt(SimpleContext context, NullType nullType)
+   static JavaNull adapt(SimpleContext context, NullType nullType)
    {
       return new NullImpl(context, nullType);
    }
 
-   static D.Array adapt(SimpleContext context, ArrayType arrayType)
+   static JavaArray adapt(SimpleContext context, ArrayType arrayType)
    {
       return new ArrayImpl(context, arrayType);
    }
 
-   static D.Primitive adapt(SimpleContext context, PrimitiveType primitiveType)
+   static JavaPrimitive adapt(SimpleContext context, PrimitiveType primitiveType)
    {
       return switch (primitiveType.getKind())
       {
@@ -313,27 +312,27 @@ public interface Adapters
       };
    }
 
-   static D.Package adapt(SimpleContext context, PackageElement packageElement)
+   static JavaPackage adapt(SimpleContext context, PackageElement packageElement)
    {
       return new PackageImpl(context, packageElement);
    }
 
-   static D.AnnotationUsage adapt(SimpleContext context, @Nullable AnnotatedConstruct annotated, AnnotationMirror annotationMirror)
+   static JavaAnnotationUsage adapt(SimpleContext context, @Nullable AnnotatedConstruct annotated, AnnotationMirror annotationMirror)
    {
       return new AnnotationUsageImpl(context, annotated, annotationMirror);
    }
 
-   static List<D.AnnotationUsage> adapt(SimpleContext context,
-                                        @Nullable AnnotatedConstruct annotated,
-                                        List<? extends AnnotationMirror> annotationMirrors)
+   static List<JavaAnnotationUsage> adapt(SimpleContext context,
+                                          @Nullable AnnotatedConstruct annotated,
+                                          List<? extends AnnotationMirror> annotationMirrors)
    {
       return annotationMirrors.stream()
                               .map(annotationMirror -> new AnnotationUsageImpl(context, annotated, annotationMirror))
-                              .map(D.AnnotationUsage.class::cast)
+                              .map(JavaAnnotationUsage.class::cast)
                               .toList();
    }
 
-   static D.Directive adapt(SimpleContext context, ModuleElement declaringModule, ModuleElement.Directive directive)
+   static JavaDirective adapt(SimpleContext context, ModuleElement declaringModule, ModuleElement.Directive directive)
    {
       return switch (directive.getKind())
       {
@@ -345,27 +344,27 @@ public interface Adapters
       };
    }
 
-   static D.Exports adapt(SimpleContext context, ModuleElement declaringModule, ModuleElement.ExportsDirective exportsDirective)
+   static JavaExports adapt(SimpleContext context, ModuleElement declaringModule, ModuleElement.ExportsDirective exportsDirective)
    {
       return new ExportsImpl(context, declaringModule, exportsDirective);
    }
 
-   static D.Opens adapt(SimpleContext context, ModuleElement declaringModule, ModuleElement.OpensDirective opensDirective)
+   static JavaOpens adapt(SimpleContext context, ModuleElement declaringModule, ModuleElement.OpensDirective opensDirective)
    {
       return new OpensImpl(context, declaringModule, opensDirective);
    }
 
-   static D.Provides adapt(SimpleContext context, ModuleElement declaringModule, ModuleElement.ProvidesDirective providesDirective)
+   static JavaProvides adapt(SimpleContext context, ModuleElement declaringModule, ModuleElement.ProvidesDirective providesDirective)
    {
       return new ProvidesImpl(context, declaringModule, providesDirective);
    }
 
-   static D.Requires adapt(SimpleContext context, ModuleElement declaringModule, ModuleElement.RequiresDirective requiresDirective)
+   static JavaRequires adapt(SimpleContext context, ModuleElement declaringModule, ModuleElement.RequiresDirective requiresDirective)
    {
       return new RequiresImpl(context, declaringModule, requiresDirective);
    }
 
-   static D.Uses adapt(SimpleContext context, ModuleElement declaringModule, ModuleElement.UsesDirective usesDirective)
+   static JavaUses adapt(SimpleContext context, ModuleElement declaringModule, ModuleElement.UsesDirective usesDirective)
    {
       return new UsesImpl(context, declaringModule, usesDirective);
    }
@@ -373,14 +372,14 @@ public interface Adapters
    ///
    /// @param value usualy from [javax.lang.model.element.AnnotationMirror#getElementValues]
    /// @param valueOrDefault usualy from [javax.lang.model.util.Elements#getElementValuesWithDefaults]
-   static D.AnnotationValue adapt(SimpleContext context,
-                                  @Nullable AnnotationValue value,
-                                  @NotNull AnnotationValue valueOrDefault)
+   static JavaAnnotationValue adapt(SimpleContext context,
+                                    @Nullable AnnotationValue value,
+                                    @NotNull AnnotationValue valueOrDefault)
    {
-      return valueOrDefault.accept(new AbstractAnnotationValueVisitor14<D.AnnotationValue, Void>()
+      return valueOrDefault.accept(new AbstractAnnotationValueVisitor14<JavaAnnotationValue, Void>()
       {
          @Override
-         public D.AnnotationValue visitBoolean(boolean b, Void unused)
+         public JavaAnnotationValue visitBoolean(boolean b, Void unused)
          {
             return new AnnotationValueImpl.BooleanValueImpl(context,
                                                             value,
@@ -392,7 +391,7 @@ public interface Adapters
          }
 
          @Override
-         public D.AnnotationValue visitByte(byte b, Void unused)
+         public JavaAnnotationValue visitByte(byte b, Void unused)
          {
             return new AnnotationValueImpl.ByteValueImpl(context,
                                                          value,
@@ -404,7 +403,7 @@ public interface Adapters
          }
 
          @Override
-         public D.AnnotationValue visitChar(char c, Void unused)
+         public JavaAnnotationValue visitChar(char c, Void unused)
          {
             return new AnnotationValueImpl.CharacterValueImpl(context,
                                                               value,
@@ -416,7 +415,7 @@ public interface Adapters
          }
 
          @Override
-         public D.AnnotationValue visitDouble(double d, Void unused)
+         public JavaAnnotationValue visitDouble(double d, Void unused)
          {
             return new AnnotationValueImpl.DoubleValueImpl(context,
                                                            value,
@@ -428,7 +427,7 @@ public interface Adapters
          }
 
          @Override
-         public D.AnnotationValue visitFloat(float f, Void unused)
+         public JavaAnnotationValue visitFloat(float f, Void unused)
          {
             return new AnnotationValueImpl.FloatValueImpl(context,
                                                           value,
@@ -440,7 +439,7 @@ public interface Adapters
          }
 
          @Override
-         public D.AnnotationValue visitInt(int i, Void unused)
+         public JavaAnnotationValue visitInt(int i, Void unused)
          {
             return new AnnotationValueImpl.IntegerValueImpl(context,
                                                             value,
@@ -452,7 +451,7 @@ public interface Adapters
          }
 
          @Override
-         public D.AnnotationValue visitLong(long i, Void unused)
+         public JavaAnnotationValue visitLong(long i, Void unused)
          {
             return new AnnotationValueImpl.LongValueImpl(context,
                                                          value,
@@ -464,7 +463,7 @@ public interface Adapters
          }
 
          @Override
-         public D.AnnotationValue visitShort(short s, Void unused)
+         public JavaAnnotationValue visitShort(short s, Void unused)
          {
             return new AnnotationValueImpl.ShortValueImpl(context,
                                                           value,
@@ -476,7 +475,7 @@ public interface Adapters
          }
 
          @Override
-         public D.AnnotationValue visitString(String s, Void unused)
+         public JavaAnnotationValue visitString(String s, Void unused)
          {
             return new AnnotationValueImpl.StringValueImpl(context,
                                                            value,
@@ -488,7 +487,7 @@ public interface Adapters
          }
 
          @Override
-         public D.AnnotationValue visitType(TypeMirror t, Void unused)
+         public JavaAnnotationValue visitType(TypeMirror t, Void unused)
          {
             return new AnnotationValueImpl.TypeValueImpl(context,
                                                          value,
@@ -501,21 +500,21 @@ public interface Adapters
          }
 
          @Override
-         public D.AnnotationValue visitEnumConstant(VariableElement c, Void unused)
+         public JavaAnnotationValue visitEnumConstant(VariableElement c, Void unused)
          {
             return new AnnotationValueImpl.EnumValueImpl(context,
                                                          value,
                                                          ofNullable(value).map(AnnotationValue::getValue)
                                                                           .map(VariableElement.class::cast)
                                                                           .map(variableElement -> adapt(context, variableElement))
-                                                                          .map(D.EnumConstant.class::cast)
+                                                                          .map(JavaEnumConstant.class::cast)
                                                                           .orElse(null),
                                                          valueOrDefault,
-                                                         ((D.EnumConstant) adapt(context, c)));
+                                                         ((JavaEnumConstant) adapt(context, c)));
          }
 
          @Override
-         public D.AnnotationValue visitAnnotation(AnnotationMirror a, Void unused)
+         public JavaAnnotationValue visitAnnotation(AnnotationMirror a, Void unused)
          {
             return new AnnotationValueImpl.AnnotationUsageValueImpl(context,
                                                                     value,
@@ -530,7 +529,7 @@ public interface Adapters
          }
 
          @Override
-         public D.AnnotationValue visitArray(List<? extends AnnotationValue> vals, Void unused)
+         public JavaAnnotationValue visitArray(List<? extends AnnotationValue> vals, Void unused)
          {
             return new AnnotationValueImpl.ValuesImpl<>(context,
                                                         value,
@@ -546,7 +545,7 @@ public interface Adapters
                                                                                                                adapt(context,
                                                                                                                      null,
                                                                                                                      annotationValue))
-                                                                                                    .map(D.NestedAnnotationValue.class::cast)
+                                                                                                    .map(JavaNestedAnnotationValue.class::cast)
                                                                                                     .toList())
                                                                          .orElse(null),
                                                         valueOrDefault,
@@ -555,19 +554,19 @@ public interface Adapters
                                                                        adapt(context,
                                                                              null,
                                                                              annotationValue))
-                                                            .map(D.NestedAnnotationValue.class::cast)
+                                                            .map(JavaNestedAnnotationValue.class::cast)
                                                             .toList());
          }
       }, null);
    }
 
-   static Origin adapt(Elements.Origin origin)
+   static JavaOrigin adapt(Elements.Origin origin)
    {
       return switch (origin)
       {
-         case EXPLICIT -> Origin.SOURCE_DECLARED;
-         case MANDATED -> Origin.LANGUAGE_REQUIRED;
-         case SYNTHETIC -> Origin.COMPILER_GENERATED;
+         case EXPLICIT -> JavaOrigin.SOURCE_DECLARED;
+         case MANDATED -> JavaOrigin.LANGUAGE_REQUIRED;
+         case SYNTHETIC -> JavaOrigin.COMPILER_GENERATED;
       };
    }
 

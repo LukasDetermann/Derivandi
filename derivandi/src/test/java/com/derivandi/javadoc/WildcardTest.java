@@ -1,6 +1,7 @@
 package com.derivandi.javadoc;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.model.JavaWildcard;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -14,8 +15,8 @@ public class WildcardTest
       processorTest().process(context ->
                               {
                                  //@start region="Wildcard.contains"
-                                 D.Class number = context.getClassOrThrow("java.lang.Number");
-                                 D.Wildcard wildcard = number.asExtendsWildcard();
+                                 JavaClass number = context.getClassOrThrow("java.lang.Number");
+                                 JavaWildcard wildcard = number.asExtendsWildcard();
                                  Assertions.assertTrue(wildcard.contains(context.getClassOrThrow("java.lang.Long")));//@highlight substring="contains"
                                  //@end
                               })

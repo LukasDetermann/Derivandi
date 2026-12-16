@@ -1,9 +1,8 @@
 package com.derivandi.internal.structure;
 
-import com.derivandi.api.D;
-import com.derivandi.api.Origin;
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.ModuleElement;
@@ -18,7 +17,7 @@ import static java.util.Optional.ofNullable;
 import static java.util.stream.Collector.Characteristics.IDENTITY_FINISH;
 import static java.util.stream.Collector.of;
 
-public class ModuleImpl implements D.Module
+public class ModuleImpl implements JavaModule
 {
    private final ModuleElement moduleElement;
    private final NoType noType;
@@ -38,7 +37,7 @@ public class ModuleImpl implements D.Module
    }
 
    @Override
-   public List<D.Package> getPackages()
+   public List<JavaPackage> getPackages()
    {
       return getElement().getEnclosedElements()
                          .stream()
@@ -54,13 +53,13 @@ public class ModuleImpl implements D.Module
    }
 
    @Override
-   public List<D.Declared> getDeclared()
+   public List<JavaDeclared> getDeclared()
    {
       return getPackages().stream().flatMap(aPackage -> aPackage.getDeclared().stream()).toList();
    }
 
    @Override
-   public Optional<D.Declared> getDeclared(String qualifiedName)
+   public Optional<JavaDeclared> getDeclared(String qualifiedName)
    {
       return ofNullable(adapt(getApi()).toElements().getTypeElement(getElement(), qualifiedName))
             .map(typeElement -> Adapters.adapt(getApi(), typeElement));
@@ -91,30 +90,30 @@ public class ModuleImpl implements D.Module
    }
 
    @Override
-   public Origin getOrigin()
+   public JavaOrigin getOrigin()
    {
       return adapt(adapt(getApi()).toElements().getOrigin(getElement()));
    }
 
    @Override
-   public List<D.Directive> getDirectives()
+   public List<JavaDirective> getDirectives()
    {
       return getElement().getDirectives()
                          .stream()
                          .map(directive -> adapt(context, getElement(), directive))
-                         .collect(of((Supplier<List<D.Directive>>) ArrayList::new,
+                         .collect(of((Supplier<List<JavaDirective>>) ArrayList::new,
                                      (directives, directive) ->
                                      {
-                                        if (!(directive instanceof D.Provides provides))
+                                        if (!(directive instanceof JavaProvides provides))
                                         {
                                            directives.add(directive);
                                            return;
                                         }
 
-                                        Optional<D.Provides> existing =
+                                        Optional<JavaProvides> existing =
                                               directives.stream()
-                                                        .filter(D.Provides.class::isInstance)
-                                                        .map(D.Provides.class::cast)
+                                                        .filter(JavaProvides.class::isInstance)
+                                                        .map(JavaProvides.class::cast)
                                                         .filter(collected -> collected.getService().isSameType(provides.getService()))
                                                         .findAny();
 
@@ -153,13 +152,13 @@ public class ModuleImpl implements D.Module
    }
 
    @Override
-   public List<D.AnnotationUsage> getAnnotationUsages()
+   public List<JavaAnnotationUsage> getAnnotationUsages()
    {
       return Adapters.adapt(getApi(), getElement(), adapt(getApi()).toElements().getAllAnnotationMirrors(getElement()));
    }
 
    @Override
-   public List<D.AnnotationUsage> getDirectAnnotationUsages()
+   public List<JavaAnnotationUsage> getDirectAnnotationUsages()
    {
       return adapt(getApi(), getElement(), getElement().getAnnotationMirrors());
    }
@@ -177,15 +176,15 @@ public class ModuleImpl implements D.Module
    @Override
    public String renderModuleInfo(RenderingContext renderingContext)
    {
-      List<? extends D.Directive> directives = getDirectives();
+      List<? extends JavaDirective> directives = getDirectives();
 
       return moduleInfo().annotate(getAnnotationUsages())
                          .name(getName())
-                         .requires(directives.stream().filter(D.Requires.class::isInstance).map(D.Requires.class::cast).toList())
-                         .exports(directives.stream().filter(D.Exports.class::isInstance).map(D.Exports.class::cast).toList())
-                         .opens(directives.stream().filter(D.Opens.class::isInstance).map(D.Opens.class::cast).toList())
-                         .uses(directives.stream().filter(D.Uses.class::isInstance).map(D.Uses.class::cast).toList())
-                         .provides(directives.stream().filter(D.Provides.class::isInstance).map(D.Provides.class::cast).toList())
+                         .requires(directives.stream().filter(JavaRequires.class::isInstance).map(JavaRequires.class::cast).toList())
+                         .exports(directives.stream().filter(JavaExports.class::isInstance).map(JavaExports.class::cast).toList())
+                         .opens(directives.stream().filter(JavaOpens.class::isInstance).map(JavaOpens.class::cast).toList())
+                         .uses(directives.stream().filter(JavaUses.class::isInstance).map(JavaUses.class::cast).toList())
+                         .provides(directives.stream().filter(JavaProvides.class::isInstance).map(JavaProvides.class::cast).toList())
                          .renderModuleInfo(renderingContext);
    }
 
@@ -214,7 +213,7 @@ public class ModuleImpl implements D.Module
       {
          return true;
       }
-      if (!(other instanceof D.Module otherModule))
+      if (!(other instanceof JavaModule otherModule))
       {
          return false;
       }

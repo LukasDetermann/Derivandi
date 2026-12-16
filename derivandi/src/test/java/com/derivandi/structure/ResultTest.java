@@ -1,6 +1,6 @@
 package com.derivandi.structure;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -20,10 +20,10 @@ class ResultTest
                                                               """)
                      .process(context ->
                               {
-                                 D.Class integer = context.getClassOrThrow("java.lang.Integer");
-                                 D.Class returnExample = context.getClassOrThrow("ReturnExample");
-                                 D.Method method = returnExample.getMethods().get(0);
-                                 D.Result cReturn = method.getResult();
+                                 JavaClass integer = context.getClassOrThrow("java.lang.Integer");
+                                 JavaClass returnExample = context.getClassOrThrow("ReturnExample");
+                                 JavaMethod method = returnExample.getMethods().get(0);
+                                 JavaResult cReturn = method.getResult();
 
                                  assertEquals(integer, cReturn.getType());
                               })
@@ -42,13 +42,13 @@ class ResultTest
                                                               """)
                      .process(context ->
                               {
-                                 D.Class returnExample = context.getClassOrThrow("ReturnExample");
-                                 D.Method method = returnExample.getMethods().get(0);
-                                 D.Result cReturn = method.getResult();
+                                 JavaClass returnExample = context.getClassOrThrow("ReturnExample");
+                                 JavaMethod method = returnExample.getMethods().get(0);
+                                 JavaResult cReturn = method.getResult();
 
-                                 List<D.AnnotationUsage> usages = cReturn.getAnnotationUsages();
+                                 List<JavaAnnotationUsage> usages = cReturn.getAnnotationUsages();
                                  assertEquals(1, usages.size());
-                                 D.AnnotationValue annotationValue = usages.get(0).getValueOrThrow("value");
+                                 JavaAnnotationValue annotationValue = usages.get(0).getValueOrThrow("value");
                                  assertEquals(2, annotationValue.getValue());
                               })
                      .run();

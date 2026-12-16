@@ -1,9 +1,11 @@
 package com.derivandi.dsl;
 
 import com.derivandi.TestFactory;
-import com.derivandi.api.D;
-import com.derivandi.api.Modifier;
 import com.derivandi.api.dsl.JavaDsl;
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.model.JavaEnum;
+import com.derivandi.api.model.JavaModifier;
+import com.derivandi.api.model.JavaRecord;
 import org.junit.jupiter.api.Test;
 
 import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
@@ -39,7 +41,7 @@ class ConstructorDslTest
    {
       assertEquals("myModifier private public protected private MyType() {}",
                    JavaDsl.constructor().modifier("myModifier")
-                          .modifier(Modifier.PRIVATE)
+                          .modifier(JavaModifier.PRIVATE)
                           .public_()
                           .protected_()
                           .private_()
@@ -62,9 +64,9 @@ class ConstructorDslTest
    @Test
    void type()
    {
-      D.Enum cEnum = TestFactory.create(D.Enum.class, "renderSimpleName", "MyEnum");
-      D.Class cClass = TestFactory.create(D.Class.class, "renderSimpleName", "MyClass");
-      D.Record cRecord = TestFactory.create(D.Record.class, "renderSimpleName", "MyRecord");
+      JavaEnum cEnum = TestFactory.create(JavaEnum.class, "renderSimpleName", "MyEnum");
+      JavaClass cClass = TestFactory.create(JavaClass.class, "renderSimpleName", "MyClass");
+      JavaRecord cRecord = TestFactory.create(JavaRecord.class, "renderSimpleName", "MyRecord");
 
       assertEquals("MyEnum2() {}", JavaDsl.constructor().type("MyEnum2").renderDeclaration(createRenderingContext()));
       assertEquals("MyEnum() {}", JavaDsl.constructor().type(cEnum).renderDeclaration(createRenderingContext()));
@@ -95,7 +97,7 @@ class ConstructorDslTest
    @Test
    void throws_()
    {
-      D.Class cClass = TestFactory.create(D.Class.class, "renderName", "MyException3");
+      JavaClass cClass = TestFactory.create(JavaClass.class, "renderName", "MyException3");
 
       assertEquals("MyType() throws MyException1, MyException2, MyException3 {}",
                    JavaDsl.constructor()

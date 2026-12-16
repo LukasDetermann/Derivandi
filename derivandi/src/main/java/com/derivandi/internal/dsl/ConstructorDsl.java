@@ -1,7 +1,6 @@
 package com.derivandi.internal.dsl;
 
 
-import com.derivandi.api.Modifier;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.annotation_usage.AnnotationUsageRenderable;
 import com.derivandi.api.dsl.class_.ClassRenderable;
@@ -11,6 +10,7 @@ import com.derivandi.api.dsl.generic.GenericRenderable;
 import com.derivandi.api.dsl.parameter.ParameterRenderable;
 import com.derivandi.api.dsl.receiver.ReceiverRenderable;
 import com.derivandi.api.dsl.record.RecordRenderable;
+import com.derivandi.api.model.JavaModifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -139,7 +139,7 @@ public class ConstructorDsl
    }
 
    @Override
-   public ConstructorModifierStep modifier(Set<Modifier> modifiers)
+   public ConstructorModifierStep modifier(Set<JavaModifier> modifiers)
    {
       return addArray2(new ConstructorDsl(this),
                        modifiers,
@@ -150,7 +150,7 @@ public class ConstructorDsl
    public ConstructorModifierStep public_()
    {
       return setType(new ConstructorDsl(this),
-                     Modifier.PUBLIC,
+                     JavaModifier.PUBLIC,
                      (constructorDsl, modifier) -> constructorDsl.modifiers.add(modifier::render));
    }
 
@@ -158,7 +158,7 @@ public class ConstructorDsl
    public ConstructorModifierStep protected_()
    {
       return setType(new ConstructorDsl(this),
-                     Modifier.PROTECTED,
+                     JavaModifier.PROTECTED,
                      (constructorDsl, modifier) -> constructorDsl.modifiers.add(modifier::render));
    }
 
@@ -166,7 +166,7 @@ public class ConstructorDsl
    public ConstructorModifierStep private_()
    {
       return setType(new ConstructorDsl(this),
-                     Modifier.PRIVATE,
+                     JavaModifier.PRIVATE,
                      (constructorDsl, modifier) -> constructorDsl.modifiers.add(modifier::render));
    }
 

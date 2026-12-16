@@ -1,8 +1,10 @@
 package com.derivandi.internal.structure;
 
-import com.derivandi.api.D;
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.JavaAnnotationUsage;
+import com.derivandi.api.model.JavaResult;
+import com.derivandi.api.model.JavaType;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.type.TypeMirror;
@@ -12,7 +14,7 @@ import java.util.Objects;
 import static com.derivandi.api.dsl.JavaDsl.result;
 
 public class ResultImpl
-      implements D.Result
+      implements JavaResult
 {
    private final SimpleContext context;
    private final TypeMirror typeMirror;
@@ -24,19 +26,19 @@ public class ResultImpl
    }
 
    @Override
-   public List<D.AnnotationUsage> getAnnotationUsages()
+   public List<JavaAnnotationUsage> getAnnotationUsages()
    {
       return getDirectAnnotationUsages();
    }
 
    @Override
-   public List<D.AnnotationUsage> getDirectAnnotationUsages()
+   public List<JavaAnnotationUsage> getDirectAnnotationUsages()
    {
       return Adapters.adapt(context, getTypeMirror(), getTypeMirror().getAnnotationMirrors());
    }
 
    @Override
-   public D.Type getType()
+   public JavaType getType()
    {
       return Adapters.adapt(context, getTypeMirror());
    }
@@ -67,7 +69,7 @@ public class ResultImpl
       {
          return true;
       }
-      if (!(other instanceof D.Result otherReturn))
+      if (!(other instanceof JavaResult otherReturn))
       {
          return false;
       }

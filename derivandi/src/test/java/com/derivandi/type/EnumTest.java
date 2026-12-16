@@ -1,6 +1,9 @@
 package com.derivandi.type;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.model.JavaDeclared;
+import com.derivandi.api.model.JavaEnum;
+import com.derivandi.api.model.JavaInterface;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -16,9 +19,9 @@ class EnumTest
    {
       processorTest().process(context ->
                               {
-                                 D.Enum retentionPolicy = context.getEnumOrThrow("java.lang.annotation.RetentionPolicy");
-                                 D.Class object = context.getClassOrThrow("java.lang.Object");
-                                 D.Class number = context.getClassOrThrow("java.lang.Number");
+                                 JavaEnum retentionPolicy = context.getEnumOrThrow("java.lang.annotation.RetentionPolicy");
+                                 JavaClass object = context.getClassOrThrow("java.lang.Object");
+                                 JavaClass number = context.getClassOrThrow("java.lang.Number");
 
                                  assertTrue(retentionPolicy.isSubtypeOf(object));
                                  assertTrue(retentionPolicy.isSubtypeOf(retentionPolicy));
@@ -43,14 +46,14 @@ class EnumTest
                                                                 """)
                      .process(context ->
                               {
-                                 D.Class cEnum = context.getClassOrThrow("java.lang.Enum");
-                                 D.Interface consumer = context.getInterfaceOrThrow("java.util.function.Consumer");
-                                 D.Interface supplier = context.getInterfaceOrThrow("java.util.function.Supplier");
+                                 JavaClass cEnum = context.getClassOrThrow("java.lang.Enum");
+                                 JavaInterface consumer = context.getInterfaceOrThrow("java.util.function.Consumer");
+                                 JavaInterface supplier = context.getInterfaceOrThrow("java.util.function.Supplier");
 
-                                 D.Enum noParent = context.getEnumOrThrow("EnumNoParent");
+                                 JavaEnum noParent = context.getEnumOrThrow("EnumNoParent");
                                  assertEquals(List.of(cEnum), noParent.getDirectSuperTypes());
 
-                                 D.Enum multiParent = context.getEnumOrThrow("EnumMultiParent");
+                                 JavaEnum multiParent = context.getEnumOrThrow("EnumMultiParent");
                                  assertEquals(List.of(cEnum, consumer, supplier), multiParent.getDirectSuperTypes());
                               })
                      .run();
@@ -72,18 +75,18 @@ class EnumTest
                                                                 """)
                      .process(context ->
                               {
-                                 D.Class object = context.getClassOrThrow("java.lang.Object");
-                                 D.Interface constable = context.getInterfaceOrThrow("java.lang.constant.Constable");
-                                 D.Interface comparable = context.getInterfaceOrThrow("java.lang.Comparable");
-                                 D.Interface serializable = context.getInterfaceOrThrow("java.io.Serializable");
-                                 D.Class cEnum = context.getClassOrThrow("java.lang.Enum");
-                                 D.Interface consumer = context.getInterfaceOrThrow("java.util.function.Consumer");
-                                 D.Interface supplier = context.getInterfaceOrThrow("java.util.function.Supplier");
+                                 JavaClass object = context.getClassOrThrow("java.lang.Object");
+                                 JavaInterface constable = context.getInterfaceOrThrow("java.lang.constant.Constable");
+                                 JavaInterface comparable = context.getInterfaceOrThrow("java.lang.Comparable");
+                                 JavaInterface serializable = context.getInterfaceOrThrow("java.io.Serializable");
+                                 JavaClass cEnum = context.getClassOrThrow("java.lang.Enum");
+                                 JavaInterface consumer = context.getInterfaceOrThrow("java.util.function.Consumer");
+                                 JavaInterface supplier = context.getInterfaceOrThrow("java.util.function.Supplier");
 
-                                 D.Enum noParent = context.getEnumOrThrow("EnumNoParent");
+                                 JavaEnum noParent = context.getEnumOrThrow("EnumNoParent");
                                  assertEquals(Set.of(object, constable, comparable, serializable, cEnum), noParent.getSuperTypes());
 
-                                 D.Enum multiParent = context.getEnumOrThrow("EnumMultiParent");
+                                 JavaEnum multiParent = context.getEnumOrThrow("EnumMultiParent");
                                  assertEquals(Set.of(object, constable, comparable, serializable, cEnum, consumer, supplier),
                                               multiParent.getSuperTypes());
                               })
@@ -101,8 +104,8 @@ class EnumTest
                                                       """)
                      .process(context ->
                               {
-                                 D.Declared inner = context.getDeclaredOrThrow("Outer.Inner");
-                                 D.Declared outer = inner.getSurrounding().orElseThrow();
+                                 JavaDeclared inner = context.getDeclaredOrThrow("Outer.Inner");
+                                 JavaDeclared outer = inner.getSurrounding().orElseThrow();
                                  assertEquals(context.getDeclaredOrThrow("Outer"), outer);
                               })
                      .run();

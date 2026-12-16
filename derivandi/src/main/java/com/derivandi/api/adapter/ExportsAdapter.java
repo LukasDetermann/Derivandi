@@ -1,15 +1,15 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaExports;
 import com.derivandi.internal.directive.ExportsImpl;
 
 import javax.lang.model.element.ModuleElement;
 
 public class ExportsAdapter
 {
-   private final D.Exports exports;
+   private final JavaExports exports;
 
-   ExportsAdapter(D.Exports exports)
+   ExportsAdapter(JavaExports exports)
    {
       this.exports = exports;
    }

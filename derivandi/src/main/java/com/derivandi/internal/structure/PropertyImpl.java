@@ -1,6 +1,9 @@
 package com.derivandi.internal.structure;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaBeanProperty;
+import com.derivandi.api.model.JavaField;
+import com.derivandi.api.model.JavaMethod;
+import com.derivandi.api.model.JavaVariableType;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -8,19 +11,19 @@ import java.util.Optional;
 import static java.util.Optional.ofNullable;
 
 public class PropertyImpl
-      implements D.Property
+      implements JavaBeanProperty
 {
    private final String name;
-   private final D.VariableType type;
-   private final D.Field field;
-   private final D.Method getter;
-   private final D.Method setter;
+   private final JavaVariableType type;
+   private final JavaField field;
+   private final JavaMethod getter;
+   private final JavaMethod setter;
 
    PropertyImpl(String name,
-                D.VariableType type,
-                D.Field field,
-                D.Method getter,
-                D.Method setter)
+                JavaVariableType type,
+                JavaField field,
+                JavaMethod getter,
+                JavaMethod setter)
    {
       this.name = name;
       this.type = type;
@@ -36,37 +39,37 @@ public class PropertyImpl
    }
 
    @Override
-   public D.VariableType getType()
+   public JavaVariableType getType()
    {
       return type;
    }
 
    @Override
-   public Optional<D.Field> getField()
+   public Optional<JavaField> getField()
    {
       return ofNullable(field);
    }
 
    @Override
-   public D.Field getFieldOrThrow()
+   public JavaField getFieldOrThrow()
    {
       return getField().orElseThrow();
    }
 
    @Override
-   public D.Method getGetter()
+   public JavaMethod getGetter()
    {
       return getter;
    }
 
    @Override
-   public Optional<D.Method> getSetter()
+   public Optional<JavaMethod> getSetter()
    {
       return ofNullable(setter);
    }
 
    @Override
-   public D.Method getSetterOrThrow()
+   public JavaMethod getSetterOrThrow()
    {
       return getSetter().orElseThrow();
    }
@@ -80,7 +83,7 @@ public class PropertyImpl
    @Override
    public boolean equals(Object other)
    {
-      return other instanceof D.Property property &&
+      return other instanceof JavaBeanProperty property &&
              Objects.equals(getName(), property.getName()) &&
              Objects.equals(getType(), property.getType());
    }

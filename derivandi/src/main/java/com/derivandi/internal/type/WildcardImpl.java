@@ -1,8 +1,8 @@
 package com.derivandi.internal.type;
 
-import com.derivandi.api.D;
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.type.TypeMirror;
@@ -12,7 +12,7 @@ import java.util.Optional;
 
 import static com.derivandi.api.adapter.Adapters.adapt;
 
-public class WildcardImpl extends TypeImpl<WildcardType> implements D.Wildcard
+public class WildcardImpl extends TypeImpl<WildcardType> implements JavaWildcard
 {
    public WildcardImpl(SimpleContext context, WildcardType wildcardTypeMirror)
    {
@@ -20,7 +20,7 @@ public class WildcardImpl extends TypeImpl<WildcardType> implements D.Wildcard
    }
 
    @Override
-   public Optional<D.Type> getExtends()
+   public Optional<JavaType> getExtends()
    {
       TypeMirror extendsBound = getMirror().getExtendsBound();
       if (extendsBound == null)
@@ -31,7 +31,7 @@ public class WildcardImpl extends TypeImpl<WildcardType> implements D.Wildcard
    }
 
    @Override
-   public Optional<D.Type> getSuper()
+   public Optional<JavaType> getSuper()
    {
       TypeMirror superBound = getMirror().getSuperBound();
       if (superBound == null)
@@ -42,33 +42,33 @@ public class WildcardImpl extends TypeImpl<WildcardType> implements D.Wildcard
    }
 
    @Override
-   public boolean contains(D.ReferenceType referenceType)
+   public boolean contains(JavaReferenceType referenceType)
    {
       TypeMirror typemirror = switch (referenceType)
       {
-         case D.Array array -> adapt(array).toArrayType();
-         case D.Generic generic -> adapt(generic).toTypeVariable();
-         case D.Declared declared -> adapt(declared).toDeclaredType();
+         case JavaArray array -> adapt(array).toArrayType();
+         case JavaGeneric generic -> adapt(generic).toTypeVariable();
+         case JavaDeclared declared -> adapt(declared).toDeclaredType();
       };
 
       return adapt(getApi()).toTypes().contains(getMirror(), typemirror);
    }
 
    @Override
-   public D.Wildcard erasure()
+   public JavaWildcard erasure()
    {
-      return (D.Wildcard) Adapters.adapt(getApi(), adapt(getApi()).toTypes().erasure(getMirror()));
+      return (JavaWildcard) Adapters.adapt(getApi(), adapt(getApi()).toTypes().erasure(getMirror()));
    }
 
    @Override
    public String renderName(RenderingContext renderingContext)
    {
-      Optional<D.Type> superType = getSuper();
+      Optional<JavaType> superType = getSuper();
       if (superType.isPresent())
       {
          return "? super " + superType.get().renderName(renderingContext);
       }
-      Optional<D.Type> extendsType = getExtends();
+      Optional<JavaType> extendsType = getExtends();
       if (extendsType.isPresent())
       {
          return "? extends " + extendsType.get().renderType(renderingContext);
@@ -85,7 +85,7 @@ public class WildcardImpl extends TypeImpl<WildcardType> implements D.Wildcard
    @Override
    public boolean equals(Object other)
    {
-      return other instanceof D.Wildcard wildcard &&
+      return other instanceof JavaWildcard wildcard &&
              Objects.equals(getExtends(), wildcard.getExtends()) &&
              Objects.equals(getSuper(), wildcard.getSuper());
    }

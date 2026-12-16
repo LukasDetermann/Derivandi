@@ -1,9 +1,12 @@
 package com.derivandi.internal.type;
 
-import com.derivandi.api.D;
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.adapter.TypeAdapter;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.JavaDeclared;
+import com.derivandi.api.model.JavaGeneric;
+import com.derivandi.api.model.JavaInterface;
+import com.derivandi.api.model.JavaType;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.TypeElement;
@@ -18,7 +21,7 @@ import static java.util.Arrays.stream;
 
 public class InterfaceImpl
       extends DeclaredImpl
-      implements D.Interface
+      implements JavaInterface
 {
    public InterfaceImpl(SimpleContext context, DeclaredType declaredTypeMirror)
    {
@@ -38,7 +41,7 @@ public class InterfaceImpl
    }
 
    @Override
-   public List<D.Declared> getPermittedSubTypes()
+   public List<JavaDeclared> getPermittedSubTypes()
    {
       return getElement().getPermittedSubclasses()
                          .stream()
@@ -47,7 +50,7 @@ public class InterfaceImpl
    }
 
    @Override
-   public List<D.Type> getGenericUsages()
+   public List<JavaType> getGenericUsages()
    {
       return getMirror().getTypeArguments()
                         .stream()
@@ -56,7 +59,7 @@ public class InterfaceImpl
    }
 
    @Override
-   public List<D.Generic> getGenericDeclarations()
+   public List<JavaGeneric> getGenericDeclarations()
    {
       return getElement().getTypeParameters()
                          .stream()
@@ -65,7 +68,7 @@ public class InterfaceImpl
    }
 
    @Override
-   public D.Interface withGenerics(D.Type... generics)
+   public JavaInterface withGenerics(JavaType... generics)
    {
       if (generics.length == 0 || getGenericDeclarations().size() != generics.length)
       {
@@ -81,27 +84,27 @@ public class InterfaceImpl
             .map(TypeAdapter::toTypeMirror)
             .toArray(TypeMirror[]::new);
 
-      return (D.Interface) adapt(getApi(), adapt(getApi()).toTypes().getDeclaredType(getElement(), typeMirrors));
+      return (JavaInterface) adapt(getApi(), adapt(getApi()).toTypes().getDeclaredType(getElement(), typeMirrors));
    }
 
    @Override
-   public D.Interface withGenerics(String... qualifiedGenerics)
+   public JavaInterface withGenerics(String... qualifiedGenerics)
    {
       return withGenerics(stream(qualifiedGenerics)
                                 .map(name -> getApi().getDeclaredOrThrow(name))
-                                .toArray(D.Type[]::new));
+                                .toArray(JavaType[]::new));
    }
 
    @Override
-   public D.Interface capture()
+   public JavaInterface capture()
    {
-      return (D.Interface) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().capture(getMirror())));
+      return (JavaInterface) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().capture(getMirror())));
    }
 
    @Override
-   public D.Interface erasure()
+   public JavaInterface erasure()
    {
-      return (D.Interface) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().erasure(getMirror())));
+      return (JavaInterface) adapt(getApi(), ((DeclaredType) adapt(getApi()).toTypes().erasure(getMirror())));
    }
 
    @Override
@@ -157,7 +160,7 @@ public class InterfaceImpl
    @Override
    public boolean equals(Object other)
    {
-      return equals(D.Interface.class, other);
+      return equals(JavaInterface.class, other);
    }
 
    @Override

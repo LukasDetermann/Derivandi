@@ -1,15 +1,15 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaUses;
 import com.derivandi.internal.directive.UsesImpl;
 
 import javax.lang.model.element.ModuleElement;
 
 public class UsesAdapter
 {
-   private final D.Uses uses;
+   private final JavaUses uses;
 
-   UsesAdapter(D.Uses uses)
+   UsesAdapter(JavaUses uses)
    {
       this.uses = uses;
    }

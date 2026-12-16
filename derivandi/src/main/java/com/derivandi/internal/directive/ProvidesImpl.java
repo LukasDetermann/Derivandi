@@ -1,8 +1,9 @@
 package com.derivandi.internal.directive;
 
-import com.derivandi.api.D;
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.JavaDeclared;
+import com.derivandi.api.model.JavaProvides;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.ModuleElement;
@@ -11,7 +12,7 @@ import java.util.Objects;
 
 import static com.derivandi.api.dsl.JavaDsl.provides;
 
-public class ProvidesImpl extends DirectiveImpl implements D.Provides
+public class ProvidesImpl extends DirectiveImpl implements JavaProvides
 {
    private final ModuleElement.ProvidesDirective providesDirective;
 
@@ -22,7 +23,7 @@ public class ProvidesImpl extends DirectiveImpl implements D.Provides
    }
 
    @Override
-   public D.Declared getService()
+   public JavaDeclared getService()
    {
       return Adapters.adapt(getApi(), providesDirective.getService());
    }
@@ -34,11 +35,11 @@ public class ProvidesImpl extends DirectiveImpl implements D.Provides
    }
 
    @Override
-   public List<D.Declared> getImplementations()
+   public List<JavaDeclared> getImplementations()
    {
       return providesDirective.getImplementations()
                               .stream()
-                              .map(typeElement -> Adapters.<D.Declared>adapt(getApi(), typeElement))
+                              .map(typeElement -> Adapters.<JavaDeclared>adapt(getApi(), typeElement))
                               .toList();
    }
 
@@ -53,7 +54,7 @@ public class ProvidesImpl extends DirectiveImpl implements D.Provides
    @Override
    public boolean equals(Object other)
    {
-      return other instanceof D.Provides provides &&
+      return other instanceof JavaProvides provides &&
              Objects.equals(getImplementations(), provides.getImplementations()) &&
              Objects.equals(getService(), provides.getService());
    }

@@ -1,9 +1,10 @@
 package com.derivandi.internal.directive;
 
-import com.derivandi.api.D;
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.requires.RequiresNameStep;
+import com.derivandi.api.model.JavaModule;
+import com.derivandi.api.model.JavaRequires;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.ModuleElement;
@@ -11,7 +12,7 @@ import java.util.Objects;
 
 import static com.derivandi.api.dsl.JavaDsl.requires;
 
-public class RequiresImpl extends DirectiveImpl implements D.Requires
+public class RequiresImpl extends DirectiveImpl implements JavaRequires
 {
    private final ModuleElement.RequiresDirective requiresDirective;
 
@@ -34,7 +35,7 @@ public class RequiresImpl extends DirectiveImpl implements D.Requires
    }
 
    @Override
-   public D.Module getDependency()
+   public JavaModule getDependency()
    {
       return Adapters.adapt(getApi(), requiresDirective.getDependency());
    }
@@ -67,7 +68,7 @@ public class RequiresImpl extends DirectiveImpl implements D.Requires
    @Override
    public boolean equals(Object other)
    {
-      return other instanceof D.Requires requires &&
+      return other instanceof JavaRequires requires &&
              Objects.equals(isStatic(), requires.isStatic()) &&
              Objects.equals(isTransitive(), requires.isTransitive()) &&
              Objects.equals(getDependency(), requires.getDependency());

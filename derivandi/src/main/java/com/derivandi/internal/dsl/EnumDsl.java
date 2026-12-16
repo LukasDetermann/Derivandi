@@ -1,7 +1,6 @@
 package com.derivandi.internal.dsl;
 
 
-import com.derivandi.api.Modifier;
 import com.derivandi.api.dsl.JavaDsl;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.annotation_usage.AnnotationUsageRenderable;
@@ -14,6 +13,7 @@ import com.derivandi.api.dsl.import_.ImportRenderable;
 import com.derivandi.api.dsl.interface_.InterfaceRenderable;
 import com.derivandi.api.dsl.method.MethodRenderable;
 import com.derivandi.api.dsl.package_.PackageRenderable;
+import com.derivandi.api.model.JavaModifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -127,7 +127,7 @@ public class EnumDsl
    }
 
    @Override
-   public EnumModifierStep modifier(Set<Modifier> modifiers)
+   public EnumModifierStep modifier(Set<JavaModifier> modifiers)
    {
       return addArray2(new EnumDsl(this),
                        modifiers,
@@ -138,7 +138,7 @@ public class EnumDsl
    public EnumModifierStep public_()
    {
       return setType(new EnumDsl(this),
-                     Modifier.PUBLIC,
+                     JavaModifier.PUBLIC,
                      (enumDsl, modifier) -> enumDsl.modifiers.add(modifier::render));
    }
 
@@ -146,7 +146,7 @@ public class EnumDsl
    public EnumModifierStep protected_()
    {
       return setType(new EnumDsl(this),
-                     Modifier.PROTECTED,
+                     JavaModifier.PROTECTED,
                      (enumDsl, modifier) -> enumDsl.modifiers.add(modifier::render));
    }
 
@@ -154,7 +154,7 @@ public class EnumDsl
    public EnumModifierStep private_()
    {
       return setType(new EnumDsl(this),
-                     Modifier.PRIVATE,
+                     JavaModifier.PRIVATE,
                      (enumDsl, modifier) -> enumDsl.modifiers.add(modifier::render));
    }
 
@@ -162,7 +162,7 @@ public class EnumDsl
    public EnumModifierStep static_()
    {
       return setType(new EnumDsl(this),
-                     Modifier.STATIC,
+                     JavaModifier.STATIC,
                      (enumDsl, modifier) -> enumDsl.modifiers.add(modifier::render));
    }
 
@@ -170,7 +170,7 @@ public class EnumDsl
    public EnumModifierStep strictfp_()
    {
       return setType(new EnumDsl(this),
-                     Modifier.STRICTFP,
+                     JavaModifier.STRICTFP,
                      (enumDsl, modifier) -> enumDsl.modifiers.add(modifier::render));
    }
 

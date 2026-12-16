@@ -1,11 +1,11 @@
 package com.derivandi.internal.dsl;
 
 
-import com.derivandi.api.Modifier;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.VariableTypeRenderable;
 import com.derivandi.api.dsl.annotation_usage.AnnotationUsageRenderable;
 import com.derivandi.api.dsl.field.*;
+import com.derivandi.api.model.JavaModifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -78,7 +78,7 @@ public class FieldDsl
    }
 
    @Override
-   public FieldModifierStep modifier(Set<Modifier> modifiers)
+   public FieldModifierStep modifier(Set<JavaModifier> modifiers)
    {
       return addArray2(new FieldDsl(this),
                        modifiers,
@@ -89,7 +89,7 @@ public class FieldDsl
    public FieldModifierStep public_()
    {
       return setType(new FieldDsl(this),
-                     Modifier.PUBLIC,
+                     JavaModifier.PUBLIC,
                      (enumDsl, modifier) -> enumDsl.modifiers.add(modifier::render));
    }
 
@@ -97,7 +97,7 @@ public class FieldDsl
    public FieldModifierStep protected_()
    {
       return setType(new FieldDsl(this),
-                     Modifier.PROTECTED,
+                     JavaModifier.PROTECTED,
                      (enumDsl, modifier) -> enumDsl.modifiers.add(modifier::render));
    }
 
@@ -105,7 +105,7 @@ public class FieldDsl
    public FieldModifierStep private_()
    {
       return setType(new FieldDsl(this),
-                     Modifier.PRIVATE,
+                     JavaModifier.PRIVATE,
                      (enumDsl, modifier) -> enumDsl.modifiers.add(modifier::render));
    }
 
@@ -113,7 +113,7 @@ public class FieldDsl
    public FieldModifierStep final_()
    {
       return setType(new FieldDsl(this),
-                     Modifier.FINAL,
+                     JavaModifier.FINAL,
                      (enumDsl, modifier) -> enumDsl.modifiers.add(modifier::render));
    }
 
@@ -121,7 +121,7 @@ public class FieldDsl
    public FieldModifierStep static_()
    {
       return setType(new FieldDsl(this),
-                     Modifier.STATIC,
+                     JavaModifier.STATIC,
                      (enumDsl, modifier) -> enumDsl.modifiers.add(modifier::render));
    }
 
@@ -129,7 +129,7 @@ public class FieldDsl
    public FieldModifierStep strictfp_()
    {
       return setType(new FieldDsl(this),
-                     Modifier.STRICTFP,
+                     JavaModifier.STRICTFP,
                      (enumDsl, modifier) -> enumDsl.modifiers.add(modifier::render));
    }
 
@@ -137,7 +137,7 @@ public class FieldDsl
    public FieldModifierStep transient_()
    {
       return setType(new FieldDsl(this),
-                     Modifier.TRANSIENT,
+                     JavaModifier.TRANSIENT,
                      (enumDsl, modifier) -> enumDsl.modifiers.add(modifier::render));
    }
 
@@ -145,7 +145,7 @@ public class FieldDsl
    public FieldModifierStep volatile_()
    {
       return setType(new FieldDsl(this),
-                     Modifier.VOLATILE,
+                     JavaModifier.VOLATILE,
                      (enumDsl, modifier) -> enumDsl.modifiers.add(modifier::render));
    }
 

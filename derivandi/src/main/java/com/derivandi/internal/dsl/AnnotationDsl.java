@@ -1,7 +1,6 @@
 package com.derivandi.internal.dsl;
 
 
-import com.derivandi.api.Modifier;
 import com.derivandi.api.dsl.JavaDsl;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.annotation.*;
@@ -12,6 +11,7 @@ import com.derivandi.api.dsl.field.FieldRenderable;
 import com.derivandi.api.dsl.import_.ImportRenderable;
 import com.derivandi.api.dsl.method.MethodRenderable;
 import com.derivandi.api.dsl.package_.PackageRenderable;
+import com.derivandi.api.model.JavaModifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -192,7 +192,7 @@ public class AnnotationDsl
    }
 
    @Override
-   public AnnotationModifierStep modifier(Set<Modifier> modifiers)
+   public AnnotationModifierStep modifier(Set<JavaModifier> modifiers)
    {
       return addArray2(new AnnotationDsl(this),
                        modifiers,
@@ -203,7 +203,7 @@ public class AnnotationDsl
    public AnnotationModifierStep public_()
    {
       return setType(new AnnotationDsl(this),
-                     Modifier.PUBLIC,
+                     JavaModifier.PUBLIC,
                      (annotationDsl, modifier) -> annotationDsl.modifiers.add(modifier::render));
    }
 
@@ -211,7 +211,7 @@ public class AnnotationDsl
    public AnnotationModifierStep protected_()
    {
       return setType(new AnnotationDsl(this),
-                     Modifier.PROTECTED,
+                     JavaModifier.PROTECTED,
                      (annotationDsl, modifier) -> annotationDsl.modifiers.add(modifier::render));
    }
 
@@ -219,7 +219,7 @@ public class AnnotationDsl
    public AnnotationModifierStep private_()
    {
       return setType(new AnnotationDsl(this),
-                     Modifier.PRIVATE,
+                     JavaModifier.PRIVATE,
                      (annotationDsl, modifier) -> annotationDsl.modifiers.add(modifier::render));
    }
 
@@ -227,7 +227,7 @@ public class AnnotationDsl
    public AnnotationModifierStep abstract_()
    {
       return setType(new AnnotationDsl(this),
-                     Modifier.ABSTRACT,
+                     JavaModifier.ABSTRACT,
                      (annotationDsl, modifier) -> annotationDsl.modifiers.add(modifier::render));
    }
 
@@ -235,7 +235,7 @@ public class AnnotationDsl
    public AnnotationModifierStep sealed()
    {
       return setType(new AnnotationDsl(this),
-                     Modifier.SEALED,
+                     JavaModifier.SEALED,
                      (annotationDsl, modifier) -> annotationDsl.modifiers.add(modifier::render));
    }
 
@@ -243,7 +243,7 @@ public class AnnotationDsl
    public AnnotationModifierStep nonSealed()
    {
       return setType(new AnnotationDsl(this),
-                     Modifier.NON_SEALED,
+                     JavaModifier.NON_SEALED,
                      (annotationDsl, modifier) -> annotationDsl.modifiers.add(modifier::render));
    }
 
@@ -251,7 +251,7 @@ public class AnnotationDsl
    public AnnotationModifierStep strictfp_()
    {
       return setType(new AnnotationDsl(this),
-                     Modifier.STRICTFP,
+                     JavaModifier.STRICTFP,
                      (annotationDsl, modifier) -> annotationDsl.modifiers.add(modifier::render));
    }
 

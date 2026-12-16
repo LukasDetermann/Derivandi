@@ -1,9 +1,9 @@
 package com.derivandi.dsl;
 
 import com.derivandi.TestFactory;
-import com.derivandi.api.D;
 import com.derivandi.api.dsl.JavaDsl;
 import com.derivandi.api.dsl.annotation_value.AnnotationValueRenderable;
+import com.derivandi.api.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.lang.annotation.ElementType;
@@ -78,7 +78,7 @@ class AnnotationValueDslTest
    void c_enum_constant()
    {
       assertEquals("java.lang.annotation.ElementType.ANNOTATION_TYPE",
-                   JavaDsl.annotationValue(TestFactory.create(D.EnumConstant.class,
+                   JavaDsl.annotationValue(TestFactory.create(JavaEnumConstant.class,
                                                               "renderDeclaration",
                                                               "java.lang.annotation.ElementType.ANNOTATION_TYPE"))
                           .render(createRenderingContext()));
@@ -87,7 +87,7 @@ class AnnotationValueDslTest
    @Test
    void c_enum_constant_null()
    {
-      assertThrows(NullPointerException.class, () -> JavaDsl.annotationValue((D.EnumConstant) null).render(createRenderingContext()));
+      assertThrows(NullPointerException.class, () -> JavaDsl.annotationValue((JavaEnumConstant) null).render(createRenderingContext()));
    }
 
    @Test
@@ -118,59 +118,59 @@ class AnnotationValueDslTest
    @Test
    void c_typeArray()
    {
-      assertEquals("boolean[].class", JavaDsl.annotationValue((TestFactory.create(D.Array.class, "renderType", "boolean[]"))).render(createRenderingContext()));
+      assertEquals("boolean[].class", JavaDsl.annotationValue((TestFactory.create(JavaArray.class, "renderType", "boolean[]"))).render(createRenderingContext()));
    }
 
    @Test
    void c_typeDeclared()
    {
       assertEquals("org.example.MyType.class",
-                   JavaDsl.annotationValue((TestFactory.create(D.Class.class, "getQualifiedName", "org.example.MyType")))
+                   JavaDsl.annotationValue((TestFactory.create(JavaClass.class, "getQualifiedName", "org.example.MyType")))
                           .render(createRenderingContext()));
    }
 
    @Test
    void c_typeVoid()
    {
-      assertEquals("void.class", JavaDsl.annotationValue((TestFactory.create(D.Void.class))).render(createRenderingContext()));
+      assertEquals("void.class", JavaDsl.annotationValue((TestFactory.create(JavaVoid.class))).render(createRenderingContext()));
    }
 
    @Test
    void c_typePrimitive()
    {
-      assertEquals("boolean.class", JavaDsl.annotationValue(TestFactory.create(D.boolean_.class, "renderType", "boolean")).render(createRenderingContext()));
+      assertEquals("boolean.class", JavaDsl.annotationValue(TestFactory.create(Javaboolean.class, "renderType", "boolean")).render(createRenderingContext()));
    }
 
    @Test
    void c_typeNull()
    {
-      assertThrows(NullPointerException.class, () -> JavaDsl.annotationValue(((D.Type) null)).render(createRenderingContext()));
+      assertThrows(NullPointerException.class, () -> JavaDsl.annotationValue(((JavaType) null)).render(createRenderingContext()));
    }
 
    @Test
    void c_annotationUsage()
    {
       assertEquals("@org.example.MyAnnotation",
-                   JavaDsl.annotationValue((TestFactory.create(D.AnnotationUsage.class, "renderDeclaration", "@org.example.MyAnnotation")))
+                   JavaDsl.annotationValue((TestFactory.create(JavaAnnotationUsage.class, "renderDeclaration", "@org.example.MyAnnotation")))
                           .render(createRenderingContext()));
    }
 
    @Test
    void c_annotationUsageNull()
    {
-      assertThrows(NullPointerException.class, () -> JavaDsl.annotationValue(((D.AnnotationUsage) null)).render(createRenderingContext()));
+      assertThrows(NullPointerException.class, () -> JavaDsl.annotationValue(((JavaAnnotationUsage) null)).render(createRenderingContext()));
    }
 
    @Test
    void c_annotationValues()
    {
-      assertEquals("{\"test\"}", JavaDsl.annotationValue((TestFactory.create(D.AnnotationValue.StringValue.class, "\"test\""))).render(createRenderingContext()));
+      assertEquals("{\"test\"}", JavaDsl.annotationValue((TestFactory.create(JavaAnnotationValue.StringValue.class, "\"test\""))).render(createRenderingContext()));
    }
 
    @Test
    void c_annotationValuesNull()
    {
-      assertThrows(NullPointerException.class, () -> JavaDsl.annotationValue(((D.AnnotationValue) null)).render(createRenderingContext()));
+      assertThrows(NullPointerException.class, () -> JavaDsl.annotationValue(((JavaAnnotationValue) null)).render(createRenderingContext()));
    }
 
    @Test

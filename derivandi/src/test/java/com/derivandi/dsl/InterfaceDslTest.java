@@ -1,9 +1,9 @@
 package com.derivandi.dsl;
 
-import com.derivandi.api.Modifier;
 import com.derivandi.api.dsl.JavaDsl;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.interface_.InterfaceImportStep;
+import com.derivandi.api.model.JavaModifier;
 import org.junit.jupiter.api.Test;
 
 import static com.derivandi.api.dsl.JavaDsl.interface_;
@@ -52,7 +52,7 @@ class InterfaceDslTest
                    
                    public dings abstract public protected private sealed non-sealed static strictfp interface MyInterface {
                    }""",
-                   INTERFACE.modifier(Modifier.PUBLIC)
+                   INTERFACE.modifier(JavaModifier.PUBLIC)
                             .modifier("dings")
                             .abstract_()
                             .public_()

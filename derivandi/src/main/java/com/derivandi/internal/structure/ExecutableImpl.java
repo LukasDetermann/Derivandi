@@ -1,9 +1,7 @@
 package com.derivandi.internal.structure;
 
-import com.derivandi.api.D;
-import com.derivandi.api.Modifier;
-import com.derivandi.api.Origin;
 import com.derivandi.api.adapter.Adapters;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.SimpleContext;
 import com.derivandi.internal.processor.ContextImpl;
 
@@ -35,30 +33,30 @@ public abstract class ExecutableImpl
       this.executableElement = executableElement;
    }
 
-   public Set<Modifier> getModifiers()
+   public Set<JavaModifier> getModifiers()
    {
       return ContextImpl.getModifiers(getElement());
    }
 
-   public D.Result getResult()
+   public JavaResult getResult()
    {
       return new ResultImpl(getApi(), getMirror().getReturnType());
    }
 
-   public D.Type getResultType()
+   public JavaType getResultType()
    {
       return adapt(getApi(), getMirror().getReturnType());
    }
 
-   public List<D.Type> getParameterTypes()
+   public List<JavaType> getParameterTypes()
    {
       return getMirror().getParameterTypes()
                         .stream()
-                        .map(typeMirror -> Adapters.<D.Type>adapt(getApi(), typeMirror))
+                        .map(typeMirror -> Adapters.<JavaType>adapt(getApi(), typeMirror))
                         .toList();
    }
 
-   public Optional<D.Declared> getReceiverType()
+   public Optional<JavaDeclared> getReceiverType()
    {
       TypeMirror receiverType = getMirror().getReceiverType();
       if (receiverType == null || receiverType.getKind().equals(TypeKind.NONE))
@@ -68,7 +66,7 @@ public abstract class ExecutableImpl
       return Optional.of(adapt(getApi(), ((DeclaredType) receiverType)));
    }
 
-   public Optional<D.Receiver> getReceiver()
+   public Optional<JavaReceiver> getReceiver()
    {
       TypeMirror receiverType = getMirror().getReceiverType();
       if (receiverType == null || receiverType.getKind().equals(TypeKind.NONE))
@@ -78,12 +76,12 @@ public abstract class ExecutableImpl
       return Optional.of(new ReceiverImpl(getApi(), getMirror().getReceiverType()));
    }
 
-   public List<D.Class> getThrows()
+   public List<JavaClass> getThrows()
    {
       return getMirror().getThrownTypes()
                         .stream()
-                        .map(typeMirror -> Adapters.<D.Class>adapt(getApi(), typeMirror))
-                        .map(D.Class.class::cast)
+                        .map(typeMirror -> Adapters.<JavaClass>adapt(getApi(), typeMirror))
+                        .map(JavaClass.class::cast)
                         .toList();
    }
 
@@ -97,7 +95,7 @@ public abstract class ExecutableImpl
       return adapt(getApi()).toElements().isDeprecated(getElement());
    }
 
-   public Origin getOrigin()
+   public JavaOrigin getOrigin()
    {
       return adapt(adapt(getApi()).toElements().getOrigin(getElement()));
    }
@@ -107,7 +105,7 @@ public abstract class ExecutableImpl
       return getElement().isVarArgs();
    }
 
-   public D.Declared getSurrounding()
+   public JavaDeclared getSurrounding()
    {
       return adapt(getApi(), ((TypeElement) getElement().getEnclosingElement()));
    }
@@ -117,46 +115,46 @@ public abstract class ExecutableImpl
       return executableElement;
    }
 
-   public boolean overrides(D.Method method)
+   public boolean overrides(JavaMethod method)
    {
       return adapt(getApi()).toElements().overrides(getElement(),
                                                     adapt(method).toExecutableElement(),
                                                     adapt(getSurrounding()).toTypeElement());
    }
 
-   public boolean overwrittenBy(D.Method method)
+   public boolean overwrittenBy(JavaMethod method)
    {
       return adapt(getApi()).toElements().overrides(adapt(method).toExecutableElement(),
                                                     getElement(),
                                                     adapt(method.getSurrounding()).toTypeElement());
    }
 
-   public boolean isSubsignatureOf(D.Executable executable)
+   public boolean isSubsignatureOf(JavaExecutable executable)
    {
       return adapt(getApi()).toTypes().isSubsignature(getMirror(), adapt(executable).toExecutableType());
    }
 
-   public boolean isSubsignatureFor(D.Executable executable)
+   public boolean isSubsignatureFor(JavaExecutable executable)
    {
       return adapt(getApi()).toTypes().isSubsignature(adapt(executable).toExecutableType(), getMirror());
    }
 
-   public boolean sameParameterTypes(D.Method method)
+   public boolean sameParameterTypes(JavaMethod method)
    {
       return adapt(getApi()).toTypes().isSubsignature(getMirror(), adapt(method).toExecutableType());
    }
 
-   public List<D.Parameter> getParameters()
+   public List<JavaParameter> getParameters()
    {
       return getElement().getParameters()
                          .stream()
                          .map(VariableElement.class::cast)
                          .map(variableElement -> adapt(getApi(), variableElement))
-                         .map(D.Parameter.class::cast)
+                         .map(JavaParameter.class::cast)
                          .toList();
    }
 
-   public List<D.Generic> getGenericDeclarations()
+   public List<JavaGeneric> getGenericDeclarations()
    {
       return getElement().getTypeParameters()
                          .stream()
@@ -164,7 +162,7 @@ public abstract class ExecutableImpl
                          .toList();
    }
 
-   public D.Module getModule()
+   public JavaModule getModule()
    {
       return adapt(getApi(), adapt(getApi()).toElements().getModuleOf(getElement()));
    }
@@ -179,12 +177,12 @@ public abstract class ExecutableImpl
       return ofNullable(adapt(getApi()).toElements().getDocComment(getElement()));
    }
 
-   public List<D.AnnotationUsage> getAnnotationUsages()
+   public List<JavaAnnotationUsage> getAnnotationUsages()
    {
       return adapt(getApi(), getElement(), adapt(getApi()).toElements().getAllAnnotationMirrors(getElement()));
    }
 
-   public List<D.AnnotationUsage> getDirectAnnotationUsages()
+   public List<JavaAnnotationUsage> getDirectAnnotationUsages()
    {
       return adapt(getApi(), getElement(), getElement().getAnnotationMirrors());
    }
@@ -221,7 +219,7 @@ public abstract class ExecutableImpl
       {
          return true;
       }
-      if (!(other instanceof D.Executable otherExecutable))
+      if (!(other instanceof JavaExecutable otherExecutable))
       {
          return false;
       }

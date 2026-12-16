@@ -1,7 +1,7 @@
 package com.derivandi.internal;
 
-import com.derivandi.api.D;
 import com.derivandi.api.adapter.Adapters;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.Constants;
 import com.derivandi.api.processor.SimpleContext;
 
@@ -19,68 +19,68 @@ public class ApConstantsImpl
    }
 
    @Override
-   public D.Wildcard getUnboundWildcard()
+   public JavaWildcard getUnboundWildcard()
    {
       return Adapters.adapt(context, adapt(context).toTypes().getWildcardType(null, null));
    }
 
    @Override
-   public D.Null getNull()
+   public JavaNull getNull()
    {
       return Adapters.adapt(context, adapt(context).toTypes().getNullType());
    }
 
    @Override
-   public D.Void getVoid()
+   public JavaVoid getVoid()
    {
       return Adapters.adapt(context, adapt(context).toTypes().getNoType(VOID));
    }
 
    @Override
-   public D.boolean_ getPrimitiveBoolean()
+   public Javaboolean getPrimitiveBoolean()
    {
-      return (D.boolean_) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(BOOLEAN));
+      return (Javaboolean) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(BOOLEAN));
    }
 
    @Override
-   public D.byte_ getPrimitiveByte()
+   public Javabyte getPrimitiveByte()
    {
-      return (D.byte_) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(BYTE));
+      return (Javabyte) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(BYTE));
    }
 
    @Override
-   public D.short_ getPrimitiveShort()
+   public Javashort getPrimitiveShort()
    {
-      return (D.short_) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(SHORT));
+      return (Javashort) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(SHORT));
    }
 
    @Override
-   public D.int_ getPrimitiveInt()
+   public Javaint getPrimitiveInt()
    {
-      return (D.int_) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(INT));
+      return (Javaint) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(INT));
    }
 
    @Override
-   public D.long_ getPrimitiveLong()
+   public Javalong getPrimitiveLong()
    {
-      return (D.long_) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(LONG));
+      return (Javalong) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(LONG));
    }
 
    @Override
-   public D.char_ getPrimitiveChar()
+   public Javachar getPrimitiveChar()
    {
-      return (D.char_) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(CHAR));
+      return (Javachar) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(CHAR));
    }
 
    @Override
-   public D.float_ getPrimitiveFloat()
+   public Javafloat getPrimitiveFloat()
    {
-      return (D.float_) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(FLOAT));
+      return (Javafloat) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(FLOAT));
    }
 
    @Override
-   public D.double_ getPrimitiveDouble()
+   public Javadouble getPrimitiveDouble()
    {
-      return (D.double_) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(DOUBLE));
+      return (Javadouble) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(DOUBLE));
    }
 }

@@ -1,9 +1,6 @@
 package com.derivandi.internal.type;
 
-import com.derivandi.api.D;
-import com.derivandi.api.Modifier;
-import com.derivandi.api.NestingKind;
-import com.derivandi.api.Origin;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.SimpleContext;
 import com.derivandi.internal.processor.ContextImpl;
 
@@ -35,18 +32,18 @@ public class DeclaredImpl extends TypeImpl<DeclaredType>
       this.typeElement = typeElement;
    }
 
-   public Set<Modifier> getModifiers()
+   public Set<JavaModifier> getModifiers()
    {
       return ContextImpl.getModifiers(getElement());
    }
 
-   public boolean isSubtypeOf(D.ReferenceType referenceType)
+   public boolean isSubtypeOf(JavaReferenceType referenceType)
    {
       TypeMirror typemirror = switch (referenceType)
       {
-         case D.Array array -> adapt(array).toArrayType();
-         case D.Generic generic -> adapt(generic).toTypeVariable();
-         case D.Declared declared -> adapt(declared).toDeclaredType();
+         case JavaArray array -> adapt(array).toArrayType();
+         case JavaGeneric generic -> adapt(generic).toTypeVariable();
+         case JavaDeclared declared -> adapt(declared).toDeclaredType();
       };
 
       return adapt(getApi()).toTypes().isSubtype(getMirror(), typemirror);
@@ -57,46 +54,46 @@ public class DeclaredImpl extends TypeImpl<DeclaredType>
       return typeElement;
    }
 
-   public NestingKind getNesting()
+   public JavaNestingKind getNesting()
    {
       return switch (getElement().getNestingKind())
       {
-         case MEMBER -> NestingKind.INNER;
-         case TOP_LEVEL -> NestingKind.OUTER;
+         case MEMBER -> JavaNestingKind.INNER;
+         case TOP_LEVEL -> JavaNestingKind.OUTER;
          default -> throw new IllegalStateException();
       };
    }
 
-   public List<D.Field> getFields()
+   public List<JavaField> getFields()
    {
       return getElement().getEnclosedElements()
                          .stream()
                          .filter(element -> element.getKind().equals(ElementKind.FIELD))
                          .map(VariableElement.class::cast)
                          .map(variableElement -> adapt(getApi(), variableElement))
-                         .map(D.Field.class::cast)
+                         .map(JavaField.class::cast)
                          .toList();
    }
 
-   public List<D.Method> getMethods()
+   public List<JavaMethod> getMethods()
    {
       return ElementFilter.methodsIn(getElement().getEnclosedElements())
                           .stream()
                           .map(element -> adapt(getApi(), element))
-                          .map(D.Method.class::cast)
+                          .map(JavaMethod.class::cast)
                           .toList();
    }
 
-   public List<D.Constructor> getConstructors()
+   public List<JavaConstructor> getConstructors()
    {
       return ElementFilter.constructorsIn(getElement().getEnclosedElements())
                           .stream()
                           .map(element -> adapt(getApi(), element))
-                          .map(D.Constructor.class::cast)
+                          .map(JavaConstructor.class::cast)
                           .toList();
    }
 
-   public List<D.Declared> getDirectSuperTypes()
+   public List<JavaDeclared> getDirectSuperTypes()
    {
       return adapt(getApi()).toTypes()
                         .directSupertypes(getMirror())
@@ -105,16 +102,16 @@ public class DeclaredImpl extends TypeImpl<DeclaredType>
                         .toList();
    }
 
-   public Set<D.Declared> getSuperTypes()
+   public Set<JavaDeclared> getSuperTypes()
    {
-      return findAllSupertypes(new HashSet<>(), ((D.Declared) this));
+      return findAllSupertypes(new HashSet<>(), ((JavaDeclared) this));
    }
 
-   private Set<D.Declared> findAllSupertypes(Set<D.Declared> found, D.Declared declared)
+   private Set<JavaDeclared> findAllSupertypes(Set<JavaDeclared> found, JavaDeclared declared)
    {
-      List<D.Declared> directSupertypes = declared.getDirectSuperTypes();
+      List<JavaDeclared> directSupertypes = declared.getDirectSuperTypes();
       found.addAll(directSupertypes);
-      for (D.Declared directSupertype : directSupertypes)
+      for (JavaDeclared directSupertype : directSupertypes)
       {
          findAllSupertypes(found, directSupertype);
       }
@@ -131,22 +128,22 @@ public class DeclaredImpl extends TypeImpl<DeclaredType>
       return adapt(getApi()).toElements().getBinaryName(getElement()).toString();
    }
 
-   public D.Array asArray()
+   public JavaArray asArray()
    {
       return adapt(getApi(), adapt(getApi()).toTypes().getArrayType(getMirror()));
    }
 
-   public Optional<D.Declared> getSurrounding()
+   public Optional<JavaDeclared> getSurrounding()
    {
       Element enclosingElement = typeElement.getEnclosingElement();
       if (!enclosingElement.getKind().isDeclaredType())
       {
          return Optional.empty();
       }
-      return Optional.of((D.Declared) adapt(getApi(), enclosingElement));
+      return Optional.of((JavaDeclared) adapt(getApi(), enclosingElement));
    }
 
-   public Optional<D.Declared> getOutermostSurrounding()
+   public Optional<JavaDeclared> getOutermostSurrounding()
    {
       TypeElement outermost = adapt(getApi()).toElements().getOutermostTypeElement(getElement());
       if (outermost == null)
@@ -156,44 +153,44 @@ public class DeclaredImpl extends TypeImpl<DeclaredType>
       return Optional.of(adapt(getApi(), outermost));
    }
 
-   public Origin getOrigin()
+   public JavaOrigin getOrigin()
    {
       return adapt(adapt(getApi()).toElements().getOrigin(getElement()));
    }
 
-   public D.Wildcard asExtendsWildcard()
+   public JavaWildcard asExtendsWildcard()
    {
       return adapt(getApi(), adapt(getApi()).toTypes().getWildcardType(getMirror(), null));
    }
 
-   public D.Wildcard asSuperWildcard()
+   public JavaWildcard asSuperWildcard()
    {
       return adapt(getApi(), adapt(getApi()).toTypes().getWildcardType(null, getMirror()));
    }
 
-   public List<D.Interface> getDirectInterfaces()
+   public List<JavaInterface> getDirectInterfaces()
    {
       return getElement().getInterfaces()
                          .stream()
                          .map(typeMirror -> adapt(getApi(), ((DeclaredType) typeMirror)))
-                         .map(D.Interface.class::cast)
+                         .map(JavaInterface.class::cast)
                          .toList();
    }
 
-   public List<D.Interface> getInterfaces()
+   public List<JavaInterface> getInterfaces()
    {
       return getSuperTypes().stream()
-                            .filter(declared -> declared instanceof D.Interface)
-                            .map(D.Interface.class::cast)
+                            .filter(declared -> declared instanceof JavaInterface)
+                            .map(JavaInterface.class::cast)
                             .toList();
    }
 
-   public D.Package getPackage()
+   public JavaPackage getPackage()
    {
       return adapt(getApi(), adapt(getApi()).toElements().getPackageOf(getElement()));
    }
 
-   public D.Module getModule()
+   public JavaModule getModule()
    {
       return adapt(getApi(), adapt(getApi()).toElements().getModuleOf(getElement()));
    }
@@ -208,20 +205,20 @@ public class DeclaredImpl extends TypeImpl<DeclaredType>
       return ofNullable(adapt(getApi()).toElements().getDocComment(getElement()));
    }
 
-   public List<D.AnnotationUsage> getAnnotationUsages()
+   public List<JavaAnnotationUsage> getAnnotationUsages()
    {
       return adapt(getApi(), getElement(), adapt(getApi()).toElements().getAllAnnotationMirrors(getElement()));
    }
 
-   public List<D.AnnotationUsage> getDirectAnnotationUsages()
+   public List<JavaAnnotationUsage> getDirectAnnotationUsages()
    {
       return adapt(getApi(), getElement(), getElement().getAnnotationMirrors());
    }
 
    @Override
-   public boolean isSameType(D.Type type)
+   public boolean isSameType(JavaType type)
    {
-      return type instanceof D.Declared declared &&
+      return type instanceof JavaDeclared declared &&
              adapt(getApi()).toTypes().isSameType(getMirror(), adapt(declared).toDeclaredType());
    }
 
@@ -231,7 +228,7 @@ public class DeclaredImpl extends TypeImpl<DeclaredType>
       return Objects.hash(getQualifiedName());
    }
 
-   protected boolean equals(Class<? extends D.Declared> type, Object other)
+   protected boolean equals(Class<? extends JavaDeclared> type, Object other)
    {
       if (other == this)
       {
@@ -241,7 +238,7 @@ public class DeclaredImpl extends TypeImpl<DeclaredType>
       {
          return false;
       }
-      D.Declared declared = (D.Declared) other;
+      JavaDeclared declared = (JavaDeclared) other;
 
       return Objects.equals(getQualifiedName(), declared.getQualifiedName());
    }

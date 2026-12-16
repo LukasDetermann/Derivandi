@@ -1,15 +1,15 @@
 package com.derivandi.api.adapter;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaType;
 import com.derivandi.internal.type.TypeImpl;
 
 import javax.lang.model.type.TypeMirror;
 
 public class TypeAdapter
 {
-   private final D.Type type;
+   private final JavaType type;
 
-   TypeAdapter(D.Type type)
+   TypeAdapter(JavaType type)
    {
       this.type = type;
    }

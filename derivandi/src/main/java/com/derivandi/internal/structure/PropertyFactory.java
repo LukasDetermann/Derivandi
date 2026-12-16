@@ -1,7 +1,6 @@
 package com.derivandi.internal.structure;
 
-import com.derivandi.api.D;
-import com.derivandi.api.Modifier;
+import com.derivandi.api.model.*;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -16,7 +15,7 @@ import static java.util.stream.Collectors.*;
 
 public class PropertyFactory
 {
-   private record Accessor(D.Method method,
+   private record Accessor(JavaMethod method,
                            AccessorType type,
                            String prefix,
                            String name,
@@ -34,17 +33,17 @@ public class PropertyFactory
 
    private PropertyFactory() {}
 
-   public static List<D.Property> of(D.Declared declared)
+   public static List<JavaBeanProperty> of(JavaDeclared declared)
    {
-      Map<String, D.Field> nameField = declared.getFields().stream()
-                                               .filter(field -> !field.hasModifier(Modifier.STATIC))
-                                               .collect(toMap(D.Nameable::getName, Function.identity()));
+      Map<String, JavaField> nameField = declared.getFields().stream()
+                                                 .filter(field -> !field.hasModifier(JavaModifier.STATIC))
+                                                 .collect(toMap(JavaNameable::getName, Function.identity()));
 
       //we should keep the ordering
       AtomicInteger position = new AtomicInteger();
       Map<String, Map<AccessorType, List<Accessor>>> nameTypeAccessors =
             getMethods(declared).stream()
-                                .filter(method -> !method.hasModifier(Modifier.STATIC))
+                                .filter(method -> !method.hasModifier(JavaModifier.STATIC))
                                 .map(method1 -> toAccessor(method1, position.getAndIncrement()))
                                 .filter(Optional::isPresent)
                                 .map(Optional::get)
@@ -57,10 +56,10 @@ public class PropertyFactory
                                    {
                                       Accessor getter = findGetter(entry.getValue());
                                       String name = entry.getKey();
-                                      D.VariableType type = ((D.VariableType) getter.method().getResultType());
+                                      JavaVariableType type = ((JavaVariableType) getter.method().getResultType());
 
-                                      D.Method setter = findSetter(entry.getValue(), type).orElse(null);
-                                      D.Field field = findField(nameField, type, name).orElse(null);
+                                      JavaMethod setter = findSetter(entry.getValue(), type).orElse(null);
+                                      JavaField field = findField(nameField, type, name).orElse(null);
 
                                       PropertyImpl template = new PropertyImpl(name, type, field, getter.method(), setter);
 
@@ -68,35 +67,35 @@ public class PropertyFactory
                                    })
                               .sorted((Map.Entry.comparingByKey()))
                               .map(Map.Entry::getValue)
-                              .map(D.Property.class::cast)
+                              .map(JavaBeanProperty.class::cast)
                               .toList();
    }
 
-   private static List<? extends D.Method> getMethods(D.Declared declared)
+   private static List<? extends JavaMethod> getMethods(JavaDeclared declared)
    {
-      if (!(declared instanceof D.Class aClass))
+      if (!(declared instanceof JavaClass aClass))
       {
          return declared.getMethods();
       }
-      List<D.Class> superClasses = Stream.iterate(aClass,
-                                                  Objects::nonNull,
+      List<JavaClass> superClasses = Stream.iterate(aClass,
+                                                    Objects::nonNull,
                                                   aClass1 -> aClass1.getSuperClass().orElse(null)).collect(toList());
 
       Collections.reverse(superClasses);
 
-      List<? extends D.Method> methods = superClasses.stream()
-                                                     .map(D.Declared::getMethods)
-                                                     .flatMap(Collection::stream)
-                                                     .toList();
+      List<? extends JavaMethod> methods = superClasses.stream()
+                                                       .map(JavaDeclared::getMethods)
+                                                       .flatMap(Collection::stream)
+                                                       .toList();
 
       return methods.stream()
                     .filter(method -> methods.stream().noneMatch(method::overwrittenBy))
                     .toList();
    }
 
-   private static Optional<D.Field> findField(Map<String, D.Field> nameField, D.Type type, String name)
+   private static Optional<JavaField> findField(Map<String, JavaField> nameField, JavaType type, String name)
    {
-      D.Field field = nameField.get(name);
+      JavaField field = nameField.get(name);
       if (field == null || !field.getType().isSameType(type))
       {
          return Optional.empty();
@@ -104,7 +103,7 @@ public class PropertyFactory
       return Optional.of(field);
    }
 
-   private static Optional<D.Method> findSetter(Map<AccessorType, List<Accessor>> typeAccessors, D.Type type)
+   private static Optional<JavaMethod> findSetter(Map<AccessorType, List<Accessor>> typeAccessors, JavaType type)
    {
       List<Accessor> setters = typeAccessors.get(SETTER);
       if (setters == null ||
@@ -142,18 +141,18 @@ public class PropertyFactory
       throw new IllegalStateException();
    }
 
-   private static Optional<Accessor> toAccessor(D.Method method, int position)
+   private static Optional<Accessor> toAccessor(JavaMethod method, int position)
    {
       String name = method.getName();
-      List<? extends D.Parameter> parameters = method.getParameters();
-      D.Type returnType = method.getResultType();
+      List<? extends JavaParameter> parameters = method.getParameters();
+      JavaType returnType = method.getResultType();
 
       //getter
-      if (!(returnType instanceof D.Void))
+      if (!(returnType instanceof JavaVoid))
       {
          boolean hasGetPrefix = name.startsWith(GET_PREFIX) && name.length() > 3;
-         boolean hasIsPrefix = (returnType instanceof D.boolean_ ||
-                                returnType instanceof D.Declared declared &&
+         boolean hasIsPrefix = (returnType instanceof Javaboolean ||
+                                returnType instanceof JavaDeclared declared &&
                                 "java.lang.Boolean".equals(declared.getQualifiedName())) &&
                                name.startsWith(IS_PREFIX) &&
                                name.length() > 2;
@@ -181,7 +180,7 @@ public class PropertyFactory
       return Optional.empty();
    }
 
-   private static String toPropertyName(D.Method method, String prefix)
+   private static String toPropertyName(JavaMethod method, String prefix)
    {
       String name = method.getName().substring(prefix.length());
 

@@ -1,13 +1,14 @@
 package com.derivandi.internal.type;
 
-import com.derivandi.api.D;
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.model.JavaNull;
+import com.derivandi.api.model.JavaType;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.type.NullType;
 import java.util.Objects;
 
-public class NullImpl extends TypeImpl<NullType> implements D.Null
+public class NullImpl extends TypeImpl<NullType> implements JavaNull
 {
    public NullImpl(SimpleContext context, NullType nullType)
    {
@@ -15,9 +16,9 @@ public class NullImpl extends TypeImpl<NullType> implements D.Null
    }
 
    @Override
-   public boolean isSameType(D.Type type)
+   public boolean isSameType(JavaType type)
    {
-      return type instanceof D.Null;
+      return type instanceof JavaNull;
    }
 
    @Override
@@ -35,13 +36,13 @@ public class NullImpl extends TypeImpl<NullType> implements D.Null
    @Override
    public boolean equals(Object other)
    {
-      return other instanceof D.Null;
+      return other instanceof JavaNull;
    }
 
    @Override
    public int hashCode()
    {
-      return Objects.hash(D.Null.class);
+      return Objects.hash(JavaNull.class);
    }
 
    @Override

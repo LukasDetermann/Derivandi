@@ -1,9 +1,7 @@
 package com.derivandi.internal.structure;
 
-import com.derivandi.api.D;
-import com.derivandi.api.Modifier;
-import com.derivandi.api.Origin;
 import com.derivandi.api.adapter.Adapters;
+import com.derivandi.api.model.*;
 import com.derivandi.api.processor.SimpleContext;
 import com.derivandi.internal.processor.ContextImpl;
 
@@ -28,19 +26,19 @@ public abstract class VariableImpl
       this.variableElement = variableElement;
    }
 
-   public Set<Modifier> getModifiers()
+   public Set<JavaModifier> getModifiers()
    {
       return ContextImpl.getModifiers(getElement());
    }
 
-   public boolean isSubtypeOf(D.Type type)
+   public boolean isSubtypeOf(JavaType type)
    {
-      return adapt(getApi()).toTypes().isSubtype(adapt((D.Declared) type).toDeclaredType(), getMirror());
+      return adapt(getApi()).toTypes().isSubtype(adapt((JavaDeclared) type).toDeclaredType(), getMirror());
    }
 
-   public boolean isAssignableFrom(D.Type type)
+   public boolean isAssignableFrom(JavaType type)
    {
-      return adapt(getApi()).toTypes().isAssignable(adapt((D.Declared) type).toDeclaredType(), getMirror());
+      return adapt(getApi()).toTypes().isAssignable(adapt((JavaDeclared) type).toDeclaredType(), getMirror());
    }
 
    public boolean isDeprecated()
@@ -48,14 +46,14 @@ public abstract class VariableImpl
       return adapt(getApi()).toElements().isDeprecated(getElement());
    }
 
-   public Origin getOrigin()
+   public JavaOrigin getOrigin()
    {
       return adapt(adapt(getApi()).toElements().getOrigin(getElement()));
    }
 
-   public D.VariableType getType()
+   public JavaVariableType getType()
    {
-      return (D.VariableType) adapt(getApi(), getElement().asType());
+      return (JavaVariableType) adapt(getApi(), getElement().asType());
    }
 
    public VariableElement getElement()
@@ -63,7 +61,7 @@ public abstract class VariableImpl
       return variableElement;
    }
 
-   public D.Module getModule()
+   public JavaModule getModule()
    {
       return Adapters.adapt(getApi(), adapt(getApi()).toElements().getModuleOf(getElement()));
    }
@@ -78,12 +76,12 @@ public abstract class VariableImpl
       return ofNullable(adapt(getApi()).toElements().getDocComment(getElement()));
    }
 
-   public List<D.AnnotationUsage> getAnnotationUsages()
+   public List<JavaAnnotationUsage> getAnnotationUsages()
    {
       return Adapters.adapt(getApi(), getElement(), adapt(getApi()).toElements().getAllAnnotationMirrors(getElement()));
    }
 
-   public List<D.AnnotationUsage> getDirectAnnotationUsages()
+   public List<JavaAnnotationUsage> getDirectAnnotationUsages()
    {
       return adapt(getApi(), getElement(), getElement().getAnnotationMirrors());
    }
@@ -119,7 +117,7 @@ public abstract class VariableImpl
       {
          return true;
       }
-      if (!(other instanceof D.Variable otherVariable))
+      if (!(other instanceof JavaVariable otherVariable))
       {
          return false;
       }

@@ -1,0 +1,50 @@
+package com.derivandi.api.model;
+
+import com.derivandi.api.dsl.array.ArrayRenderable;
+
+import java.util.List;
+
+non-sealed public interface JavaArray
+      extends JavaErasable,
+              JavaReferenceType,
+              ArrayRenderable
+{
+   /**
+    * returns true if this can be cast to that.
+    * This can be useful if you want to check if a type implements for example a
+    * {@link java.util.Collection} {@snippet class = "com.derivandi.javadoc.GenericUsageTest" region = "GenericUsage.isSubtypeOf"}
+    */
+   boolean isSubtypeOf(JavaType type);
+
+   /**
+    * {@snippet :
+    *  String[]//@highlight substring="String"
+    * }
+    */
+   JavaType getComponentType();
+
+   /**
+    * returns Object[] for declared Arrays and an {@link JavaGeneric} with bounds of {@code java.io.Serializable&java.lang.Cloneable}
+    * for primitive Arrays
+    */
+   List<JavaType> getDirectSuperTypes();
+
+   /**
+    * String[] -&gt; String[][]
+    */
+   JavaArray asArray();
+
+   JavaWildcard asExtendsWildcard();
+
+   JavaWildcard asSuperWildcard();
+
+   /**
+    * Information regarding generics is lost after the compilation. For Example {@code List<String>} becomes {@code List}. This method Does the same.
+    * This can be useful if you want to check if a derivandi implements for example {@link java.util.Collection}
+    * {@code typeToTest.erasure().isSubtypeOf(context.getDeclaredOrThrow("java.util.Collection").erasure())}
+    * <p>
+    * for {@link JavaArray}s this means for example {@code T[]} -&gt; {@code java.lang.Object[]}
+    */
+   @Override
+   JavaArray erasure();
+}

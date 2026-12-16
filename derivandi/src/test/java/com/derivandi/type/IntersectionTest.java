@@ -1,6 +1,8 @@
 package com.derivandi.type;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.model.JavaGeneric;
+import com.derivandi.api.model.JavaInterface;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -17,12 +19,12 @@ class IntersectionTest
                                         "public class IntersectionExample<T extends java.util.Collection & java.io.Serializable>{}")
                      .process(context ->
                               {
-                                 D.Interface collection = context.getInterfaceOrThrow("java.util.Collection");
-                                 D.Interface serializable = context.getInterfaceOrThrow("java.io.Serializable");
-                                 List<D.Interface> expected = List.of(collection, serializable);
+                                 JavaInterface collection = context.getInterfaceOrThrow("java.util.Collection");
+                                 JavaInterface serializable = context.getInterfaceOrThrow("java.io.Serializable");
+                                 List<JavaInterface> expected = List.of(collection, serializable);
 
-                                 D.Class intersectionExample = context.getClassOrThrow("IntersectionExample");
-                                 D.Generic generic = intersectionExample.getGenericDeclarations().get(0);
+                                 JavaClass intersectionExample = context.getClassOrThrow("IntersectionExample");
+                                 JavaGeneric generic = intersectionExample.getGenericDeclarations().get(0);
 
                                  assertEquals(expected, generic.getBounds());
                               })

@@ -1,6 +1,7 @@
 package com.derivandi.structure;
 
-import com.derivandi.api.D;
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.model.JavaField;
 import org.junit.jupiter.api.Test;
 
 import static com.derivandi.api.test.ProcessorTest.processorTest;
@@ -15,8 +16,8 @@ class FieldTest
       processorTest().withCodeToCompile("FieldExample.java", "public class FieldExample{public static final int ID = 2;}")
                      .process(context ->
                               {
-                                 D.Class example = context.getClassOrThrow("FieldExample");
-                                 D.Field field = example.getFieldOrThrow("ID");
+                                 JavaClass example = context.getClassOrThrow("FieldExample");
+                                 JavaField field = example.getFieldOrThrow("ID");
                                  assertEquals(example, field.getSurrounding());
                               })
                      .run();
@@ -28,8 +29,8 @@ class FieldTest
       processorTest().withCodeToCompile("FieldExample.java", "public class FieldExample{public static final int ID = 2;}")
                      .process(context ->
                               {
-                                 D.Class example = context.getClassOrThrow("FieldExample");
-                                 D.Field field = example.getFieldOrThrow("ID");
+                                 JavaClass example = context.getClassOrThrow("FieldExample");
+                                 JavaField field = example.getFieldOrThrow("ID");
                                  assertTrue(field.isConstant());
                               })
                      .run();
@@ -41,8 +42,8 @@ class FieldTest
       processorTest().withCodeToCompile("FieldExample.java", "public class FieldExample{public static final int ID = 2;}")
                      .process(context ->
                               {
-                                 D.Class example = context.getClassOrThrow("FieldExample");
-                                 D.Field field = example.getFieldOrThrow("ID");
+                                 JavaClass example = context.getClassOrThrow("FieldExample");
+                                 JavaField field = example.getFieldOrThrow("ID");
                                  assertEquals(2, field.getConstantValueOrThrow());
                               })
                      .run();

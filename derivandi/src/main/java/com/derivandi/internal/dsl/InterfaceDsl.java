@@ -1,7 +1,6 @@
 package com.derivandi.internal.dsl;
 
 
-import com.derivandi.api.Modifier;
 import com.derivandi.api.dsl.JavaDsl;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.TypeRenderable;
@@ -13,6 +12,7 @@ import com.derivandi.api.dsl.import_.ImportRenderable;
 import com.derivandi.api.dsl.interface_.*;
 import com.derivandi.api.dsl.method.MethodRenderable;
 import com.derivandi.api.dsl.package_.PackageRenderable;
+import com.derivandi.api.model.JavaModifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -123,7 +123,7 @@ public class InterfaceDsl
    }
 
    @Override
-   public InterfaceModifierStep modifier(Set<Modifier> modifiers)
+   public InterfaceModifierStep modifier(Set<JavaModifier> modifiers)
    {
       return addArray2(new InterfaceDsl(this),
                        modifiers,
@@ -134,7 +134,7 @@ public class InterfaceDsl
    public InterfaceModifierStep abstract_()
    {
       return setType(new InterfaceDsl(this),
-                     Modifier.ABSTRACT,
+                     JavaModifier.ABSTRACT,
                      (interfaceDsl, modifier) -> interfaceDsl.modifiers.add(modifier::render));
    }
 
@@ -142,7 +142,7 @@ public class InterfaceDsl
    public InterfaceModifierStep public_()
    {
       return setType(new InterfaceDsl(this),
-                     Modifier.PUBLIC,
+                     JavaModifier.PUBLIC,
                      (interfaceDsl, modifier) -> interfaceDsl.modifiers.add(modifier::render));
    }
 
@@ -150,7 +150,7 @@ public class InterfaceDsl
    public InterfaceModifierStep protected_()
    {
       return setType(new InterfaceDsl(this),
-                     Modifier.PROTECTED,
+                     JavaModifier.PROTECTED,
                      (interfaceDsl, modifier) -> interfaceDsl.modifiers.add(modifier::render));
    }
 
@@ -158,7 +158,7 @@ public class InterfaceDsl
    public InterfaceModifierStep private_()
    {
       return setType(new InterfaceDsl(this),
-                     Modifier.PRIVATE,
+                     JavaModifier.PRIVATE,
                      (interfaceDsl, modifier) -> interfaceDsl.modifiers.add(modifier::render));
    }
 
@@ -166,7 +166,7 @@ public class InterfaceDsl
    public InterfaceModifierStep sealed()
    {
       return setType(new InterfaceDsl(this),
-                     Modifier.SEALED,
+                     JavaModifier.SEALED,
                      (interfaceDsl, modifier) -> interfaceDsl.modifiers.add(modifier::render));
    }
 
@@ -174,7 +174,7 @@ public class InterfaceDsl
    public InterfaceModifierStep nonSealed()
    {
       return setType(new InterfaceDsl(this),
-                     Modifier.NON_SEALED,
+                     JavaModifier.NON_SEALED,
                      (interfaceDsl, modifier) -> interfaceDsl.modifiers.add(modifier::render));
    }
 
@@ -182,7 +182,7 @@ public class InterfaceDsl
    public InterfaceModifierStep static_()
    {
       return setType(new InterfaceDsl(this),
-                     Modifier.STATIC,
+                     JavaModifier.STATIC,
                      (interfaceDsl, modifier) -> interfaceDsl.modifiers.add(modifier::render));
    }
 
@@ -190,7 +190,7 @@ public class InterfaceDsl
    public InterfaceModifierStep strictfp_()
    {
       return setType(new InterfaceDsl(this),
-                     Modifier.STRICTFP,
+                     JavaModifier.STRICTFP,
                      (interfaceDsl, modifier) -> interfaceDsl.modifiers.add(modifier::render));
    }
 

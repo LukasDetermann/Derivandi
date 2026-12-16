@@ -67,7 +67,6 @@ include::examples.adoc[]
 ```java
 package org.example;
 
-import com.derivandi.api.D;
 import com.derivandi.api.processor.*;
 
 
