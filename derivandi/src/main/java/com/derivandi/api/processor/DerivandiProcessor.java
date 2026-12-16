@@ -2,7 +2,6 @@ package com.derivandi.api.processor;
 
 import com.derivandi.internal.processor.ContextImpl;
 import com.derivandi.internal.processor.ProcessorBuilderImpl;
-import com.derivandi.internal.processor.ProcessorConfigurationImpl;
 import org.jetbrains.annotations.UnknownNullability;
 
 import javax.annotation.processing.Completion;
@@ -23,7 +22,7 @@ public abstract class DerivandiProcessor
       implements Processor
 {
    @UnknownNullability
-   private ProcessorConfigurationImpl<Object> configuration;
+   private ProcessorConfiguration configuration;
    @UnknownNullability
    private ProcessingEnvironment processingEnv;
 
@@ -42,8 +41,7 @@ public abstract class DerivandiProcessor
    {
       //noinspection
       ProcessorConfiguration processorConfiguration = buildProcessor(new ProcessorBuilderImpl());
-      //noinspection unchecked
-      configuration = (ProcessorConfigurationImpl<Object>) Objects.requireNonNull(processorConfiguration);
+      configuration = Objects.requireNonNull(processorConfiguration);
       this.processingEnv = processingEnv;
    }
 

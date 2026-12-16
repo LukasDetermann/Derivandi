@@ -15,8 +15,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Function;
 
 public class HandlerStepImpl<OPTIONS>
-      implements HandlerStep,
-                 ProcessorConfigurationImpl<OPTIONS>
+      implements HandlerStep
 {
    private final Set<String> supportedOptions;
    private final Function<Map<String, String>, OPTIONS> optionsMapper;
@@ -115,9 +114,10 @@ public class HandlerStepImpl<OPTIONS>
    }
 
    @Override
-   public Optional<Function<Map<String, String>, OPTIONS>> getOptionsMapper()
+   public Optional<Function<Map<String, String>, Object>> getOptionsMapper()
    {
-      return Optional.ofNullable(optionsMapper);
+      //noinspection unchecked
+      return Optional.ofNullable((Function<Map<String, String>, Object>) optionsMapper);
    }
 
    @Override
@@ -127,7 +127,7 @@ public class HandlerStepImpl<OPTIONS>
    }
 
    @Override
-   public ProcessingCallback<? super SimpleContext> getProcessingCallable()
+   public ProcessingCallback<SimpleContext> getProcessingCallable()
    {
       return processingCallable;
    }
