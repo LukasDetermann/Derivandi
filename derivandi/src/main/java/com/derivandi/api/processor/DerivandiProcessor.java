@@ -3,37 +3,48 @@ package com.derivandi.api.processor;
 import com.derivandi.internal.processor.ContextImpl;
 import com.derivandi.internal.processor.ProcessorBuilderImpl;
 import com.derivandi.internal.processor.ProcessorConfigurationImpl;
+import org.jetbrains.annotations.UnknownNullability;
 
-import javax.annotation.processing.AbstractProcessor;
+import javax.annotation.processing.Completion;
 import javax.annotation.processing.ProcessingEnvironment;
+import javax.annotation.processing.Processor;
 import javax.annotation.processing.RoundEnvironment;
 import javax.lang.model.SourceVersion;
+import javax.lang.model.element.AnnotationMirror;
+import javax.lang.model.element.Element;
+import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
 import java.time.Instant;
+import java.util.Collections;
 import java.util.Objects;
 import java.util.Set;
 
 public abstract class DerivandiProcessor
-      extends AbstractProcessor
+      implements Processor
 {
+   @UnknownNullability
    private ProcessorConfigurationImpl<Object> configuration;
+   @UnknownNullability
+   private ProcessingEnvironment processingEnv;
 
    private int processingRound = 0;
 
-   @Override
-   protected final synchronized boolean isInitialized()
+   private synchronized void ensureInitialized()
    {
-      return super.isInitialized();
+      if (configuration == null || processingEnv == null)
+      {
+         throw new IllegalStateException("not initialised");
+      }
    }
 
    @Override
    public final synchronized void init(ProcessingEnvironment processingEnv)
    {
-      super.init(processingEnv);
       //noinspection
       ProcessorConfiguration processorConfiguration = buildProcessor(new ProcessorBuilderImpl());
       //noinspection unchecked
       configuration = (ProcessorConfigurationImpl<Object>) Objects.requireNonNull(processorConfiguration);
+      this.processingEnv = processingEnv;
    }
 
    public abstract ProcessorConfiguration buildProcessor(ProcessorBuilder processorBuilder);
@@ -47,6 +58,7 @@ public abstract class DerivandiProcessor
    @Override
    public final Set<String> getSupportedOptions()
    {
+      ensureInitialized();
       return configuration.getSupportedOptions();
    }
 
@@ -56,6 +68,7 @@ public abstract class DerivandiProcessor
    @Override
    public final SourceVersion getSupportedSourceVersion()
    {
+      ensureInitialized();
       return configuration.getSourceVersion();
    }
 
@@ -65,6 +78,7 @@ public abstract class DerivandiProcessor
    @Override
    public final boolean process(Set<? extends TypeElement> annotations, RoundEnvironment roundEnv)
    {
+      ensureInitialized();
       Instant start = Instant.now();
       Context<?> context = new ContextImpl(processingEnv, roundEnv, processingRound, configuration.getOptionsMapper().orElse(null));
       try
@@ -85,5 +99,14 @@ public abstract class DerivandiProcessor
 
       //claiming annotations is kinda useless
       return false;
+   }
+
+   @Override
+   public final Iterable<? extends Completion> getCompletions(Element element,
+                                                              AnnotationMirror annotation,
+                                                              ExecutableElement member,
+                                                              String userText)
+   {
+      return Collections.emptyList();
    }
 }
