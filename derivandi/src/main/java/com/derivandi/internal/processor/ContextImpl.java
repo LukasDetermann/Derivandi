@@ -5,7 +5,6 @@ import com.derivandi.api.model.*;
 import com.derivandi.api.processor.Constants;
 import com.derivandi.api.processor.Context;
 import com.derivandi.api.processor.SimpleContext;
-import com.derivandi.internal.ApConstantsImpl;
 import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.processing.ProcessingEnvironment;

@@ -1,7 +1,7 @@
 package com.derivandi.api.adapter;
 
 import com.derivandi.api.model.JavaVariable;
-import com.derivandi.internal.structure.VariableImpl;
+import com.derivandi.internal.model.VariableImpl;
 
 import javax.lang.model.element.VariableElement;
 

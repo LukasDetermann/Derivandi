@@ -1,7 +1,7 @@
 package com.derivandi.api.adapter;
 
 import com.derivandi.api.model.JavaPrimitive;
-import com.derivandi.internal.type.PrimitiveImpl;
+import com.derivandi.internal.model.PrimitiveImpl;
 
 import javax.lang.model.type.PrimitiveType;
 

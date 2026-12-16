@@ -1,7 +1,7 @@
 package com.derivandi.api.adapter;
 
 import com.derivandi.api.model.JavaNull;
-import com.derivandi.internal.type.NullImpl;
+import com.derivandi.internal.model.NullImpl;
 
 import javax.lang.model.type.NullType;
 

@@ -1,7 +1,7 @@
 package com.derivandi.api.adapter;
 
 import com.derivandi.api.model.JavaModule;
-import com.derivandi.internal.structure.ModuleImpl;
+import com.derivandi.internal.model.ModuleImpl;
 
 import javax.lang.model.element.ModuleElement;
 import javax.lang.model.type.NoType;

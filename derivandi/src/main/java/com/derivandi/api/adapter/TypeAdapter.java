@@ -1,7 +1,7 @@
 package com.derivandi.api.adapter;
 
 import com.derivandi.api.model.JavaType;
-import com.derivandi.internal.type.TypeImpl;
+import com.derivandi.internal.model.TypeImpl;
 
 import javax.lang.model.type.TypeMirror;
 

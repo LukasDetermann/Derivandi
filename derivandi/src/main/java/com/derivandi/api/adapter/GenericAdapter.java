@@ -1,7 +1,7 @@
 package com.derivandi.api.adapter;
 
 import com.derivandi.api.model.JavaGeneric;
-import com.derivandi.internal.type.GenericImpl;
+import com.derivandi.internal.model.GenericImpl;
 
 import javax.lang.model.element.TypeParameterElement;
 import javax.lang.model.type.TypeVariable;

@@ -1,7 +1,7 @@
 package com.derivandi.api.adapter;
 
 import com.derivandi.api.model.JavaWildcard;
-import com.derivandi.internal.type.WildcardImpl;
+import com.derivandi.internal.model.WildcardImpl;
 
 import javax.lang.model.type.WildcardType;
 

@@ -1,7 +1,7 @@
 package com.derivandi.api.adapter;
 
 import com.derivandi.api.model.JavaDeclared;
-import com.derivandi.internal.type.DeclaredImpl;
+import com.derivandi.internal.model.DeclaredImpl;
 
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;

@@ -1,7 +1,7 @@
 package com.derivandi.api.adapter;
 
 import com.derivandi.api.model.JavaArray;
-import com.derivandi.internal.type.ArrayImpl;
+import com.derivandi.internal.model.ArrayImpl;
 
 import javax.lang.model.type.ArrayType;
 

@@ -1,7 +1,7 @@
 package com.derivandi.api.adapter;
 
 import com.derivandi.api.model.JavaRecordComponent;
-import com.derivandi.internal.structure.RecordComponentImpl;
+import com.derivandi.internal.model.RecordComponentImpl;
 
 import javax.lang.model.element.RecordComponentElement;
 

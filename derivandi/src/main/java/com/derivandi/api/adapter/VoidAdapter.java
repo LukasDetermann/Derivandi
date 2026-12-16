@@ -1,7 +1,7 @@
 package com.derivandi.api.adapter;
 
 import com.derivandi.api.model.JavaVoid;
-import com.derivandi.internal.type.VoidImpl;
+import com.derivandi.internal.model.VoidImpl;
 
 import javax.lang.model.type.NoType;
 

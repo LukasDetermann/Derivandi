@@ -5,8 +5,7 @@ import com.derivandi.api.processor.SimpleContext;
 import com.derivandi.internal.annotationvalue.AnnotationUsageImpl;
 import com.derivandi.internal.annotationvalue.AnnotationValueImpl;
 import com.derivandi.internal.directive.*;
-import com.derivandi.internal.structure.*;
-import com.derivandi.internal.type.*;
+import com.derivandi.internal.model.*;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
