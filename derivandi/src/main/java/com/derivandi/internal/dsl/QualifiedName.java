@@ -17,6 +17,7 @@ public record QualifiedName(@Nullable String packageName,
       {
          return qualifiedName();
       }
-      return packageName + '.' + typeName.substring(0, dotIndex);
+      String outerTypeName = typeName.substring(0, dotIndex);
+      return packageName == null ? outerTypeName : packageName + '.' + outerTypeName;
    }
 }

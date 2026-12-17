@@ -28,6 +28,14 @@ class RenderingContextImplTest
    }
 
    @Test
+   void packageLessInnerTypeRendering()
+   {
+      RenderingContext context = RenderingContext.createRenderingContext();
+      assertEquals("Outer.Inner", context.renderName(null, "Outer.Inner"));
+      assertTrue(context.getImports().isEmpty());
+   }
+
+   @Test
    void innerType()
    {
       assertEquals(new QualifiedName("org.example", "Outer.Inner"), splitName("org.example.Outer.Inner"));
