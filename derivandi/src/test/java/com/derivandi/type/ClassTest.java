@@ -3,10 +3,8 @@ package com.derivandi.type;
 import com.derivandi.api.model.*;
 import org.junit.jupiter.api.Test;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static org.junit.jupiter.api.Assertions.*;
@@ -257,10 +255,10 @@ class ClassTest
                                  JavaInterface comparable = context.getInterface("java.lang.Comparable").orElseThrow();
                                  JavaInterface consumer = context.getInterface("java.util.function.Consumer").orElseThrow();
 
-                                 assertEquals(Collections.emptySet(), object.getSuperTypes());
+                                 assertEquals(List.of(), object.getSuperTypes());
 
                                  JavaClass mixedParent = context.getClass("ClassMixedParent").orElseThrow();
-                                 assertEquals(Set.of(object, number, serializable, comparable, consumer), mixedParent.getSuperTypes());
+                                 assertEquals(List.of(number, comparable, consumer, object, serializable), mixedParent.getSuperTypes());
                               })
                      .run();
    }

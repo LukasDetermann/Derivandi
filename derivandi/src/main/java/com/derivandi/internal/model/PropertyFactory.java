@@ -5,13 +5,16 @@ import com.derivandi.api.model.*;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
+import java.util.stream.Collector;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import static com.derivandi.internal.model.PropertyFactory.AccessorType.GETTER;
 import static com.derivandi.internal.model.PropertyFactory.AccessorType.SETTER;
 import static java.lang.Character.isUpperCase;
 import static java.lang.Character.toLowerCase;
-import static java.util.stream.Collectors.*;
+import static java.util.stream.Collectors.groupingBy;
+import static java.util.stream.Collectors.toMap;
 
 public class PropertyFactory
 {
@@ -73,24 +76,55 @@ public class PropertyFactory
 
    private static List<? extends JavaMethod> getMethods(JavaDeclared declared)
    {
-      if (!(declared instanceof JavaClass aClass))
+      if (!(declared instanceof JavaClass))
       {
          return declared.getMethods();
       }
-      List<JavaClass> superClasses = Stream.iterate(aClass,
-                                                    Objects::nonNull,
-                                                  aClass1 -> aClass1.getSuperClass().orElse(null)).collect(toList());
 
-      Collections.reverse(superClasses);
+      return Stream.concat(declared.getSuperTypes().stream(), Stream.of(declared))
+                   .flatMap(type -> type.getMethods().stream())
+                   .collect(Collector.of(ArrayList::new,
+                                         PropertyFactory::addDistinctMethod,
+                                         PropertyFactory::mergeDistinctMethods));
+   }
 
-      List<? extends JavaMethod> methods = superClasses.stream()
-                                                       .map(JavaDeclared::getMethods)
-                                                       .flatMap(Collection::stream)
-                                                       .toList();
+   private static void addDistinctMethod(List<JavaMethod> distinctMethods, JavaMethod method)
+   {
+      IntStream.range(0, distinctMethods.size())
+               .filter(index -> method.sameSignature(distinctMethods.get(index)))
+               .findFirst()
+               .ifPresentOrElse(index ->
+                                {
+                                   JavaMethod existing = distinctMethods.get(index);
+                                   if (method.overrides(existing) || isSubtype(method.getResultType(), existing.getResultType()))
+                                   {
+                                      distinctMethods.set(index, method);
+                                   }
+                                },
+                                () -> distinctMethods.add(method));
+   }
 
-      return methods.stream()
-                    .filter(method -> methods.stream().noneMatch(method::overwrittenBy))
-                    .toList();
+   private static List<JavaMethod> mergeDistinctMethods(List<JavaMethod> first, List<JavaMethod> second)
+   {
+      second.forEach(method -> addDistinctMethod(first, method));
+      return first;
+   }
+
+   private static boolean isSubtype(JavaType subtype, JavaType supertype)
+   {
+      if (subtype.isSameType(supertype))
+      {
+         return true;
+      }
+      if (subtype instanceof JavaDeclared declared && supertype instanceof JavaReferenceType referenceType)
+      {
+         return declared.isSubtypeOf(referenceType);
+      }
+      if (subtype instanceof JavaArray array)
+      {
+         return array.isSubtypeOf(supertype);
+      }
+      return subtype instanceof JavaGeneric generic && generic.getBounds().stream().anyMatch(bound -> isSubtype(bound, supertype));
    }
 
    private static Optional<JavaField> findField(Map<String, JavaField> nameField, JavaType type, String name)

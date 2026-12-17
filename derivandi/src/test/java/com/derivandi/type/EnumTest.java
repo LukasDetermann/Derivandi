@@ -7,7 +7,6 @@ import com.derivandi.api.model.JavaInterface;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
-import java.util.Set;
 
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static org.junit.jupiter.api.Assertions.*;
@@ -84,10 +83,10 @@ class EnumTest
                                  JavaInterface supplier = context.getInterface("java.util.function.Supplier").orElseThrow();
 
                                  JavaEnum noParent = context.getEnum("EnumNoParent").orElseThrow();
-                                 assertEquals(Set.of(object, constable, comparable, serializable, cEnum), noParent.getSuperTypes());
+                                 assertEquals(List.of(cEnum, object, constable, comparable, serializable), noParent.getSuperTypes());
 
                                  JavaEnum multiParent = context.getEnum("EnumMultiParent").orElseThrow();
-                                 assertEquals(Set.of(object, constable, comparable, serializable, cEnum, consumer, supplier),
+                                 assertEquals(List.of(cEnum, consumer, supplier, object, constable, comparable, serializable),
                                               multiParent.getSuperTypes());
                               })
                      .run();

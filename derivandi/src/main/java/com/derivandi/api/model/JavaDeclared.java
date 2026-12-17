@@ -4,7 +4,6 @@ import com.derivandi.api.dsl.declared.DeclaredRenderable;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 /**
  * Anything that can be a file.
@@ -59,9 +58,9 @@ public sealed interface JavaDeclared
    List<JavaDeclared> getDirectSuperTypes();
 
    /**
-    * returns all distinct supertypes including interfaces
+    * returns all distinct supertypes including interfaces in breadth-first order, preserving declaration order at each level
     */
-   Set<JavaDeclared> getSuperTypes();
+   List<JavaDeclared> getSuperTypes();
 
    List<JavaInterface> getInterfaces();
 

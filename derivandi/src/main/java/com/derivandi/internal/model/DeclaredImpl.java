@@ -14,6 +14,7 @@ import javax.lang.model.util.ElementFilter;
 import java.util.*;
 
 import static com.derivandi.api.adapter.Adapters.adapt;
+import static java.util.Collections.unmodifiableList;
 import static java.util.Optional.ofNullable;
 
 public class DeclaredImpl extends TypeImpl<DeclaredType>
@@ -102,20 +103,32 @@ public class DeclaredImpl extends TypeImpl<DeclaredType>
                         .toList();
    }
 
-   public Set<JavaDeclared> getSuperTypes()
+   public List<JavaDeclared> getSuperTypes()
    {
-      return findAllSupertypes(new HashSet<>(), ((JavaDeclared) this));
-   }
-
-   private Set<JavaDeclared> findAllSupertypes(Set<JavaDeclared> found, JavaDeclared declared)
-   {
-      List<JavaDeclared> directSupertypes = declared.getDirectSuperTypes();
-      found.addAll(directSupertypes);
-      for (JavaDeclared directSupertype : directSupertypes)
+      List<JavaDeclared> found = new ArrayList<>();
+      Set<JavaDeclared> visited = new HashSet<>();
+      visited.add((JavaDeclared) this);
+      Queue<JavaDeclared> pending = new ArrayDeque<>();
+      for (JavaDeclared directSupertype : getDirectSuperTypes())
       {
-         findAllSupertypes(found, directSupertype);
+         if (visited.add(directSupertype))
+         {
+            pending.add(directSupertype);
+         }
       }
-      return found;
+      while (!pending.isEmpty())
+      {
+         JavaDeclared declared = pending.remove();
+         found.add(declared);
+         for (JavaDeclared directSupertype : declared.getDirectSuperTypes())
+         {
+            if (visited.add(directSupertype))
+            {
+               pending.add(directSupertype);
+            }
+         }
+      }
+      return unmodifiableList(found);
    }
 
    public String getQualifiedName()

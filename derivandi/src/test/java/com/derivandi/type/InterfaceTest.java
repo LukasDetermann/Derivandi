@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import java.util.function.Predicate;
 
 import static com.derivandi.api.test.ProcessorTest.processorTest;
@@ -195,10 +194,10 @@ class InterfaceTest
                                  JavaInterface consumer = context.getInterface("java.util.function.Consumer").orElseThrow();
 
                                  JavaInterface noParent = context.getInterface("DirektSuperTypeExample.InterfaceNoParent").orElseThrow();
-                                 assertEquals(Set.of(object), noParent.getSuperTypes());
+                                 assertEquals(List.of(object), noParent.getSuperTypes());
 
                                  JavaInterface parent = context.getInterface("DirektSuperTypeExample.InterfaceParent").orElseThrow();
-                                 assertEquals(Set.of(object, comparable, consumer), parent.getSuperTypes());
+                                 assertEquals(List.of(object, comparable, consumer), parent.getSuperTypes());
                               })
                      .run();
    }

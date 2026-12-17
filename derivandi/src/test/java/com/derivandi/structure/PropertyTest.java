@@ -191,12 +191,82 @@ class PropertyTest
                                  List<JavaBeanProperty> properties = cClass.getProperties();
 
                                  assertEquals(2, properties.size());
-                                 assertEquals("class", properties.get(0).getName());
-                                 assertEquals("id", properties.get(1).getName());
+                                 assertEquals("id", properties.get(0).getName());
+                                 assertEquals("class", properties.get(1).getName());
 
-                                 JavaMethod getter = properties.get(1).getGetter();
+                                 JavaMethod getter = properties.get(0).getGetter();
                                  JavaDeclared cDeclared = getter.getSurrounding();
                                  assertEquals("Child", cDeclared.getName());
+                              })
+                     .run();
+   }
+
+   @Test
+   void inheritedInterfaceAccessor()
+   {
+      processorTest().withCodeToCompile("PropertyContract", "interface PropertyContract { String getName(); }")
+                     .withCodeToCompile("Pojo", "abstract class Pojo implements PropertyContract {}")
+                     .process(context ->
+                              {
+                                 JavaClass pojo = context.getClass("Pojo").orElseThrow();
+
+                                 assertTrue(pojo.getProperty("name").isPresent());
+                              })
+                     .run();
+   }
+
+   @Test
+   void getterAndSetterFromSeparateInterfaces()
+   {
+      processorTest().withCodeToCompile("GetterContract", "interface GetterContract { String getName(); }")
+                     .withCodeToCompile("SetterContract", "interface SetterContract { void setName(String name); }")
+                     .withCodeToCompile("Pojo", "abstract class Pojo implements GetterContract, SetterContract {}")
+                     .process(context ->
+                              {
+                                 JavaBeanProperty property = context.getClass("Pojo")
+                                                                    .orElseThrow()
+                                                                    .getProperty("name")
+                                                                    .orElseThrow();
+
+                                 assertTrue(property.isMutable());
+                                 assertEquals("GetterContract", property.getGetter().getSurrounding().getName());
+                                 assertEquals("SetterContract", property.getSetter().orElseThrow().getSurrounding().getName());
+                              })
+                     .run();
+   }
+
+   @Test
+   void duplicateInterfaceAccessors()
+   {
+      processorTest().withCodeToCompile("FirstContract", "interface FirstContract { String getName(); void setName(String name); }")
+                     .withCodeToCompile("SecondContract", "interface SecondContract { String getName(); void setName(String name); }")
+                     .withCodeToCompile("Pojo", "abstract class Pojo implements FirstContract, SecondContract {}")
+                     .process(context ->
+                              {
+                                 JavaBeanProperty property = context.getClass("Pojo")
+                                                                    .orElseThrow()
+                                                                    .getProperty("name")
+                                                                    .orElseThrow();
+
+                                 assertTrue(property.isMutable());
+                              })
+                     .run();
+   }
+
+   @Test
+   void covariantInterfaceAccessor()
+   {
+      processorTest().withCodeToCompile("FirstContract", "interface FirstContract { CharSequence getName(); }")
+                     .withCodeToCompile("SecondContract", "interface SecondContract { String getName(); }")
+                     .withCodeToCompile("Pojo", "abstract class Pojo implements FirstContract, SecondContract {}")
+                     .process(context ->
+                              {
+                                 JavaBeanProperty property = context.getClass("Pojo")
+                                                                    .orElseThrow()
+                                                                    .getProperty("name")
+                                                                    .orElseThrow();
+
+                                 assertEquals("String", ((JavaNameable) property.getType()).getName());
                               })
                      .run();
    }

@@ -34,6 +34,11 @@ public non-sealed interface JavaMethod
     */
    boolean sameParameterTypes(JavaMethod method);
 
+   default boolean sameSignature(JavaMethod method)
+   {
+      return getName().equals(method.getName()) && sameParameterTypes(method);
+   }
+
    /**
     * The java language and the java virtual machine have different specification. Bridge Methods are created to bridge that gap
     */

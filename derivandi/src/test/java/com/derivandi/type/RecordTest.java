@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static org.junit.jupiter.api.Assertions.*;
@@ -192,10 +191,10 @@ class RecordTest
 
                                  JavaRecord noParent = context.getRecord("RecordNoParent").orElseThrow();
 
-                                 assertEquals(Set.of(object, cRecord), noParent.getSuperTypes());
+                                 assertEquals(List.of(cRecord, object), noParent.getSuperTypes());
 
                                  JavaRecord multiParent = context.getRecord("RecordMultiParent").orElseThrow();
-                                 assertEquals(Set.of(object, cRecord, consumer, supplier), multiParent.getSuperTypes());
+                                 assertEquals(List.of(cRecord, consumer, supplier, object), multiParent.getSuperTypes());
                               })
                      .run();
    }

@@ -7,7 +7,6 @@ import com.derivandi.api.model.JavaInterface;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
-import java.util.Set;
 
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static org.junit.jupiter.api.Assertions.*;
@@ -59,7 +58,7 @@ class AnnotationTest
                                                                        """)
                      .process(context ->
                               {
-                                 Set<JavaDeclared> expected = Set.of(context.getClass("java.lang.Object").orElseThrow(),
+                                 List<JavaDeclared> expected = List.of(context.getClass("java.lang.Object").orElseThrow(),
                                                                      context.getInterface("java.lang.annotation.Annotation").orElseThrow());
 
                                  JavaAnnotation annotation = context.getAnnotation("DirektSuperTypeExample.AnnotationNoParent").orElseThrow();

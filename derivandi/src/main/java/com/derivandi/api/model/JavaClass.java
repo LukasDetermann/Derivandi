@@ -23,6 +23,13 @@ public non-sealed interface JavaClass
 
    List<JavaBeanProperty> getProperties();
 
+   default Optional<JavaBeanProperty> getProperty(String name)
+   {
+      return getProperties().stream()
+                            .filter(property -> property.getName().equals(name))
+                            .findFirst();
+   }
+
    /**
     * Equivalent to {@link JavaDeclared#isSubtypeOf(JavaReferenceType)} except for primitives.
     * if one is a primitive and the other is not it tries to convert them
