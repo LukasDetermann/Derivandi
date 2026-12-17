@@ -259,6 +259,7 @@ public abstract class AnnotationValueImpl<R>
                  case Integer i -> annotationValue(i);
                  case Long l -> annotationValue(l);
                  case Float f -> annotationValue(f);
+                 case Double d -> annotationValue(d);
                  case JavaEnumConstant e -> annotationValue(e);
                  case JavaType t -> annotationValue(t);
                  case JavaAnnotationUsage a -> annotationValue(a);
