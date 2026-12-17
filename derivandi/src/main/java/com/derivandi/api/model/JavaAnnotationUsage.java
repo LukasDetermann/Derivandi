@@ -11,6 +11,18 @@ import java.util.Optional;
 public interface JavaAnnotationUsage
       extends AnnotationUsageRenderable
 {
+   /**
+    * Compares this annotation usage with another usage by annotation and values.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this usage's annotation and values.
+    */
+   @Override
+   int hashCode();
+
    Map<JavaMethod, JavaAnnotationValue> getValues();
 
    default Optional<JavaAnnotationValue> getValue(String methodName)

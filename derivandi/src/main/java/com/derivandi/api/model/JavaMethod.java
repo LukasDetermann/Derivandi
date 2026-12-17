@@ -15,6 +15,18 @@ public non-sealed interface JavaMethod
               JavaNativeModifiable,
               MethodRenderable
 {
+   /**
+    * Compares this method with another method by name, parameters, and modifiers.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this method's name, parameter types, parameters, and modifiers.
+    */
+   @Override
+   int hashCode();
+
    JavaType getResultType();
 
    boolean overrides(JavaMethod method);

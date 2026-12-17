@@ -8,6 +8,18 @@ import java.util.Optional;
 public sealed interface JavaAnnotationValue
       extends AnnotationValueRenderable
 {
+   /**
+    * Compares this annotation value with another annotation value by value.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this annotation value.
+    */
+   @Override
+   int hashCode();
+
    Object getValue();
 
    /// is this the default value specified in the annotation?

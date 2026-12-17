@@ -14,6 +14,18 @@ public interface JavaPackage
               PackageRenderable
 {
    /**
+    * Compares this package with another package by qualified name and module.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this package's qualified name and module.
+    */
+   @Override
+   int hashCode();
+
+   /**
     * Unnamed packages are intend for small snips of code like jShell and not seen in regular projects
     */
    boolean isUnnamed();

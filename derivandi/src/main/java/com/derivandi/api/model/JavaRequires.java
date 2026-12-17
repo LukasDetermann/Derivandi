@@ -10,6 +10,18 @@ public non-sealed interface JavaRequires
               RequiresRenderable
 {
    /**
+    * Compares this requirement with another requirement by static, transitive, and dependency.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on static, transitive, and dependency.
+    */
+   @Override
+   int hashCode();
+
+   /**
     * The dependent module is required at compile time and optional at runtime
     */
    boolean isStatic();

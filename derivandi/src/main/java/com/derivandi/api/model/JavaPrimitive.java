@@ -18,6 +18,18 @@ public sealed interface JavaPrimitive
               JavaPrimitiveShort
 {
    /**
+    * Compares this primitive with another primitive by name.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this primitive's name.
+    */
+   @Override
+   int hashCode();
+
+   /**
     * returns true if this can be cast to that.
     * This can be useful if you want to check if a type implements for example a
     * {@link Collection} {@snippet class = "com.derivandi.javadoc.GenericUsageTest" region = "GenericUsage.isSubtypeOf"}

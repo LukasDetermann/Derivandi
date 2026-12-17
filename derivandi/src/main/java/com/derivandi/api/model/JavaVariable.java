@@ -12,6 +12,18 @@ public sealed interface JavaVariable
               JavaField,
               JavaParameter {
    /**
+    * Compares this variable with another variable by name, type, and modifiers.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this variable's name, type, and modifiers.
+    */
+   @Override
+   int hashCode();
+
+   /**
     * returns true if this can be cast to that.
     * This can be useful if you want to check if a type implements for example a
     * {@link Collection} {@code typeToTest.erasure().isSubtypeOf(context.getDeclared("java.util.Collection").orElseThrow().erasure())}

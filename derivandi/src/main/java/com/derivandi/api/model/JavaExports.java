@@ -12,6 +12,18 @@ public non-sealed interface JavaExports
               ExportsRenderable
 {
    /**
+    * Compares this export with another export by package and target modules.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on package and target modules.
+    */
+   @Override
+   int hashCode();
+
+   /**
     * packages to export to every module in {@link #getTargetModules()} or all if the list is empty
     */
    JavaPackage getPackage();

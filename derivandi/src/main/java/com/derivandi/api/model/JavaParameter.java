@@ -13,6 +13,18 @@ public non-sealed interface JavaParameter
               ParameterRenderable
 {
    /**
+    * Compares this parameter with another parameter by name, type, and modifiers.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this parameter's name, type, and modifiers.
+    */
+   @Override
+   int hashCode();
+
+   /**
     * {@link List#of(Object[])}
     */
    boolean isVarArgs();

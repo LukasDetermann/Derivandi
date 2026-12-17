@@ -13,6 +13,18 @@ public sealed interface JavaExecutable
               JavaMethod
 {
    /**
+    * Compares this executable with another executable by name, parameters, and modifiers.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this executable's name, parameter types, parameters, and modifiers.
+    */
+   @Override
+   int hashCode();
+
+   /**
     * {@snippet :
     *  public MyObject(String param){}//@highlight substring="String param"
     * }

@@ -12,6 +12,18 @@ public interface JavaModule
               JavaDocumented,
               ModuleRenderable
 {
+   /**
+    * Compares this module with another module by qualified name.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this module's qualified name.
+    */
+   @Override
+   int hashCode();
+
    List<JavaPackage> getPackages();
 
    /**

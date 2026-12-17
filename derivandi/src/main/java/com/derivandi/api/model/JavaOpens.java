@@ -12,6 +12,18 @@ public non-sealed interface JavaOpens
               OpensRenderable
 {
    /**
+    * Compares this open directive with another directive by package and target modules.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on package and target modules.
+    */
+   @Override
+   int hashCode();
+
+   /**
     * the package to be accessed by reflection
     */
    JavaPackage getPackage();

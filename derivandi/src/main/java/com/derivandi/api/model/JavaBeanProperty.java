@@ -28,6 +28,18 @@ public interface JavaBeanProperty
       extends JavaNameable
 {
    /**
+    * Compares this property with another property by name and type.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this property's name and type.
+    */
+   @Override
+   int hashCode();
+
+   /**
     * based on the name of the getter without the prefix. if one of the first 2 chars is uppercase the
     * property name is not changed. otherwise the first char is converted to lowercase
     *
