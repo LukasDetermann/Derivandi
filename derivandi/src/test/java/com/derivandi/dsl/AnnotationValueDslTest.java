@@ -138,6 +138,12 @@ class AnnotationValueDslTest
    }
 
    @Test
+   void nestedEnumConstant()
+   {
+      assertEquals("java.lang.Thread.State.NEW", JavaDsl.annotationValue(Thread.State.NEW).render(createRenderingContext()));
+   }
+
+   @Test
    void enum_constantNull()
    {
       assertThrows(NullPointerException.class, () -> JavaDsl.annotationValue(((Enum<?>) null)).render(createRenderingContext()));
@@ -147,6 +153,19 @@ class AnnotationValueDslTest
    void class_()
    {
       assertEquals("java.lang.String.class", JavaDsl.annotationValue(String.class).render(createRenderingContext()));
+   }
+
+   @Test
+   void nestedClass()
+   {
+      assertEquals("java.util.Map.Entry.class", JavaDsl.annotationValue(java.util.Map.Entry.class).render(createRenderingContext()));
+   }
+
+   @Test
+   void classArrays()
+   {
+      assertEquals("java.lang.String[].class", JavaDsl.annotationValue(String[].class).render(createRenderingContext()));
+      assertEquals("boolean[][].class", JavaDsl.annotationValue(boolean[][].class).render(createRenderingContext()));
    }
 
    @Test

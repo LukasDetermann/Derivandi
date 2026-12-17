@@ -383,6 +383,24 @@ public interface JavaDsl
       };
    }
 
+   private static String renderClassName(Class<?> type)
+   {
+      if (type.isArray())
+      {
+         return renderClassName(type.getComponentType()) + "[]";
+      }
+      if (type.isPrimitive())
+      {
+         return type.getName();
+      }
+      String canonicalName = type.getCanonicalName();
+      if (canonicalName != null)
+      {
+         return canonicalName;
+      }
+      return type.getName().replace('$', '.');
+   }
+
    private static String escapeJavaLiteral(String value, char quote)
    {
       StringBuilder escaped = new StringBuilder(value.length());
@@ -432,7 +450,7 @@ public interface JavaDsl
    static AnnotationValueRenderable annotationValue(Enum<?> value)
    {
       requireNonNull(value);
-      return renderingContext -> value.getClass().getName() + '.' + value.name();
+      return renderingContext -> renderClassName(value.getDeclaringClass()) + '.' + value.name();
    }
 
    /// {@code Dsl.annotationValue(String.class).render(DEFAULT)} -> {@code java.lang.String.class}
@@ -440,7 +458,7 @@ public interface JavaDsl
    static AnnotationValueRenderable annotationValue(Class<?> value)
    {
       requireNonNull(value);
-      return renderingContext -> value.getName() + ".class";
+      return renderingContext -> renderClassName(value) + ".class";
    }
 
    /// {@code Dsl.annotationValue(cArray).render(DEFAULT)} -> {@code boolean[].class}
