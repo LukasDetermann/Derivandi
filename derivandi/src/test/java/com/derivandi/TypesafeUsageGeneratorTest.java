@@ -21,6 +21,11 @@ class TypesafeUsageGeneratorTest
       processorTest().withCodeToCompile("MyOtherAnnotation.java",
                                         """
                                         public @interface MyOtherAnnotation {}""")
+                     .withCodeToCompile("NestedEnumContainer.java",
+                                        """
+                                        public class NestedEnumContainer {
+                                           public enum Mode { FAST, SLOW }
+                                        }""")
                      .withCodeToCompile("MyAnnotation.java",
                                         """
                                         public @interface MyAnnotation {
@@ -35,6 +40,7 @@ class TypesafeUsageGeneratorTest
                                            double double_();
                                            Class<?> type();
                                            java.lang.annotation.RetentionPolicy enum_();
+                                           NestedEnumContainer.Mode nestedEnum();
                                            MyOtherAnnotation annotation();
                                            String[] strings();
                                            boolean[] booleans();
@@ -47,6 +53,7 @@ class TypesafeUsageGeneratorTest
                                            double[] doubles();
                                            Class<?>[] types();
                                            java.lang.annotation.RetentionPolicy[] enums();
+                                           NestedEnumContainer.Mode[] nestedEnums();
                                            MyOtherAnnotation[] annotations();
                                         }""")
                      .process(context ->
@@ -80,6 +87,7 @@ class TypesafeUsageGeneratorTest
                                        methodSignature(double.class, "double_"),
                                        methodSignature(JavaType.class, "type"),
                                        methodSignature(java.lang.annotation.RetentionPolicy.class, "enum_"),
+                                       "NestedEnumContainer.Mode nestedEnum()",
                                        methodSignature(JavaAnnotationUsage.class, "annotation"),
                                        listSignature(String.class, "strings"),
                                        listSignature(Boolean.class, "booleans"),
@@ -92,6 +100,7 @@ class TypesafeUsageGeneratorTest
                                        listSignature(Double.class, "doubles"),
                                        listSignature(JavaType.class, "types"),
                                        listSignature(java.lang.annotation.RetentionPolicy.class, "enums"),
+                                       "List<NestedEnumContainer.Mode> nestedEnums()",
                                        listSignature(JavaAnnotationUsage.class, "annotations"),
                                        valueSignature(JavaAnnotationValue.StringValue.class, "string"),
                                        valueSignature(JavaAnnotationValue.BooleanValue.class, "boolean_"),

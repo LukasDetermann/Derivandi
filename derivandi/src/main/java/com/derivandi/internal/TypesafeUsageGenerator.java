@@ -163,14 +163,16 @@ public class TypesafeUsageGenerator
                         .name(method.getName())
                         .body(start + listType(array.getComponentType()) + ".toList();");
       }
-      if (method.getResultType() instanceof JavaEnumConstant enumConstant)
+      if (method.getResultType() instanceof JavaEnum anEnum)
       {
          return method().public_().resultType(accessorType)
                         .name(method.getName())
                         .body("""
                               JavaEnumConstant enumConstant = (JavaEnumConstant) %s.getValue("%s").orElseThrow().getValue();
                               return Enum.valueOf((Class<%s>) resolveEnumName(enumConstant), enumConstant.getName());
-                              """.formatted(fieldName, method.getName(), enumConstant.getSurrounding().getName()));
+                              """.formatted(fieldName,
+                                            method.getName(),
+                                            anEnum.renderType(createRenderingContext())));
       }
       return method().public_().resultType(accessorType)
                      .name(method.getName())
@@ -193,7 +195,7 @@ public class TypesafeUsageGenerator
          case JavaPrimitiveChar aChar -> ".map(JavaNestedAnnotationValue.CharacterValue.class::cast).map(JavaNestedAnnotationValue.CharacterValue::getValue)";
          case JavaPrimitiveFloat aFloat -> ".map(JavaNestedAnnotationValue.FloatValue.class::cast).map(JavaNestedAnnotationValue.FloatValue::getValue)";
          case JavaPrimitiveDouble aDouble -> ".map(JavaNestedAnnotationValue.DoubleValue.class::cast).map(JavaNestedAnnotationValue.DoubleValue::getValue)";
-         case JavaEnum anEnum ->".map(JavaNestedAnnotationValue.EnumValue.class::cast).map(JavaNestedAnnotationValue.EnumValue::getValue).map(enumConstant -> Enum.valueOf((Class<%s>) resolveEnumName(enumConstant), enumConstant.getName()))".formatted(anEnum.getName());
+         case JavaEnum anEnum ->".map(JavaNestedAnnotationValue.EnumValue.class::cast).map(JavaNestedAnnotationValue.EnumValue::getValue).map(enumConstant -> Enum.valueOf((Class<%s>) resolveEnumName(enumConstant), enumConstant.getName()))".formatted(anEnum.renderType(createRenderingContext()));
          case JavaAnnotation annotation ->".map(JavaNestedAnnotationValue.AnnotationUsageValue.class::cast).map(JavaNestedAnnotationValue.AnnotationUsageValue::getValue)";
          case JavaArray array ->".map(o -> (JavaAnnotationValue.Values<?>) o).flatMap(values -> values.getValue().stream())" + listType(array.getComponentType());
          default -> throw new IllegalStateException();
