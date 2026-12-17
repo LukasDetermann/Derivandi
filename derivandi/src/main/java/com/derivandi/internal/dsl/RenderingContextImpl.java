@@ -54,9 +54,14 @@ public class RenderingContextImpl
    public <T> T withSurrounding(Object surrounding, Function<RenderingContext, T> withSurrounding)
    {
       this.surrounding.add(surrounding);
-      T result = withSurrounding.apply(this);
-      this.surrounding.removeLast();
-      return result;
+      try
+      {
+         return withSurrounding.apply(this);
+      }
+      finally
+      {
+         this.surrounding.removeLast();
+      }
    }
 
    @Override

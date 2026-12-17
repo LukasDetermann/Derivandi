@@ -1,5 +1,6 @@
 package com.derivandi.dsl;
 
+import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.internal.dsl.QualifiedName;
 import org.junit.jupiter.api.Test;
 
@@ -50,5 +51,18 @@ class RenderingContextImplTest
       assertThrows(IllegalArgumentException.class, () -> splitName(""));
       assertThrows(IllegalArgumentException.class, () -> splitName("..."));
       assertThrows(NullPointerException.class, () -> splitName(null));
+   }
+
+   @Test
+   void withSurroundingRestoresStateAfterException()
+   {
+      RenderingContext context = RenderingContext.createRenderingContext();
+
+      assertThrows(IllegalStateException.class,
+                   () -> context.withSurrounding("scope", ignored -> {
+                      throw new IllegalStateException();
+                   }));
+
+      assertTrue(context.getSurrounding().isEmpty());
    }
 }
