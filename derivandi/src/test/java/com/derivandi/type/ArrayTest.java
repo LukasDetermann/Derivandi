@@ -16,16 +16,20 @@ class ArrayTest
       processorTest().process(context ->
                               {
                                  JavaClass string = context.getClass("java.lang.String").orElseThrow();
-                                 JavaArray stringArray1 = string.asArray();
-                                 JavaArray stringArray2 = string.asArray();
+                                 JavaClass object = context.getClass("java.lang.Object").orElseThrow();
+                                 JavaArray stringArray = string.asArray();
+                                 JavaArray objectArray = object.asArray();
 
-                                 assertTrue(stringArray1.isSubtypeOf(stringArray2));
+                                 assertTrue(stringArray.isSubtypeOf(objectArray));
+                                 assertFalse(objectArray.isSubtypeOf(stringArray));
 
                                  JavaInterface collection = context.getInterface("java.util.Collection").orElseThrow();
                                  JavaArray collectionArray = collection.asArray();
                                  JavaInterface iterable = context.getInterface("java.lang.Iterable").orElseThrow();
                                  JavaArray iterableArray = iterable.asArray();
                                  assertFalse(collectionArray.isSubtypeOf(iterableArray));
+                                 assertTrue(collectionArray.erasure().isSubtypeOf(iterableArray.erasure()));
+                                 assertFalse(iterableArray.erasure().isSubtypeOf(collectionArray.erasure()));
                               })
                      .run();
    }

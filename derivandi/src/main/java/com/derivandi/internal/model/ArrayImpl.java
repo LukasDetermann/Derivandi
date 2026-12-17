@@ -23,7 +23,7 @@ public final class ArrayImpl extends TypeImpl<ArrayType> implements JavaArray
    @Override
    public boolean isSubtypeOf(JavaType type)
    {
-      return adapt(getApi()).toTypes().isSubtype(adapt(type).toTypeMirror(), getMirror());
+      return adapt(getApi()).toTypes().isSubtype(getMirror(), adapt(type).toTypeMirror());
    }
 
    @Override
