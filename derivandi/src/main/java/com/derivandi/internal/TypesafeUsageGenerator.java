@@ -33,9 +33,9 @@ public class TypesafeUsageGenerator
 {
    private static final String GENERATE_TYPESAFE_USAGE_NAME = "com.derivandi.api.generate.GenerateTypesafeUsage";
 
-   private static final PackageRenderable DERIVANDI_PACKAGE = packageInfo().name("com.derivandi.api");
+   private static final PackageRenderable MODEL_PACKAGE = packageInfo().name("com.derivandi.api.model");
    private static final PackageRenderable JAVA_LANG_PACKAGE = packageInfo().name("java.lang");
-   private static final InterfaceRenderable ANNOTATION_USAGE = interface_().package_(DERIVANDI_PACKAGE).name("D.AnnotationUsage");
+   private static final InterfaceRenderable ANNOTATION_USAGE = interface_().package_(MODEL_PACKAGE).name("JavaAnnotationUsage");
    private static final AnnotationUsageRenderable OVERRIDE_USAGE = annotationUsage().type(annotation().package_(JAVA_LANG_PACKAGE)
                                                                                                       .name("Override"));
    private static final ClassRenderable STRING = class_().package_(JAVA_LANG_PACKAGE).name("String");
@@ -81,6 +81,9 @@ public class TypesafeUsageGenerator
       return class_().package_(annotation.getPackage())
                      .import_(JavaDsl.import_("java.util.Objects"))
                      .import_(JavaDsl.import_("com.derivandi.api.dsl.RenderingContext"))
+                     .import_(JavaDsl.import_("com.derivandi.api.model.JavaAnnotationValue"))
+                     .import_(JavaDsl.import_("com.derivandi.api.model.JavaMethod"))
+                     .import_(JavaDsl.import_("com.derivandi.api.model.JavaNestedAnnotationValue"))
                      .annotate(JavaDsl.generated(TypesafeUsageGenerator.class.getName()))
                      .public_().name(annotation.getName() + "TypesafeUsage")
                      .implements_(ANNOTATION_USAGE)
@@ -111,7 +114,7 @@ public class TypesafeUsageGenerator
                                      .static_()
                                      .resultType(class_().package_(JAVA_LANG_PACKAGE).name("Class").genericUsage("?"))
                                      .name("resolveEnumName")
-                                     .parameter(parameter(interface_().package_(DERIVANDI_PACKAGE).name("D.EnumConstant"), "enumConstant"))
+                                     .parameter(parameter(interface_().package_(MODEL_PACKAGE).name("JavaEnumConstant"), "enumConstant"))
                                      .body("""
                                            try {
                                               return Class.forName(enumConstant.getSurrounding().getBinaryName());
@@ -122,15 +125,15 @@ public class TypesafeUsageGenerator
                                            """))
                      .method(method().annotate(OVERRIDE_USAGE)
                                      .public_()
-                                     .resultType(interface_().package_("java.util").name("Map").genericUsage("D.Method", "D.AnnotationValue"))
+                                     .resultType(interface_().package_("java.util").name("Map").genericUsage("JavaMethod", "JavaAnnotationValue"))
                                      .name("getValues")
                                      .body("return %s.getValues();".formatted(fieldName)))
                      .method(method().annotate(OVERRIDE_USAGE)
-                                     .public_().resultType(interface_().package_(DERIVANDI_PACKAGE).name("D.Annotation")).name("getAnnotation")
+                                     .public_().resultType(interface_().package_(MODEL_PACKAGE).name("JavaAnnotation")).name("getAnnotation")
                                      .body("return %s.getAnnotation();".formatted(fieldName)))
                      .method(method().annotate(OVERRIDE_USAGE)
                                      .public_()
-                                     .resultType(interface_().package_(DERIVANDI_PACKAGE).name("Origin"))
+                                     .resultType(interface_().package_(MODEL_PACKAGE).name("JavaOrigin"))
                                      .name("getOrigin")
                                      .body("return %s.getOrigin();".formatted(fieldName)))
                      .method(method().annotate(OVERRIDE_USAGE)
@@ -155,7 +158,7 @@ public class TypesafeUsageGenerator
       VariableTypeRenderable accessorType = createAccessorType(method.getResultType());
       if (method.getResultType() instanceof JavaArray array)
       {
-         String start = "return (List) ((D.AnnotationValue.Values<?>) %s.getValue(\"%s\").orElseThrow()).getValue().stream()".formatted(fieldName, method.getName());
+         String start = "return (List) ((JavaAnnotationValue.Values<?>) %s.getValue(\"%s\").orElseThrow()).getValue().stream()".formatted(fieldName, method.getName());
          return method().public_().resultType(accessorType)
                         .name(method.getName())
                         .body(start + listType(array.getComponentType()) + ".toList();");
@@ -165,7 +168,7 @@ public class TypesafeUsageGenerator
          return method().public_().resultType(accessorType)
                         .name(method.getName())
                         .body("""
-                              D.EnumConstant enumConstant = (D.EnumConstant) %s.getValue("%s").orElseThrow().getValue();
+                              JavaEnumConstant enumConstant = (JavaEnumConstant) %s.getValue("%s").orElseThrow().getValue();
                               return Enum.valueOf((Class<%s>) resolveEnumName(enumConstant), enumConstant.getName());
                               """.formatted(fieldName, method.getName(), enumConstant.getSurrounding().getName()));
       }
@@ -180,19 +183,19 @@ public class TypesafeUsageGenerator
       return switch (type)
       {
          //@formatter:off
-         case JavaClass aClass when "java.lang.String".equals(aClass.getQualifiedName()) -> ".map(D.NestedAnnotationValue.StringValue.class::cast).map(D.NestedAnnotationValue.StringValue::getValue)";
-         case JavaClass aClass when "java.lang.Class".equals(aClass.getQualifiedName()) -> ".map(D.NestedAnnotationValue.TypeValue.class::cast).map(D.NestedAnnotationValue.TypeValue::getValue)";
-         case JavaPrimitiveBoolean aBoolean -> ".map(D.NestedAnnotationValue.BooleanValue.class::cast).map(D.NestedAnnotationValue.BooleanValue::getValue)";
-         case JavaPrimitiveByte aByte -> ".map(D.NestedAnnotationValue.ByteValue.class::cast).map(D.NestedAnnotationValue.ByteValue::getValue)";
-         case JavaPrimitiveShort aShort -> ".map(D.NestedAnnotationValue.ShortValue.class::cast).map(D.NestedAnnotationValue.ShortValue::getValue)";
-         case JavaPrimitiveInt anInt -> ".map(D.NestedAnnotationValue.IntegerValue.class::cast).map(D.NestedAnnotationValue.IntegerValue::getValue)";
-         case JavaPrimitiveLong aLong -> ".map(D.NestedAnnotationValue.LongValue.class::cast).map(D.NestedAnnotationValue.LongValue::getValue)";
-         case JavaPrimitiveChar aChar -> ".map(D.NestedAnnotationValue.CharacterValue.class::cast).map(D.NestedAnnotationValue.CharacterValue::getValue)";
-         case JavaPrimitiveFloat aFloat -> ".map(D.NestedAnnotationValue.FloatValue.class::cast).map(D.NestedAnnotationValue.FloatValue::getValue)";
-         case JavaPrimitiveDouble aDouble -> ".map(D.NestedAnnotationValue.DoubleValue.class::cast).map(D.NestedAnnotationValue.DoubleValue::getValue)";
-         case JavaEnum anEnum ->".map(D.NestedAnnotationValue.EnumValue.class::cast).map(D.NestedAnnotationValue.EnumValue::getValue).map(enumConstant -> Enum.valueOf((Class<%s>) resolveEnumName(enumConstant), enumConstant.getName()))".formatted(anEnum.getName());
-         case JavaAnnotation annotation ->".map(D.NestedAnnotationValue.AnnotationUsageValue.class::cast).map(D.NestedAnnotationValue.AnnotationUsageValue::getValue)";
-         case JavaArray array ->".map(o -> (D.AnnotationValue.Values<?>) o).flatMap(values -> values.getValue().stream())" + listType(array.getComponentType());
+         case JavaClass aClass when "java.lang.String".equals(aClass.getQualifiedName()) -> ".map(JavaNestedAnnotationValue.StringValue.class::cast).map(JavaNestedAnnotationValue.StringValue::getValue)";
+         case JavaClass aClass when "java.lang.Class".equals(aClass.getQualifiedName()) -> ".map(JavaNestedAnnotationValue.TypeValue.class::cast).map(JavaNestedAnnotationValue.TypeValue::getValue)";
+         case JavaPrimitiveBoolean aBoolean -> ".map(JavaNestedAnnotationValue.BooleanValue.class::cast).map(JavaNestedAnnotationValue.BooleanValue::getValue)";
+         case JavaPrimitiveByte aByte -> ".map(JavaNestedAnnotationValue.ByteValue.class::cast).map(JavaNestedAnnotationValue.ByteValue::getValue)";
+         case JavaPrimitiveShort aShort -> ".map(JavaNestedAnnotationValue.ShortValue.class::cast).map(JavaNestedAnnotationValue.ShortValue::getValue)";
+         case JavaPrimitiveInt anInt -> ".map(JavaNestedAnnotationValue.IntegerValue.class::cast).map(JavaNestedAnnotationValue.IntegerValue::getValue)";
+         case JavaPrimitiveLong aLong -> ".map(JavaNestedAnnotationValue.LongValue.class::cast).map(JavaNestedAnnotationValue.LongValue::getValue)";
+         case JavaPrimitiveChar aChar -> ".map(JavaNestedAnnotationValue.CharacterValue.class::cast).map(JavaNestedAnnotationValue.CharacterValue::getValue)";
+         case JavaPrimitiveFloat aFloat -> ".map(JavaNestedAnnotationValue.FloatValue.class::cast).map(JavaNestedAnnotationValue.FloatValue::getValue)";
+         case JavaPrimitiveDouble aDouble -> ".map(JavaNestedAnnotationValue.DoubleValue.class::cast).map(JavaNestedAnnotationValue.DoubleValue::getValue)";
+         case JavaEnum anEnum ->".map(JavaNestedAnnotationValue.EnumValue.class::cast).map(JavaNestedAnnotationValue.EnumValue::getValue).map(enumConstant -> Enum.valueOf((Class<%s>) resolveEnumName(enumConstant), enumConstant.getName()))".formatted(anEnum.getName());
+         case JavaAnnotation annotation ->".map(JavaNestedAnnotationValue.AnnotationUsageValue.class::cast).map(JavaNestedAnnotationValue.AnnotationUsageValue::getValue)";
+         case JavaArray array ->".map(o -> (JavaAnnotationValue.Values<?>) o).flatMap(values -> values.getValue().stream())" + listType(array.getComponentType());
          default -> throw new IllegalStateException();
          //@formatter:on
       };
@@ -204,7 +207,7 @@ public class TypesafeUsageGenerator
       {
          //@formatter:off
          case JavaClass aClass when "java.lang.String".equals(aClass.getQualifiedName()) -> class_().package_(JAVA_LANG_PACKAGE).name("String");
-         case JavaClass aClass when "java.lang.Class".equals(aClass.getQualifiedName()) -> interface_().package_(DERIVANDI_PACKAGE).name("D.AnnotationValue.TypeValue");
+         case JavaClass aClass when "java.lang.Class".equals(aClass.getQualifiedName()) -> interface_().package_(MODEL_PACKAGE).name("JavaType");
          case JavaPrimitiveBoolean aBoolean -> class_().noPackage().name("boolean");
          case JavaPrimitiveByte aByte -> class_().noPackage().name("byte");
          case JavaPrimitiveShort aShort -> class_().noPackage().name("short");
@@ -214,10 +217,26 @@ public class TypesafeUsageGenerator
          case JavaPrimitiveFloat aFloat -> class_().noPackage().name("float");
          case JavaPrimitiveDouble aDouble -> class_().noPackage().name("double");
          case JavaEnum anEnum -> anEnum;
-         case JavaAnnotation annotation -> annotation;
-         case JavaArray array -> interface_().package_("java.util").name("List").genericUsage(createAccessorType(array.getComponentType()));
+         case JavaAnnotation annotation -> ANNOTATION_USAGE;
+         case JavaArray array -> interface_().package_("java.util").name("List").genericUsage(createArrayAccessorType(array.getComponentType()));
          default -> throw new IllegalStateException();
          //@formatter:on
+      };
+   }
+
+   private static VariableTypeRenderable createArrayAccessorType(JavaType componentType)
+   {
+      return switch (componentType)
+      {
+         case JavaPrimitiveBoolean aBoolean -> class_().package_(JAVA_LANG_PACKAGE).name("Boolean");
+         case JavaPrimitiveByte aByte -> class_().package_(JAVA_LANG_PACKAGE).name("Byte");
+         case JavaPrimitiveShort aShort -> class_().package_(JAVA_LANG_PACKAGE).name("Short");
+         case JavaPrimitiveInt anInt -> class_().package_(JAVA_LANG_PACKAGE).name("Integer");
+         case JavaPrimitiveLong aLong -> class_().package_(JAVA_LANG_PACKAGE).name("Long");
+         case JavaPrimitiveChar aChar -> class_().package_(JAVA_LANG_PACKAGE).name("Character");
+         case JavaPrimitiveFloat aFloat -> class_().package_(JAVA_LANG_PACKAGE).name("Float");
+         case JavaPrimitiveDouble aDouble -> class_().package_(JAVA_LANG_PACKAGE).name("Double");
+         default -> createAccessorType(componentType);
       };
    }
 
@@ -234,23 +253,23 @@ public class TypesafeUsageGenerator
    private static DeclaredRenderable createValueAccessorType(JavaType returnType)
    {
       InterfaceGenericStep genericStep =
-            interface_().package_(DERIVANDI_PACKAGE)
+            interface_().package_(MODEL_PACKAGE)
                         .name(switch (returnType)
                               {
                                  case JavaClass aClass when "java.lang.String".equals(aClass.getQualifiedName()) ->
-                                       "D.AnnotationValue.StringValue";
-                                 case JavaClass aClass when "java.lang.Class".equals(aClass.getQualifiedName()) -> "D.AnnotationValue.TypeValue";
-                                 case JavaPrimitiveBoolean aBoolean -> "D.AnnotationValue.BooleanValue";
-                                 case JavaPrimitiveByte aByte -> "D.AnnotationValue.ByteValue";
-                                 case JavaPrimitiveShort aShort -> "D.AnnotationValue.ShortValue";
-                                 case JavaPrimitiveInt anInt -> "D.AnnotationValue.IntegerValue";
-                                 case JavaPrimitiveLong aLong -> "D.AnnotationValue.LongValue";
-                                 case JavaPrimitiveChar aChar -> "D.AnnotationValue.CharacterValue";
-                                 case JavaPrimitiveFloat aFloat -> "D.AnnotationValue.FloatValue";
-                                 case JavaPrimitiveDouble aDouble -> "D.AnnotationValue.DoubleValue";
-                                 case JavaEnum anEnum -> "D.AnnotationValue.EnumValue";
-                                 case JavaAnnotation annotation -> "D.AnnotationValue.AnnotationUsageValue";
-                                 case JavaArray array -> "D.AnnotationValue.Values";
+                                       "JavaAnnotationValue.StringValue";
+                                 case JavaClass aClass when "java.lang.Class".equals(aClass.getQualifiedName()) -> "JavaAnnotationValue.TypeValue";
+                                 case JavaPrimitiveBoolean aBoolean -> "JavaAnnotationValue.BooleanValue";
+                                 case JavaPrimitiveByte aByte -> "JavaAnnotationValue.ByteValue";
+                                 case JavaPrimitiveShort aShort -> "JavaAnnotationValue.ShortValue";
+                                 case JavaPrimitiveInt anInt -> "JavaAnnotationValue.IntegerValue";
+                                 case JavaPrimitiveLong aLong -> "JavaAnnotationValue.LongValue";
+                                 case JavaPrimitiveChar aChar -> "JavaAnnotationValue.CharacterValue";
+                                 case JavaPrimitiveFloat aFloat -> "JavaAnnotationValue.FloatValue";
+                                 case JavaPrimitiveDouble aDouble -> "JavaAnnotationValue.DoubleValue";
+                                 case JavaEnum anEnum -> "JavaAnnotationValue.EnumValue";
+                                 case JavaAnnotation annotation -> "JavaAnnotationValue.AnnotationUsageValue";
+                                 case JavaArray array -> "JavaAnnotationValue.Values";
                                  default -> throw new IllegalStateException();
                               });
       if (!(returnType instanceof JavaArray array))

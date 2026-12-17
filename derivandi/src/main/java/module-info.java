@@ -6,6 +6,7 @@ module com.derivandi {
    requires static org.jetbrains.annotations;
 
    exports com.derivandi.api.model;
+   exports com.derivandi.api.generate;
    exports com.derivandi.api.adapter;
    exports com.derivandi.api.processor;
    exports com.derivandi.api.test;
