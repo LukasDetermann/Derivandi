@@ -14,6 +14,25 @@ import static org.junit.jupiter.api.Assertions.*;
 class ClassTest
 {
    @Test
+   void directSupertypesRespectGenericUsage()
+   {
+      processorTest().withCodeToCompile("GenericSupertypesExample.java", """
+                                                                            interface Marker<T> {}
+                                                                            class Parent<T> {}
+                                                                            class Child<T> extends Parent<T> implements Marker<T> {}
+                                                                            """)
+                     .process(context ->
+                              {
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaClass child = context.getClass("Child").orElseThrow().withGenerics(string);
+
+                                 assertEquals(List.of(string), child.getSuperClass().orElseThrow().getGenericUsages());
+                                 assertEquals(List.of(string), child.getDirectInterfaces().getFirst().getGenericUsages());
+                              })
+                     .run();
+   }
+
+   @Test
    void withGenerics()
    {
       processorTest().withCodeToCompile("InterpolateGenericsExample.java", """

@@ -9,7 +9,6 @@ import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;
-import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import java.util.List;
 import java.util.Optional;
@@ -42,12 +41,10 @@ public class ClassImpl
    @Override
    public Optional<JavaClass> getSuperClass()
    {
-      TypeMirror superclass = getElement().getSuperclass();
-      if (TypeKind.NONE.equals(superclass.getKind()))
-      {
-         return Optional.empty();
-      }
-      return Optional.of((JavaClass) adapt(getApi(), ((DeclaredType) superclass)));
+      return getDirectSuperTypes().stream()
+                                  .filter(JavaClass.class::isInstance)
+                                  .map(JavaClass.class::cast)
+                                  .findFirst();
    }
 
    @Override

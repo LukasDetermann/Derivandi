@@ -170,11 +170,10 @@ public class DeclaredImpl extends TypeImpl<DeclaredType>
 
    public List<JavaInterface> getDirectInterfaces()
    {
-      return getElement().getInterfaces()
-                         .stream()
-                         .map(typeMirror -> adapt(getApi(), ((DeclaredType) typeMirror)))
-                         .map(JavaInterface.class::cast)
-                         .toList();
+      return getDirectSuperTypes().stream()
+                                  .filter(JavaInterface.class::isInstance)
+                                  .map(JavaInterface.class::cast)
+                                  .toList();
    }
 
    public List<JavaInterface> getInterfaces()
