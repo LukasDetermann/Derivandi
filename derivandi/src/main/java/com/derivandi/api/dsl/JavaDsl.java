@@ -393,6 +393,10 @@ public interface JavaDsl
       {
          return type.getName();
       }
+      if (type.isLocalClass() || type.isAnonymousClass())
+      {
+         throw new IllegalArgumentException("Local and anonymous classes have no source name that can be rendered");
+      }
       String canonicalName = type.getCanonicalName();
       if (canonicalName != null)
       {

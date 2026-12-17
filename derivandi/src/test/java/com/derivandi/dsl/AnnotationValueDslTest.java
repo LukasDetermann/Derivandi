@@ -169,6 +169,24 @@ class AnnotationValueDslTest
    }
 
    @Test
+   void anonymousClassRejected()
+   {
+      Object anonymous = new Object() {};
+
+      assertThrows(IllegalArgumentException.class,
+                   () -> JavaDsl.annotationValue(anonymous.getClass()).render(createRenderingContext()));
+   }
+
+   @Test
+   void localClassRejected()
+   {
+      class LocalClass {}
+
+      assertThrows(IllegalArgumentException.class,
+                   () -> JavaDsl.annotationValue(LocalClass.class).render(createRenderingContext()));
+   }
+
+   @Test
    void classNull()
    {
       assertThrows(NullPointerException.class, () -> JavaDsl.annotationValue(((Class<?>) null)).render(createRenderingContext()));
