@@ -33,12 +33,12 @@ public abstract class VariableImpl
 
    public boolean isSubtypeOf(JavaType type)
    {
-      return adapt(getApi()).toTypes().isSubtype(adapt((JavaDeclared) type).toDeclaredType(), getMirror());
+      return adapt(getApi()).toTypes().isSubtype(getMirror(), adapt(type).toTypeMirror());
    }
 
    public boolean isAssignableFrom(JavaType type)
    {
-      return adapt(getApi()).toTypes().isAssignable(adapt((JavaDeclared) type).toDeclaredType(), getMirror());
+      return adapt(getApi()).toTypes().isAssignable(getMirror(), adapt(type).toTypeMirror());
    }
 
    public boolean isDeprecated()

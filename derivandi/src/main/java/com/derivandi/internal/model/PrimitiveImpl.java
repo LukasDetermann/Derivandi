@@ -86,7 +86,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
 
    public boolean isSubtypeOf(JavaType type)
    {
-      return adapt(getApi()).toTypes().isSubtype(adapt(type).toTypeMirror(), getMirror());
+      return adapt(getApi()).toTypes().isSubtype(getMirror(), adapt(type).toTypeMirror());
    }
 
    public boolean isAssignableFrom(JavaType type)
