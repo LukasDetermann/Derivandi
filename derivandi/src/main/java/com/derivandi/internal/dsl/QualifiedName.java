@@ -7,7 +7,7 @@ public record QualifiedName(@Nullable String packageName,
 {
    String qualifiedName()
    {
-      return packageName + '.' + typeName;
+      return packageName == null ? typeName : packageName + '.' + typeName;
    }
 
    String importableName()
