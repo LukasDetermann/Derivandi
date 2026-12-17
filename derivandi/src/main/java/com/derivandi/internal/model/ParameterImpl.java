@@ -62,7 +62,8 @@ public class ParameterImpl extends VariableImpl implements JavaParameter
    public int hashCode()
    {
       return Objects.hash(getName(),
-                          getSurrounding());
+                          getType(),
+                          getModifiers());
    }
 
    @Override
