@@ -12,6 +12,19 @@ public non-sealed interface JavaInterface
               JavaErasable,
               InterfaceRenderable
 {
+   /**
+    * Compares this interface type with another interface by qualified name. Generic arguments and other declaration
+    * metadata are not compared. Use {@link #isSameType(JavaType)} for compiler-level type comparison.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this interface's qualified name.
+    */
+   @Override
+   int hashCode();
+
    boolean isFunctional();
 
    List<JavaDeclared> getPermittedSubTypes();

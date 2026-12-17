@@ -15,6 +15,19 @@ public non-sealed interface JavaClass
               ClassRenderable
 {
    /**
+    * Compares this class type with another class by qualified name. Generic arguments and other declaration
+    * metadata are not compared. Use {@link #isSameType(JavaType)} for compiler-level type comparison.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this class's qualified name.
+    */
+   @Override
+   int hashCode();
+
+   /**
     * returns the super class of this class. calling {@code getSuperClass())} on {@link Integer} will return {@link Number}.
     */
    Optional<JavaClass> getSuperClass();

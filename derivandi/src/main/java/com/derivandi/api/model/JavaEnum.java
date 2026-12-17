@@ -10,6 +10,19 @@ public non-sealed interface JavaEnum
               JavaStaticModifiable,
               EnumRenderable
 {
+   /**
+    * Compares this enum type with another enum by qualified name. Other declaration metadata is not compared.
+    * Use {@link #isSameType(JavaType)} for compiler-level type comparison.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this enum's qualified name.
+    */
+   @Override
+   int hashCode();
+
    List<JavaConstructor> getConstructors();
 
    List<JavaEnumConstant> getEnumConstants();

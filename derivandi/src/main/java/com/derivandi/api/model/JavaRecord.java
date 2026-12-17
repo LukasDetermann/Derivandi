@@ -13,6 +13,18 @@ public non-sealed interface JavaRecord
               JavaErasable,
               RecordRenderable
 {
+   /**
+    * Compares this record type with another record by qualified name. Generic arguments and other declaration
+    * metadata are not compared. Use {@link #isSameType(JavaType)} for compiler-level type comparison.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this record's qualified name.
+    */
+   @Override
+   int hashCode();
    default Optional<JavaRecordComponent> getRecordComponent(String simpleName)
    {
       return getRecordComponents().stream()

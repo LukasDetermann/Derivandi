@@ -15,6 +15,19 @@ public non-sealed interface JavaGeneric
               JavaErasable,
               GenericRenderable
 {
+   /**
+    * Compares this generic type with another generic type by name and bounds. The enclosing declaration is not
+    * compared. Use {@link #isSameType(JavaType)} for compiler-level type comparison.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this generic type's name and bounds.
+    */
+   @Override
+   int hashCode();
+
    JavaType getBound();
 
    /**

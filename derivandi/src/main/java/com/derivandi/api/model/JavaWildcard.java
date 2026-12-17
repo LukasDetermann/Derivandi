@@ -17,6 +17,19 @@ public non-sealed interface JavaWildcard
               JavaErasable
 {
    /**
+    * Compares this wildcard type with another wildcard by comparing their extends and super bounds.
+    * Use {@link #isSameType(JavaType)} for compiler-level type comparison.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this wildcard's extends and super bounds.
+    */
+   @Override
+   int hashCode();
+
+   /**
     * {@snippet :
     *  List<? extends Number>//@highlight substring="? extends Number"* }
     */

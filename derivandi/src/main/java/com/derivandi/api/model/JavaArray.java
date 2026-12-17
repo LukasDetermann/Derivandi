@@ -10,6 +10,19 @@ public non-sealed interface JavaArray
               ArrayRenderable
 {
    /**
+    * Compares this array type with another array by comparing their component types.
+    * Use {@link #isSameType(JavaType)} for compiler-level type comparison.
+    */
+   @Override
+   boolean equals(Object other);
+
+   /**
+    * Returns a hash code based on this array's component type.
+    */
+   @Override
+   int hashCode();
+
+   /**
     * returns true if this can be cast to that.
     * This can be useful if you want to check if a type implements for example a
     * {@link java.util.Collection} {@snippet class = "com.derivandi.javadoc.GenericUsageTest" region = "GenericUsage.isSubtypeOf"}
