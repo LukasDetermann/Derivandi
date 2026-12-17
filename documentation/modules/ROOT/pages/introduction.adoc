@@ -23,10 +23,15 @@ It is possible to query the code model from modules down to method parameters.
 
 [%linenums,java]
 ----
-D.Class string = context.getClass("java.lang.String").orElseThrow();
-for (D.Property property : string.getProperties()) {
-   D.Method getter = property.getGetter();
-   for (D.Parameter parameter : getter.getParameters()) {
+import com.derivandi.api.model.JavaBeanProperty;
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.model.JavaMethod;
+import com.derivandi.api.model.JavaParameter;
+
+JavaClass string = context.getClass("java.lang.String").orElseThrow();
+for (JavaBeanProperty property : string.getProperties()) {
+   JavaMethod getter = property.getGetter();
+   for (JavaParameter parameter : getter.getParameters()) {
       System.out.println(parameter.isFinal());
    }
 }
@@ -34,13 +39,14 @@ for (D.Property property : string.getProperties()) {
 
 ==== JavaDsl
 
-The JavaDsl makes it easy to generate source files.
-The Code Model can be used with the JavaDsl.
-Modules down to method parameters are type-safe.
-Everything has a flexible String overload.
+The Java DSL makes it easy to generate source files and can consume types from the code model.
+Its staged API guides callers through valid construction steps, and builders accept model objects or source strings where supported.
 
 [%linenums,java]
 ----
+import com.derivandi.api.dsl.JavaDsl;
+import com.derivandi.api.dsl.RenderingContext;
+
 JavaDsl.class_().package_("org.example")
              .public_().name("MyClass")
              .field(JavaDsl.field().private_().type("String").name("foo"))
@@ -54,13 +60,12 @@ There are three kinds of files that can be generated.
 class files, resource files, and source files.
 Generated source files will be compiled like any other.
 Generating them should be preferred over generating class files.
-The JavaDsl can be used.
+The Java DSL can be passed directly to `SimpleContext.writeAndCompileSourceFile`.
+`SimpleContext` also provides `writeClassFile(String qualifiedName, String content)` and `writeResource(StandardLocation location, String moduleAndPackage, String relativePath, String content)` for other output types.
 
 
 [%linenums,java]
 ----
-context.writeClassFile();
-context.writeResource();
 context.writeAndCompileSourceFile(JavaDsl.class_().package_("org.example")
                                          .public_().name("MyClass")
                                          .constructor(JavaDsl.constructor().surroundingType()));
@@ -74,9 +79,11 @@ It is possible to log with a reference to a specific place in the code.
 
 [%linenums,java]
 ----
+import com.derivandi.api.model.JavaClass;
+
 context.logAndRaiseError("broken");
 
-D.Class string = context.getClass("java.lang.String").orElseThrow();
+JavaClass string = context.getClass("java.lang.String").orElseThrow();
 context.logWarningAt(string, "let me warn you about Strings!");
 
 context.logInfo("i was here");

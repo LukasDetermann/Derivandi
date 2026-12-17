@@ -15,7 +15,7 @@ public abstract class MapProxy<K,V> implements Map<K, V> {
 
    private int counter = 0;
 
-   @De1egate
+   @Delegate
    protected final Map<K, V> delegate = new HashMap<>();
 
    @Override

@@ -2,19 +2,19 @@
 
 = Derivandi
 
-Derivandi can analyse amd generate Source code at compile time.
+Derivandi can analyse and generate source code at compile time.
 It is based on Annotation Processing, also called Annotation Processing Tool (APT).
 
 
 == Key Features
 
-- nulls save
-- One Data Structure instead of two partially overlapping ones
-- Types for Leafs of the abstract syntax tree, like Class, Enum or Method
-- Java Source File DSL for easy generation
-- Java Beans Support
-- Generation of typesafe Annotation Representations
-- Adapters for interoperability with APT
+- Null-safe API with `Optional` for values that may be absent
+- One code model instead of two partially overlapping representations
+- Dedicated types for Java constructs such as classes, enums, and methods
+- Staged Java source DSL for source generation
+- JavaBeans property support
+- Generation of typesafe annotation representations
+- Adapters for interoperability with the Java annotation processing API
 - Reduces Boilerplate needed to work with APT. Processors have ~20% less LOC
 - dependency free
 
@@ -67,32 +67,35 @@ include::examples.adoc[]
 ```java
 package org.example;
 
-import com.derivandi.api.processor.*;
-
+import com.derivandi.api.model.JavaClass;
+import com.derivandi.api.processor.DerivandiProcessor;
+import com.derivandi.api.processor.ProcessorBuilder;
+import com.derivandi.api.processor.ProcessorConfiguration;
+import com.derivandi.api.processor.SimpleContext;
 
 public final class MyProcessor extends DerivandiProcessor {
 
    @Override
 	public ProcessorConfiguration buildProcessor(ProcessorBuilder builder) {
-		return builder.process(BuildableProcessor::process);
+		return builder.process(MyProcessor::process);
 	}
 
 	private static void process(SimpleContext context) {
 
-		for (D.Class annotated : context.getClassesAnnotatedWith(/** todo */)) {
-         //do stuff
+		for (JavaClass annotated : context.getClassesAnnotatedWith(Deprecated.class.getName())) {
+	         context.logInfo("Found @Deprecated type: " + annotated.getQualifiedName());
 		}
 	}
 }
 ```
 === Register the Processor
 
-Processors can be used on the classpath or modulepath.
-To make then discoverable they need to be registered for each path type.
+Processors can be used on the classpath or module path.
+To make them discoverable, register them for the path type you use.
 
 ==== Without Java Modules
-Create a File at `src/main/resources/META-INF/services/` called `javax.annotation.processing.Processor`.
-And add all qualified names of your processors with one per line. In this case `org.example.MyProcessor`.
+Create `src/main/resources/META-INF/services/javax.annotation.processing.Processor`.
+Add the qualified name of each processor on its own line; for this example, add `org.example.MyProcessor`.
 
 ==== With Java Modules
 
