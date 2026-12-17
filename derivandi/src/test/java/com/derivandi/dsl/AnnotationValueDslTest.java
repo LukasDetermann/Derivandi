@@ -138,7 +138,7 @@ class AnnotationValueDslTest
    @Test
    void c_typePrimitive()
    {
-      assertEquals("boolean.class", JavaDsl.annotationValue(TestFactory.create(Javaboolean.class, "renderType", "boolean")).render(createRenderingContext()));
+      assertEquals("boolean.class", JavaDsl.annotationValue(TestFactory.create(JavaPrimitiveBoolean.class, "renderType", "boolean")).render(createRenderingContext()));
    }
 
    @Test

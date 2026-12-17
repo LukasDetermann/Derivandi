@@ -37,50 +37,50 @@ public class ApConstantsImpl
    }
 
    @Override
-   public Javaboolean getPrimitiveBoolean()
+   public JavaPrimitiveBoolean getPrimitiveBoolean()
    {
-      return (Javaboolean) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(BOOLEAN));
+      return (JavaPrimitiveBoolean) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(BOOLEAN));
    }
 
    @Override
-   public Javabyte getPrimitiveByte()
+   public JavaPrimitiveByte getPrimitiveByte()
    {
-      return (Javabyte) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(BYTE));
+      return (JavaPrimitiveByte) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(BYTE));
    }
 
    @Override
-   public Javashort getPrimitiveShort()
+   public JavaPrimitiveShort getPrimitiveShort()
    {
-      return (Javashort) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(SHORT));
+      return (JavaPrimitiveShort) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(SHORT));
    }
 
    @Override
-   public Javaint getPrimitiveInt()
+   public JavaPrimitiveInt getPrimitiveInt()
    {
-      return (Javaint) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(INT));
+      return (JavaPrimitiveInt) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(INT));
    }
 
    @Override
-   public Javalong getPrimitiveLong()
+   public JavaPrimitiveLong getPrimitiveLong()
    {
-      return (Javalong) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(LONG));
+      return (JavaPrimitiveLong) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(LONG));
    }
 
    @Override
-   public Javachar getPrimitiveChar()
+   public JavaPrimitiveChar getPrimitiveChar()
    {
-      return (Javachar) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(CHAR));
+      return (JavaPrimitiveChar) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(CHAR));
    }
 
    @Override
-   public Javafloat getPrimitiveFloat()
+   public JavaPrimitiveFloat getPrimitiveFloat()
    {
-      return (Javafloat) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(FLOAT));
+      return (JavaPrimitiveFloat) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(FLOAT));
    }
 
    @Override
-   public Javadouble getPrimitiveDouble()
+   public JavaPrimitiveDouble getPrimitiveDouble()
    {
-      return (Javadouble) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(DOUBLE));
+      return (JavaPrimitiveDouble) Adapters.adapt(context, adapt(context).toTypes().getPrimitiveType(DOUBLE));
    }
 }

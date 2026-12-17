@@ -185,7 +185,7 @@ public class PropertyFactory
       if (!(returnType instanceof JavaVoid))
       {
          boolean hasGetPrefix = name.startsWith(GET_PREFIX) && name.length() > 3;
-         boolean hasIsPrefix = (returnType instanceof Javaboolean ||
+         boolean hasIsPrefix = (returnType instanceof JavaPrimitiveBoolean ||
                                 returnType instanceof JavaDeclared declared &&
                                 "java.lang.Boolean".equals(declared.getQualifiedName())) &&
                                name.startsWith(IS_PREFIX) &&

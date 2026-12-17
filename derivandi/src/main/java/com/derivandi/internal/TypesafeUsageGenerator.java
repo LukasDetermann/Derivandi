@@ -182,14 +182,14 @@ public class TypesafeUsageGenerator
          //@formatter:off
          case JavaClass aClass when "java.lang.String".equals(aClass.getQualifiedName()) -> ".map(D.NestedAnnotationValue.StringValue.class::cast).map(D.NestedAnnotationValue.StringValue::getValue)";
          case JavaClass aClass when "java.lang.Class".equals(aClass.getQualifiedName()) -> ".map(D.NestedAnnotationValue.TypeValue.class::cast).map(D.NestedAnnotationValue.TypeValue::getValue)";
-         case Javaboolean aBoolean -> ".map(D.NestedAnnotationValue.BooleanValue.class::cast).map(D.NestedAnnotationValue.BooleanValue::getValue)";
-         case Javabyte aByte -> ".map(D.NestedAnnotationValue.ByteValue.class::cast).map(D.NestedAnnotationValue.ByteValue::getValue)";
-         case Javashort aShort -> ".map(D.NestedAnnotationValue.ShortValue.class::cast).map(D.NestedAnnotationValue.ShortValue::getValue)";
-         case Javaint anInt -> ".map(D.NestedAnnotationValue.IntegerValue.class::cast).map(D.NestedAnnotationValue.IntegerValue::getValue)";
-         case Javalong aLong -> ".map(D.NestedAnnotationValue.LongValue.class::cast).map(D.NestedAnnotationValue.LongValue::getValue)";
-         case Javachar aChar -> ".map(D.NestedAnnotationValue.CharacterValue.class::cast).map(D.NestedAnnotationValue.CharacterValue::getValue)";
-         case Javafloat aFloat -> ".map(D.NestedAnnotationValue.FloatValue.class::cast).map(D.NestedAnnotationValue.FloatValue::getValue)";
-         case Javadouble aDouble -> ".map(D.NestedAnnotationValue.DoubleValue.class::cast).map(D.NestedAnnotationValue.DoubleValue::getValue)";
+         case JavaPrimitiveBoolean aBoolean -> ".map(D.NestedAnnotationValue.BooleanValue.class::cast).map(D.NestedAnnotationValue.BooleanValue::getValue)";
+         case JavaPrimitiveByte aByte -> ".map(D.NestedAnnotationValue.ByteValue.class::cast).map(D.NestedAnnotationValue.ByteValue::getValue)";
+         case JavaPrimitiveShort aShort -> ".map(D.NestedAnnotationValue.ShortValue.class::cast).map(D.NestedAnnotationValue.ShortValue::getValue)";
+         case JavaPrimitiveInt anInt -> ".map(D.NestedAnnotationValue.IntegerValue.class::cast).map(D.NestedAnnotationValue.IntegerValue::getValue)";
+         case JavaPrimitiveLong aLong -> ".map(D.NestedAnnotationValue.LongValue.class::cast).map(D.NestedAnnotationValue.LongValue::getValue)";
+         case JavaPrimitiveChar aChar -> ".map(D.NestedAnnotationValue.CharacterValue.class::cast).map(D.NestedAnnotationValue.CharacterValue::getValue)";
+         case JavaPrimitiveFloat aFloat -> ".map(D.NestedAnnotationValue.FloatValue.class::cast).map(D.NestedAnnotationValue.FloatValue::getValue)";
+         case JavaPrimitiveDouble aDouble -> ".map(D.NestedAnnotationValue.DoubleValue.class::cast).map(D.NestedAnnotationValue.DoubleValue::getValue)";
          case JavaEnum anEnum ->".map(D.NestedAnnotationValue.EnumValue.class::cast).map(D.NestedAnnotationValue.EnumValue::getValue).map(enumConstant -> Enum.valueOf((Class<%s>) resolveEnumName(enumConstant), enumConstant.getName()))".formatted(anEnum.getName());
          case JavaAnnotation annotation ->".map(D.NestedAnnotationValue.AnnotationUsageValue.class::cast).map(D.NestedAnnotationValue.AnnotationUsageValue::getValue)";
          case JavaArray array ->".map(o -> (D.AnnotationValue.Values<?>) o).flatMap(values -> values.getValue().stream())" + listType(array.getComponentType());
@@ -205,14 +205,14 @@ public class TypesafeUsageGenerator
          //@formatter:off
          case JavaClass aClass when "java.lang.String".equals(aClass.getQualifiedName()) -> class_().package_(JAVA_LANG_PACKAGE).name("String");
          case JavaClass aClass when "java.lang.Class".equals(aClass.getQualifiedName()) -> interface_().package_(DERIVANDI_PACKAGE).name("D.AnnotationValue.TypeValue");
-         case Javaboolean aBoolean -> class_().noPackage().name("boolean");
-         case Javabyte aByte -> class_().noPackage().name("byte");
-         case Javashort aShort -> class_().noPackage().name("short");
-         case Javaint anInt -> class_().noPackage().name("int");
-         case Javalong aLong -> class_().noPackage().name("long");
-         case Javachar aChar -> class_().noPackage().name("char");
-         case Javafloat aFloat -> class_().noPackage().name("float");
-         case Javadouble aDouble -> class_().noPackage().name("double");
+         case JavaPrimitiveBoolean aBoolean -> class_().noPackage().name("boolean");
+         case JavaPrimitiveByte aByte -> class_().noPackage().name("byte");
+         case JavaPrimitiveShort aShort -> class_().noPackage().name("short");
+         case JavaPrimitiveInt anInt -> class_().noPackage().name("int");
+         case JavaPrimitiveLong aLong -> class_().noPackage().name("long");
+         case JavaPrimitiveChar aChar -> class_().noPackage().name("char");
+         case JavaPrimitiveFloat aFloat -> class_().noPackage().name("float");
+         case JavaPrimitiveDouble aDouble -> class_().noPackage().name("double");
          case JavaEnum anEnum -> anEnum;
          case JavaAnnotation annotation -> annotation;
          case JavaArray array -> interface_().package_("java.util").name("List").genericUsage(createAccessorType(array.getComponentType()));
@@ -240,14 +240,14 @@ public class TypesafeUsageGenerator
                                  case JavaClass aClass when "java.lang.String".equals(aClass.getQualifiedName()) ->
                                        "D.AnnotationValue.StringValue";
                                  case JavaClass aClass when "java.lang.Class".equals(aClass.getQualifiedName()) -> "D.AnnotationValue.TypeValue";
-                                 case Javaboolean aBoolean -> "D.AnnotationValue.BooleanValue";
-                                 case Javabyte aByte -> "D.AnnotationValue.ByteValue";
-                                 case Javashort aShort -> "D.AnnotationValue.ShortValue";
-                                 case Javaint anInt -> "D.AnnotationValue.IntegerValue";
-                                 case Javalong aLong -> "D.AnnotationValue.LongValue";
-                                 case Javachar aChar -> "D.AnnotationValue.CharacterValue";
-                                 case Javafloat aFloat -> "D.AnnotationValue.FloatValue";
-                                 case Javadouble aDouble -> "D.AnnotationValue.DoubleValue";
+                                 case JavaPrimitiveBoolean aBoolean -> "D.AnnotationValue.BooleanValue";
+                                 case JavaPrimitiveByte aByte -> "D.AnnotationValue.ByteValue";
+                                 case JavaPrimitiveShort aShort -> "D.AnnotationValue.ShortValue";
+                                 case JavaPrimitiveInt anInt -> "D.AnnotationValue.IntegerValue";
+                                 case JavaPrimitiveLong aLong -> "D.AnnotationValue.LongValue";
+                                 case JavaPrimitiveChar aChar -> "D.AnnotationValue.CharacterValue";
+                                 case JavaPrimitiveFloat aFloat -> "D.AnnotationValue.FloatValue";
+                                 case JavaPrimitiveDouble aDouble -> "D.AnnotationValue.DoubleValue";
                                  case JavaEnum anEnum -> "D.AnnotationValue.EnumValue";
                                  case JavaAnnotation annotation -> "D.AnnotationValue.AnnotationUsageValue";
                                  case JavaArray array -> "D.AnnotationValue.Values";

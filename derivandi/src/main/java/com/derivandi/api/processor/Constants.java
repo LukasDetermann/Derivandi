@@ -10,19 +10,19 @@ public interface Constants
 
    JavaVoid getVoid();
 
-   Javaboolean getPrimitiveBoolean();
+   JavaPrimitiveBoolean getPrimitiveBoolean();
 
-   Javabyte getPrimitiveByte();
+   JavaPrimitiveByte getPrimitiveByte();
 
-   Javashort getPrimitiveShort();
+   JavaPrimitiveShort getPrimitiveShort();
 
-   Javaint getPrimitiveInt();
+   JavaPrimitiveInt getPrimitiveInt();
 
-   Javalong getPrimitiveLong();
+   JavaPrimitiveLong getPrimitiveLong();
 
-   Javachar getPrimitiveChar();
+   JavaPrimitiveChar getPrimitiveChar();
 
-   Javafloat getPrimitiveFloat();
+   JavaPrimitiveFloat getPrimitiveFloat();
 
-   Javadouble getPrimitiveDouble();
+   JavaPrimitiveDouble getPrimitiveDouble();
 }

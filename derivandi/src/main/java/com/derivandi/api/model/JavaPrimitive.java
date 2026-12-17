@@ -8,14 +8,14 @@ import java.util.Collection;
 public sealed interface JavaPrimitive
       extends JavaNameable,
               JavaVariableType
-      permits Javaboolean,
-              Javabyte,
-              Javachar,
-              Javadouble,
-              Javafloat,
-              Javaint,
-              Javalong,
-              Javashort
+      permits JavaPrimitiveBoolean,
+              JavaPrimitiveByte,
+              JavaPrimitiveChar,
+              JavaPrimitiveDouble,
+              JavaPrimitiveFloat,
+              JavaPrimitiveInt,
+              JavaPrimitiveLong,
+              JavaPrimitiveShort
 {
    /**
     * returns true if this can be cast to that.

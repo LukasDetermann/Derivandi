@@ -14,7 +14,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
 {
    private final String name;
 
-   public static class LM_booleanImpl extends PrimitiveImpl implements Javaboolean
+   public static class LM_booleanImpl extends PrimitiveImpl implements JavaPrimitiveBoolean
    {
       public LM_booleanImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -22,7 +22,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       }
    }
 
-   public static class LM_byteImpl extends PrimitiveImpl implements Javabyte
+   public static class LM_byteImpl extends PrimitiveImpl implements JavaPrimitiveByte
    {
       public LM_byteImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -30,7 +30,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       }
    }
 
-   public static class LM_charImpl extends PrimitiveImpl implements Javachar
+   public static class LM_charImpl extends PrimitiveImpl implements JavaPrimitiveChar
    {
       public LM_charImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -38,7 +38,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       }
    }
 
-   public static class LM_doubleImpl extends PrimitiveImpl implements Javadouble
+   public static class LM_doubleImpl extends PrimitiveImpl implements JavaPrimitiveDouble
    {
       public LM_doubleImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -46,7 +46,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       }
    }
 
-   public static class LM_floatImpl extends PrimitiveImpl implements Javafloat
+   public static class LM_floatImpl extends PrimitiveImpl implements JavaPrimitiveFloat
    {
       public LM_floatImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -54,7 +54,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       }
    }
 
-   public static class LM_intImpl extends PrimitiveImpl implements Javaint
+   public static class LM_intImpl extends PrimitiveImpl implements JavaPrimitiveInt
    {
       public LM_intImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -62,7 +62,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       }
    }
 
-   public static class LM_longImpl extends PrimitiveImpl implements Javalong
+   public static class LM_longImpl extends PrimitiveImpl implements JavaPrimitiveLong
    {
       public LM_longImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
@@ -70,7 +70,7 @@ public abstract class PrimitiveImpl extends TypeImpl<PrimitiveType>
       }
    }
 
-   public static class LM_shortImpl extends PrimitiveImpl implements Javashort
+   public static class LM_shortImpl extends PrimitiveImpl implements JavaPrimitiveShort
    {
       public LM_shortImpl(SimpleContext context, PrimitiveType primitiveTypeMirror)
       {
