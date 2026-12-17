@@ -294,7 +294,7 @@ public interface JavaDsl
    static AnnotationValueRenderable annotationValue(String value)
    {
       requireNonNull(value);
-      return renderingContext -> '\"' + value + '\"';
+      return renderingContext -> '"' + escapeJavaLiteral(value, '"') + '"';
    }
 
    /// {@code Dsl.annotationValue(true).render(DEFAULT)} -> {@code true}
@@ -336,21 +336,87 @@ public interface JavaDsl
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(char value)
    {
-      return renderingContext -> '\'' + Character.toString(value) + '\'';
+      return renderingContext -> '\'' + escapeJavaLiteral(Character.toString(value), '\'') + '\'';
    }
 
    /// {@code Dsl.annotationValue(4F).render(DEFAULT)} -> {@code 4.0F}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(float value)
    {
-      return renderingContext -> Float.toString(value) + 'F';
+      return renderingContext ->
+      {
+         if (Float.isNaN(value))
+         {
+            return "Float.NaN";
+         }
+         if (value == Float.POSITIVE_INFINITY)
+         {
+            return "Float.POSITIVE_INFINITY";
+         }
+         if (value == Float.NEGATIVE_INFINITY)
+         {
+            return "Float.NEGATIVE_INFINITY";
+         }
+         return Float.toString(value) + 'F';
+      };
    }
 
    /// {@code Dsl.annotationValue(5D).render(DEFAULT)} -> {@code 5.0D}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(double value)
    {
-      return renderingContext -> Double.toString(value) + 'D';
+      return renderingContext ->
+      {
+         if (Double.isNaN(value))
+         {
+            return "Double.NaN";
+         }
+         if (value == Double.POSITIVE_INFINITY)
+         {
+            return "Double.POSITIVE_INFINITY";
+         }
+         if (value == Double.NEGATIVE_INFINITY)
+         {
+            return "Double.NEGATIVE_INFINITY";
+         }
+         return Double.toString(value) + 'D';
+      };
+   }
+
+   private static String escapeJavaLiteral(String value, char quote)
+   {
+      StringBuilder escaped = new StringBuilder(value.length());
+      for (char character : value.toCharArray())
+      {
+         switch (character)
+         {
+            case '\b' -> escaped.append("\\b");
+            case '\t' -> escaped.append("\\t");
+            case '\n' -> escaped.append("\\n");
+            case '\f' -> escaped.append("\\f");
+            case '\r' -> escaped.append("\\r");
+            case '\\' -> escaped.append("\\\\");
+            default ->
+            {
+               if (character == quote)
+               {
+                  escaped.append('\\').append(character);
+               }
+               else if (Character.isISOControl(character))
+               {
+                  escaped.append('\\')
+                         .append((char) ('0' + ((character >> 6) & 7)))
+                         .append((char) ('0' + ((character >> 3) & 7)))
+                         .append((char) ('0' + (character & 7)));
+               }
+               else
+               {
+                  escaped.append(character);
+               }
+            }
+         }
+      }
+      return escaped.toString();
    }
 
    /// {@code Dsl.annotationValue(cEnumConstant).render(DEFAULT)} -> {@code org.example.Enum.CONSTANT}

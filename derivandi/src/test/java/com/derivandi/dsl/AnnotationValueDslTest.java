@@ -21,6 +21,18 @@ class AnnotationValueDslTest
    }
 
    @Test
+   void stringEscapesJavaSpecialCharacters()
+   {
+      assertEquals("\"\\\"\"", JavaDsl.annotationValue("\"").render(createRenderingContext()));
+      assertEquals("\"\\\\\"", JavaDsl.annotationValue("\\").render(createRenderingContext()));
+      assertEquals("\"\\n\"", JavaDsl.annotationValue("\n").render(createRenderingContext()));
+      assertEquals("\"\\t\"", JavaDsl.annotationValue("\t").render(createRenderingContext()));
+      assertEquals("\"\\b\"", JavaDsl.annotationValue("\b").render(createRenderingContext()));
+      assertEquals("\"\\f\"", JavaDsl.annotationValue("\f").render(createRenderingContext()));
+      assertEquals("\"\\r\"", JavaDsl.annotationValue("\r").render(createRenderingContext()));
+   }
+
+   @Test
    void stringNull()
    {
       assertThrows(NullPointerException.class, () -> JavaDsl.annotationValue((String) null).render(createRenderingContext()));
@@ -63,15 +75,43 @@ class AnnotationValueDslTest
    }
 
    @Test
+   void charEscapesJavaSpecialCharacters()
+   {
+      assertEquals("'\\''", JavaDsl.annotationValue('\'').render(createRenderingContext()));
+      assertEquals("'\\\\'", JavaDsl.annotationValue('\\').render(createRenderingContext()));
+      assertEquals("'\\n'", JavaDsl.annotationValue('\n').render(createRenderingContext()));
+      assertEquals("'\\t'", JavaDsl.annotationValue('\t').render(createRenderingContext()));
+      assertEquals("'\\b'", JavaDsl.annotationValue('\b').render(createRenderingContext()));
+      assertEquals("'\\f'", JavaDsl.annotationValue('\f').render(createRenderingContext()));
+      assertEquals("'\\r'", JavaDsl.annotationValue('\r').render(createRenderingContext()));
+   }
+
+   @Test
    void float_()
    {
       assertEquals("4.0F", JavaDsl.annotationValue(4F).render(createRenderingContext()));
    }
 
    @Test
+   void floatRejectsNonFiniteValues()
+   {
+      assertEquals("Float.NaN", JavaDsl.annotationValue(Float.NaN).render(createRenderingContext()));
+      assertEquals("Float.POSITIVE_INFINITY", JavaDsl.annotationValue(Float.POSITIVE_INFINITY).render(createRenderingContext()));
+      assertEquals("Float.NEGATIVE_INFINITY", JavaDsl.annotationValue(Float.NEGATIVE_INFINITY).render(createRenderingContext()));
+   }
+
+   @Test
    void double_()
    {
       assertEquals("5.0D", JavaDsl.annotationValue(5D).render(createRenderingContext()));
+   }
+
+   @Test
+   void doubleRejectsNonFiniteValues()
+   {
+      assertEquals("Double.NaN", JavaDsl.annotationValue(Double.NaN).render(createRenderingContext()));
+      assertEquals("Double.POSITIVE_INFINITY", JavaDsl.annotationValue(Double.POSITIVE_INFINITY).render(createRenderingContext()));
+      assertEquals("Double.NEGATIVE_INFINITY", JavaDsl.annotationValue(Double.NEGATIVE_INFINITY).render(createRenderingContext()));
    }
 
    @Test
