@@ -118,7 +118,7 @@ public class IntersectionImpl extends TypeImpl<IntersectionType> implements Java
       {
          andExtendsStep = andExtendsStep.extends_(((InterfaceRenderable) additionalBound));
       }
-      return extendsStep.renderDeclaration(renderingContext);
+      return andExtendsStep.renderDeclaration(renderingContext);
    }
 
    @Override

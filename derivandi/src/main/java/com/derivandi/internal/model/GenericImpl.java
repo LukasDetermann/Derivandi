@@ -146,7 +146,7 @@ public class GenericImpl extends TypeImpl<TypeVariable> implements JavaGeneric
       {
          andExtendsStep = andExtendsStep.extends_(((InterfaceRenderable) additionalBound));
       }
-      return extendsStep.renderDeclaration(renderingContext);
+      return andExtendsStep.renderDeclaration(renderingContext);
    }
 
    @Override

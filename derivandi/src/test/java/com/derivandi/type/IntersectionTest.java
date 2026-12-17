@@ -1,5 +1,6 @@
 package com.derivandi.type;
 
+import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.model.JavaClass;
 import com.derivandi.api.model.JavaGeneric;
 import com.derivandi.api.model.JavaInterface;
@@ -27,6 +28,8 @@ class IntersectionTest
                                  JavaGeneric generic = intersectionExample.getGenericDeclarations().get(0);
 
                                  assertEquals(expected, generic.getBounds());
+                                 assertEquals("T extends java.util.Collection & java.io.Serializable",
+                                              generic.renderDeclaration(RenderingContext.createRenderingContext()));
                               })
                      .run();
    }
