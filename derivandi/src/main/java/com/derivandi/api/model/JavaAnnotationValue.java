@@ -22,14 +22,78 @@ public sealed interface JavaAnnotationValue
 
    Object getValue();
 
+   default String asString() throws IllegalStateException
+   {
+      throw new IllegalStateException();
+   }
+
+   default boolean asBoolean() throws IllegalStateException
+   {
+      throw new IllegalStateException();
+   }
+
+   default byte asByte() throws IllegalStateException
+   {
+      throw new IllegalStateException();
+   }
+
+   default short asShort() throws IllegalStateException
+   {
+      throw new IllegalStateException();
+   }
+
+   default int asInt() throws IllegalStateException
+   {
+      throw new IllegalStateException();
+   }
+
+   default long asLong() throws IllegalStateException
+   {
+      throw new IllegalStateException();
+   }
+
+   default char asChar() throws IllegalStateException
+   {
+      throw new IllegalStateException();
+   }
+
+   default float asFloat() throws IllegalStateException
+   {
+      throw new IllegalStateException();
+   }
+
+   default double asDouble() throws IllegalStateException
+   {
+      throw new IllegalStateException();
+   }
+
+   default JavaType asType() throws IllegalStateException
+   {
+      throw new IllegalStateException();
+   }
+
+   default JavaEnumConstant asEnumConstant() throws IllegalStateException
+   {
+      throw new IllegalStateException();
+   }
+
+   default JavaAnnotationUsage asAnnotationUsage() throws IllegalStateException
+   {
+      throw new IllegalStateException();
+   }
+
+   default List<JavaAnnotationValue> asValues() throws IllegalStateException
+   {
+      throw new IllegalStateException();
+   }
+
    /// is this the default value specified in the annotation?
    boolean isDefault();
 
    Optional<? extends Object> getExplicitValue();
 
    non-sealed interface StringValue
-         extends JavaAnnotationValue,
-                 JavaNestedAnnotationValue.StringValue
+         extends JavaAnnotationValue
    {
       @Override
       String getValue();
@@ -39,8 +103,7 @@ public sealed interface JavaAnnotationValue
    }
 
    non-sealed interface BooleanValue
-         extends JavaAnnotationValue,
-                 JavaNestedAnnotationValue.BooleanValue
+         extends JavaAnnotationValue
    {
       @Override
       Boolean getValue();
@@ -50,8 +113,7 @@ public sealed interface JavaAnnotationValue
    }
 
    non-sealed interface ByteValue
-         extends JavaAnnotationValue,
-                 JavaNestedAnnotationValue.ByteValue
+         extends JavaAnnotationValue
    {
       @Override
       Byte getValue();
@@ -61,8 +123,7 @@ public sealed interface JavaAnnotationValue
    }
 
    non-sealed interface ShortValue
-         extends JavaAnnotationValue,
-                 JavaNestedAnnotationValue.ShortValue
+         extends JavaAnnotationValue
    {
       @Override
       Short getValue();
@@ -72,8 +133,7 @@ public sealed interface JavaAnnotationValue
    }
 
    non-sealed interface IntegerValue
-         extends JavaAnnotationValue,
-                 JavaNestedAnnotationValue.IntegerValue
+         extends JavaAnnotationValue
    {
       @Override
       Integer getValue();
@@ -83,8 +143,7 @@ public sealed interface JavaAnnotationValue
    }
 
    non-sealed interface LongValue
-         extends JavaAnnotationValue,
-                 JavaNestedAnnotationValue.LongValue
+         extends JavaAnnotationValue
    {
       @Override
       Long getValue();
@@ -94,8 +153,7 @@ public sealed interface JavaAnnotationValue
    }
 
    non-sealed interface CharacterValue
-         extends JavaAnnotationValue,
-                 JavaNestedAnnotationValue.CharacterValue
+         extends JavaAnnotationValue
    {
       @Override
       Character getValue();
@@ -105,8 +163,7 @@ public sealed interface JavaAnnotationValue
    }
 
    non-sealed interface FloatValue
-         extends JavaAnnotationValue,
-                 JavaNestedAnnotationValue.FloatValue
+         extends JavaAnnotationValue
    {
       @Override
       Float getValue();
@@ -116,8 +173,7 @@ public sealed interface JavaAnnotationValue
    }
 
    non-sealed interface DoubleValue
-         extends JavaAnnotationValue,
-                 JavaNestedAnnotationValue.DoubleValue
+         extends JavaAnnotationValue
    {
       @Override
       Double getValue();
@@ -127,8 +183,7 @@ public sealed interface JavaAnnotationValue
    }
 
    non-sealed interface TypeValue
-         extends JavaAnnotationValue,
-                 JavaNestedAnnotationValue.TypeValue
+         extends JavaAnnotationValue
    {
       @Override
       JavaType getValue();
@@ -138,8 +193,7 @@ public sealed interface JavaAnnotationValue
    }
 
    non-sealed interface EnumValue
-         extends JavaAnnotationValue,
-                 JavaNestedAnnotationValue.EnumValue
+         extends JavaAnnotationValue
    {
       @Override
       JavaEnumConstant getValue();
@@ -149,8 +203,7 @@ public sealed interface JavaAnnotationValue
    }
 
    non-sealed interface AnnotationUsageValue
-         extends JavaAnnotationValue,
-                 JavaNestedAnnotationValue.AnnotationUsageValue
+         extends JavaAnnotationValue
    {
       @Override
       JavaAnnotationUsage getValue();
@@ -159,9 +212,8 @@ public sealed interface JavaAnnotationValue
       Optional<JavaAnnotationUsage> getExplicitValue();
    }
 
-   non-sealed interface Values<T extends JavaNestedAnnotationValue>
-         extends JavaAnnotationValue,
-                 JavaNestedAnnotationValue.Values<T>
+   non-sealed interface Values<T extends JavaAnnotationValue>
+         extends JavaAnnotationValue
    {
       @Override
       List<T> getValue();

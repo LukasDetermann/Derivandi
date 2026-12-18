@@ -11,6 +11,81 @@ import static org.junit.jupiter.api.Assertions.*;
 class AnnotationUsageTest
 {
    @Test
+   void annotationValueConversions()
+   {
+      processorTest().withCodeToCompile("AnnotationValueConversions.java", """
+                                                                          import java.lang.annotation.ElementType;
+                                                                          import java.lang.annotation.Retention;
+                                                                          import java.lang.annotation.RetentionPolicy;
+
+                                                                          @Retention(RetentionPolicy.RUNTIME)
+                                                                          @interface InnerAnnotation {
+                                                                             String value();
+                                                                          }
+
+                                                                          @Retention(RetentionPolicy.RUNTIME)
+                                                                          @interface ValueAnnotation {
+                                                                             String stringValue() default "text";
+                                                                             boolean booleanValue() default true;
+                                                                             byte byteValue() default 1;
+                                                                             short shortValue() default 2;
+                                                                             int intValue() default 3;
+                                                                             long longValue() default 4L;
+                                                                             char charValue() default 'a';
+                                                                             float floatValue() default 5F;
+                                                                             double doubleValue() default 6D;
+                                                                             Class<?> typeValue() default String.class;
+                                                                             ElementType enumValue() default ElementType.ANNOTATION_TYPE;
+                                                                             InnerAnnotation annotationValue() default @InnerAnnotation("nested");
+                                                                             String[] values() default {"first", "second"};
+                                                                          }
+
+                                                                          @ValueAnnotation
+                                                                          public class AnnotationValueConversions {}
+                                                                          """)
+                     .process(context ->
+                              {
+                                 JavaClass valueClass = context.getClass("AnnotationValueConversions").orElseThrow();
+                                 JavaAnnotationUsage usage = valueClass.getAnnotationUsages().get(0);
+
+                                 assertEquals("text", usage.getValue("stringValue").orElseThrow().asString());
+                                 assertTrue(usage.getValue("booleanValue").orElseThrow().asBoolean());
+                                 assertEquals((byte) 1, usage.getValue("byteValue").orElseThrow().asByte());
+                                 assertEquals((short) 2, usage.getValue("shortValue").orElseThrow().asShort());
+                                 assertEquals(3, usage.getValue("intValue").orElseThrow().asInt());
+                                 assertEquals(4L, usage.getValue("longValue").orElseThrow().asLong());
+                                 assertEquals('a', usage.getValue("charValue").orElseThrow().asChar());
+                                 assertEquals(5F, usage.getValue("floatValue").orElseThrow().asFloat());
+                                 assertEquals(6D, usage.getValue("doubleValue").orElseThrow().asDouble());
+                                 assertEquals(context.getClass("java.lang.String").orElseThrow(),
+                                              usage.getValue("typeValue").orElseThrow().asType());
+                                 assertEquals(context.getEnum("java.lang.annotation.ElementType")
+                                                     .orElseThrow()
+                                                     .getEnumConstant("ANNOTATION_TYPE")
+                                                     .orElseThrow(),
+                                              usage.getValue("enumValue").orElseThrow().asEnumConstant());
+                                 assertEquals("nested",
+                                              usage.getValue("annotationValue")
+                                                   .orElseThrow()
+                                                   .asAnnotationUsage()
+                                                   .getValue("value")
+                                                   .orElseThrow()
+                                                   .asString());
+                                 assertEquals(List.of("first", "second"),
+                                              usage.getValue("values")
+                                                   .orElseThrow()
+                                                   .asValues()
+                                                   .stream()
+                                                   .map(JavaAnnotationValue::asString)
+                                                   .toList());
+
+                                 assertThrows(IllegalStateException.class,
+                                              () -> usage.getValue("stringValue").orElseThrow().asValues());
+                              })
+                     .run();
+   }
+
+   @Test
    void stingValue()
    {
       processorTest().withCodeToCompile("AnnotationUsageAnnotation.java", """

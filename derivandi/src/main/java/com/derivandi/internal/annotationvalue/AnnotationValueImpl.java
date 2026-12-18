@@ -2,7 +2,10 @@ package com.derivandi.internal.annotationvalue;
 
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.annotation_value.AnnotationValueRenderable;
-import com.derivandi.api.model.*;
+import com.derivandi.api.model.JavaAnnotationUsage;
+import com.derivandi.api.model.JavaAnnotationValue;
+import com.derivandi.api.model.JavaEnumConstant;
+import com.derivandi.api.model.JavaType;
 import com.derivandi.api.processor.SimpleContext;
 import org.jetbrains.annotations.Nullable;
 
@@ -33,6 +36,12 @@ public abstract class AnnotationValueImpl<R>
       {
          super(context, annotationValue, value, defaultAnnotationValue, valueOrDefault);
       }
+
+      @Override
+      public String asString() throws IllegalStateException
+      {
+         return getValue();
+      }
    }
 
    public static class BooleanValueImpl
@@ -46,6 +55,12 @@ public abstract class AnnotationValueImpl<R>
                               Boolean valueOrDefault)
       {
          super(context, annotationValue, value, defaultAnnotationValue, valueOrDefault);
+      }
+
+      @Override
+      public boolean asBoolean() throws IllegalStateException
+      {
+         return getValue();
       }
    }
 
@@ -61,6 +76,12 @@ public abstract class AnnotationValueImpl<R>
       {
          super(context, annotationValue, value, defaultAnnotationValue, valueOrDefault);
       }
+
+      @Override
+      public byte asByte() throws IllegalStateException
+      {
+         return getValue();
+      }
    }
 
    public static class ShortValueImpl
@@ -74,6 +95,12 @@ public abstract class AnnotationValueImpl<R>
                             Short valueOrDefault)
       {
          super(context, annotationValue, value, defaultAnnotationValue, valueOrDefault);
+      }
+
+      @Override
+      public short asShort() throws IllegalStateException
+      {
+         return getValue();
       }
    }
 
@@ -89,6 +116,12 @@ public abstract class AnnotationValueImpl<R>
       {
          super(context, annotationValue, value, defaultAnnotationValue, valueOrDefault);
       }
+
+      @Override
+      public int asInt() throws IllegalStateException
+      {
+         return getValue();
+      }
    }
 
    public static class LongValueImpl
@@ -102,6 +135,12 @@ public abstract class AnnotationValueImpl<R>
                            Long valueOrDefault)
       {
          super(context, annotationValue, value, defaultAnnotationValue, valueOrDefault);
+      }
+
+      @Override
+      public long asLong() throws IllegalStateException
+      {
+         return getValue();
       }
    }
 
@@ -117,6 +156,12 @@ public abstract class AnnotationValueImpl<R>
       {
          super(context, annotationValue, value, defaultAnnotationValue, valueOrDefault);
       }
+
+      @Override
+      public char asChar() throws IllegalStateException
+      {
+         return getValue();
+      }
    }
 
    public static class FloatValueImpl
@@ -130,6 +175,12 @@ public abstract class AnnotationValueImpl<R>
                             Float valueOrDefault)
       {
          super(context, annotationValue, value, defaultAnnotationValue, valueOrDefault);
+      }
+
+      @Override
+      public float asFloat() throws IllegalStateException
+      {
+         return getValue();
       }
    }
 
@@ -145,6 +196,12 @@ public abstract class AnnotationValueImpl<R>
       {
          super(context, annotationValue, value, defaultAnnotationValue, valueOrDefault);
       }
+
+      @Override
+      public double asDouble() throws IllegalStateException
+      {
+         return getValue();
+      }
    }
 
    public static class TypeValueImpl
@@ -158,6 +215,12 @@ public abstract class AnnotationValueImpl<R>
                            JavaType valueOrDefault)
       {
          super(context, annotationValue, value, defaultAnnotationValue, valueOrDefault);
+      }
+
+      @Override
+      public JavaType asType() throws IllegalStateException
+      {
+         return getValue();
       }
    }
 
@@ -177,6 +240,12 @@ public abstract class AnnotationValueImpl<R>
                defaultAnnotationValue,
                valueOrDefault);
       }
+
+      @Override
+      public JavaEnumConstant asEnumConstant() throws IllegalStateException
+      {
+         return getValue();
+      }
    }
 
    public static class AnnotationUsageValueImpl
@@ -191,9 +260,15 @@ public abstract class AnnotationValueImpl<R>
       {
          super(context, annotationValue, value, defaultAnnotationValue, valueOrDefault);
       }
+
+      @Override
+      public JavaAnnotationUsage asAnnotationUsage() throws IllegalStateException
+      {
+         return getValue();
+      }
    }
 
-   public static class ValuesImpl<T extends JavaNestedAnnotationValue>
+   public static class ValuesImpl<T extends JavaAnnotationValue>
          extends AnnotationValueImpl<List<T>>
          implements JavaAnnotationValue.Values<T>
    {
@@ -204,6 +279,13 @@ public abstract class AnnotationValueImpl<R>
                         List<T> valueOrDefault)
       {
          super(context, annotationValue, value, defaultAnnotationValue, valueOrDefault);
+      }
+
+      @Override
+      public List<JavaAnnotationValue> asValues() throws IllegalStateException
+      {
+         //noinspection unchecked
+         return (List<JavaAnnotationValue>) getValue();
       }
    }
 

@@ -1,6 +1,9 @@
 package com.derivandi.structure;
 
-import com.derivandi.api.model.*;
+import com.derivandi.api.model.JavaAnnotation;
+import com.derivandi.api.model.JavaAnnotationUsage;
+import com.derivandi.api.model.JavaEnum;
+import com.derivandi.api.model.JavaEnumConstant;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -30,8 +33,10 @@ class EnumConstantTest
                                  JavaAnnotation retention = context.getAnnotation("java.lang.annotation.Retention").orElseThrow();
                                  JavaAnnotationUsage retentionUsage = retention.getFirstUsageOf(retention).orElseThrow();
                                  RetentionPolicy value = Enum.valueOf(RetentionPolicy.class,
-                                                                      ((JavaNestedAnnotationValue.EnumValue) retentionUsage
-                                                                            .getValue("value").orElseThrow()).getValue().getName());
+                                                                      (retentionUsage.getValue("value")
+                                                                                     .orElseThrow()
+                                                                                     .asEnumConstant()
+                                                                                     .getName()));
 
                                  Assertions.assertEquals(RetentionPolicy.RUNTIME, value);
                               })
@@ -58,7 +63,7 @@ class EnumConstantTest
                                  JavaAnnotation retention = context.getAnnotation("MyAnnotation").orElseThrow();
                                  JavaAnnotationUsage retentionUsage = retention.getFirstUsageOf(retention).orElseThrow();
                                  JavaEnumConstant
-                                       value = ((JavaNestedAnnotationValue.EnumValue) retentionUsage.getValue("value").orElseThrow()).getValue();
+                                       value = retentionUsage.getValue("value").orElseThrow().asEnumConstant();
 
                                  Assertions.assertEquals("A", value.getName());
                               })

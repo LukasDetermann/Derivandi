@@ -375,6 +375,7 @@ public interface Adapters
                                     @Nullable AnnotationValue value,
                                     @NotNull AnnotationValue valueOrDefault)
    {
+      //noinspection DataFlowIssue
       return valueOrDefault.accept(new AbstractAnnotationValueVisitor14<JavaAnnotationValue, Void>()
       {
          @Override
@@ -544,7 +545,6 @@ public interface Adapters
                                                                                                                adapt(context,
                                                                                                                      null,
                                                                                                                      annotationValue))
-                                                                                                    .map(JavaNestedAnnotationValue.class::cast)
                                                                                                     .toList())
                                                                          .orElse(null),
                                                         valueOrDefault,
@@ -553,7 +553,6 @@ public interface Adapters
                                                                        adapt(context,
                                                                              null,
                                                                              annotationValue))
-                                                            .map(JavaNestedAnnotationValue.class::cast)
                                                             .toList());
          }
       }, null);
