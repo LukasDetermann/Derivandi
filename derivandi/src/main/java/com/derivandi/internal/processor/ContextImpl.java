@@ -402,7 +402,7 @@ public class ContextImpl
    @Override
    public Optional<JavaPackage> getPackage(String qualifiedModuleName, String qualifiedPackageName)
    {
-      return getPackage(getModule(qualifiedModuleName).orElseThrow(), qualifiedPackageName);
+      return getModule(qualifiedModuleName).flatMap(module -> getPackage(module, qualifiedPackageName));
    }
 
    @Override
