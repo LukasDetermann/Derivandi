@@ -10,6 +10,13 @@ public record QualifiedName(@Nullable String packageName,
       return packageName == null ? typeName : packageName + '.' + typeName;
    }
 
+   String simpleName()
+   {
+      int dotIndex = typeName.indexOf('.');
+      return dotIndex == -1 ? typeName : typeName.substring(0, dotIndex);
+   }
+
+
    String importableName()
    {
       int dotIndex = typeName.indexOf('.');

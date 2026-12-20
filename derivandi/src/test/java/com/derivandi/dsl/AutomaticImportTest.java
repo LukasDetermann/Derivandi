@@ -222,4 +222,23 @@ class AutomaticImportTest
                           .name("MyClass")
                           .renderDeclaration(createRenderingContext()));
    }
+
+   @Test
+   void nestedTypesWithCollidingEnclosingNames()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   import some.other.Outer;
+
+                   @Outer.Inner
+                   @some.other2.Outer.Other
+                   class MyClass {
+                   }""",
+                   JavaDsl.class_().package_("org.example")
+                          .annotate(JavaDsl.annotationUsage().type(JavaDsl.annotation().package_("some.other").name("Outer.Inner")))
+                          .annotate(JavaDsl.annotationUsage().type(JavaDsl.annotation().package_("some.other2").name("Outer.Other")))
+                          .name("MyClass")
+                          .renderDeclaration(createRenderingContext()));
+   }
 }

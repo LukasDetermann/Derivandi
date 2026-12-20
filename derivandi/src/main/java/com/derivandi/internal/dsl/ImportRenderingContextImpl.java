@@ -29,20 +29,22 @@ public class ImportRenderingContextImpl
 
    /// Renders a type name using the current automatic-import state.
    /// String parameters are not validated as Java names. The compiler validates generated source code.
-   public String renderName(@Nullable String packageName, @NotNull String simpleName)
+   public String renderName(@Nullable String packageName, @NotNull String typeName)
    {
-      requireNonNull(simpleName);
+      requireNonNull(typeName);
 
       // 0. disabled
       if (!configuration.isAutoImportEnabled())
       {
          if (packageName == null)
          {
-            return simpleName;
+            return typeName;
          }
-         return packageName + '.' + simpleName;
+         return packageName + '.' + typeName;
       }
 
+      QualifiedName name = new QualifiedName(packageName, typeName);
+      String simpleName = name.simpleName();
       QualifiedName imported = imports.get(simpleName);
 
       // 1. no package
@@ -51,7 +53,7 @@ public class ImportRenderingContextImpl
          // 1.1 known type
          if (noPackage.contains(simpleName))
          {
-            return simpleName;
+            return typeName;
          }
          // 1.2 collides with java lang type
          if (javaLangNoImport.contains(simpleName))
@@ -70,10 +72,8 @@ public class ImportRenderingContextImpl
          }
          // 1.4 simple name without package
          noPackage.add(simpleName);
-         return simpleName;
+         return typeName;
       }
-
-      QualifiedName name = new QualifiedName(packageName, simpleName);
 
       // 2. same package
       if (currentPackageName != null && currentPackageName.equals(packageName))
@@ -81,7 +81,7 @@ public class ImportRenderingContextImpl
          // 2.1 known type
          if (samePackage.contains(simpleName))
          {
-            return simpleName;
+            return name.typeName();
          }
          // 2.2 collides with javaLang imported type
          if (javaLangNoImport.contains(simpleName))
@@ -100,7 +100,7 @@ public class ImportRenderingContextImpl
          }
          // 2.5 simple type from same package
          samePackage.add(simpleName);
-         return simpleName;
+         return name.typeName();
       }
 
       // 3. java.lang
@@ -136,7 +136,7 @@ public class ImportRenderingContextImpl
       if (imported != null)
       {
          // 4.2 with import
-         if (imported.equals(name))
+         if (imported.importableName().equals(name.importableName()))
          {
             return name.typeName();
          }
