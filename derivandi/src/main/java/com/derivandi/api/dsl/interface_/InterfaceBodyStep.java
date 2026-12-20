@@ -11,9 +11,11 @@ import java.util.List;
 public interface InterfaceBodyStep
       extends InterfaceRenderable
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    InterfaceRenderable body(String body);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    InterfaceBodyStep field(String... fields);
 
@@ -26,6 +28,7 @@ public interface InterfaceBodyStep
    @Contract(value = "_ -> new", pure = true)
    InterfaceBodyStep field(List<? extends FieldRenderable> fields);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    InterfaceBodyStep method(String... methods);
 
@@ -38,6 +41,7 @@ public interface InterfaceBodyStep
    @Contract(value = "_ -> new", pure = true)
    InterfaceBodyStep method(List<? extends MethodRenderable> methods);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    InterfaceBodyStep inner(String... inner);
 

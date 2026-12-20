@@ -8,6 +8,7 @@ import java.util.Set;
 public interface RecordModifierStep
       extends RecordNameStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    RecordModifierStep modifier(String... modifiers);
 

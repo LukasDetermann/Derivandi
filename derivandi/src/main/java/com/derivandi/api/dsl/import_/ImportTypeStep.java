@@ -6,12 +6,14 @@ import org.jetbrains.annotations.Contract;
 
 public interface ImportTypeStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ImportRenderable declared(String name);
 
    @Contract(value = "_ -> new", pure = true)
    ImportRenderable declared(DeclaredRenderable declared);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ImportRenderable package_(String cPackage);
 

@@ -10,6 +10,7 @@ public interface ProvidesAdditionalImplementationStep
       extends ProvidesRenderable,
               ProvidesImplementationStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ProvidesAdditionalImplementationStep with(String... implementationName);
 

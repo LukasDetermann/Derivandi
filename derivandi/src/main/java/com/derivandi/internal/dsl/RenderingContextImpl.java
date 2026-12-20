@@ -97,16 +97,21 @@ public class RenderingContextImpl
    @Override
    public String renderName(@Nullable String packageName, String typeName)
    {
+      // String parameters are not validated. The compiler validates the generated source code.
       return importContext.renderName(packageName, typeName);
    }
 
    @Override
    public String renderName(String qualifiedName)
    {
+      // The string parameter is not validated. The compiler validates the generated source code.
       QualifiedName splitName = splitName(qualifiedName);
       return renderName(splitName.packageName(), splitName.typeName());
    }
 
+   /// Splits a qualified name for rendering only.
+   /// No Java identifier validation is done on this string parameter. The compiler validates
+   /// the generated source.
    public static @NotNull QualifiedName splitName(String qualifiedName)
    {
       requireNonNull(qualifiedName);

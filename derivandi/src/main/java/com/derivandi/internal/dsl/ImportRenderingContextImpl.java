@@ -27,6 +27,8 @@ public class ImportRenderingContextImpl
       this.configuration = configuration;
    }
 
+   /// Renders a type name using the current automatic-import state.
+   /// String parameters are not validated as Java names. The compiler validates generated source code.
    public String renderName(@Nullable String packageName, @NotNull String simpleName)
    {
       requireNonNull(simpleName);

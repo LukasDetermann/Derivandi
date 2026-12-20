@@ -45,6 +45,8 @@ public interface ProcessorTest
     * @param fileName MyClass.java
     * @param code the sourceCode of the file
     *
+    * String parameters are not validated here. The Java compiler validates the generated source code.
+    *
     * @return a new {@link ProcessorTest}
     */
    @Contract(value = "_,_ -> new", pure = true)

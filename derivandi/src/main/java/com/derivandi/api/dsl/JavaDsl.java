@@ -49,6 +49,10 @@ import java.util.List;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.joining;
 
+/// Entry point for the Java source-generation DSL.
+///
+/// String-based DSL arguments are not validated as Java identifiers or source fragments.
+/// The compiler processing the rendered Java source is responsible for validation.
 public interface JavaDsl
 {
    @Contract(value = "-> new", pure = true)
@@ -57,6 +61,7 @@ public interface JavaDsl
       return new ImportDsl();
    }
 
+   /// The string parameter is not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    static ImportRenderable import_(String name)
    {
@@ -140,6 +145,8 @@ public interface JavaDsl
 
    /// {@snippet class = "com.derivandi.dsl.DirectiveDslTest" region = "exports-api-simple-string"}
    ///
+   /// The string parameter is not validated. The compiler validates generated source code.
+   ///
    /// @see #exports()
    @Contract(value = "_ -> new", pure = true)
    static ExportsRenderable exports(String packageName)
@@ -174,6 +181,8 @@ public interface JavaDsl
 
    /// {@snippet class = "com.derivandi.dsl.DirectiveDslTest" region = "opens-api-simple-string"}
    ///
+   /// The string parameter is not validated. The compiler validates generated source code.
+   ///
    /// @see #opens()
    @Contract(value = "_ -> new", pure = true)
    static OpensRenderable opens(String packageName)
@@ -203,6 +212,8 @@ public interface JavaDsl
    }
 
    /// {@snippet class = "com.derivandi.dsl.DirectiveDslTest" region = "uses-api-string"}
+   ///
+   /// The string parameter is not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    static UsesRenderable uses(String serviceName)
    {
@@ -231,6 +242,8 @@ public interface JavaDsl
 
    /// {@snippet class = "com.derivandi.dsl.ParameterDslTest" region = "short-api"}
    ///
+   /// String parameters are not validated. The compiler validates generated source code.
+   ///
    /// @see #parameter()
    @Contract(value = "_, _ -> new", pure = true)
    static ParameterRenderable parameter(String type, String name)
@@ -241,6 +254,8 @@ public interface JavaDsl
    }
 
    /// {@snippet class = "com.derivandi.dsl.ParameterDslTest" region = "short-api"}
+   ///
+   /// The string parameter is not validated. The compiler validates generated source code.
    ///
    /// @see #parameter()
    @Contract(value = "_, _ -> new", pure = true)
@@ -290,6 +305,10 @@ public interface JavaDsl
    }
 
    /// {@code Dsl.annotationValue("value").render(DEFAULT)} -> {@code "value"}
+   ///
+   /// The value is escaped as a Java string literal. The string parameter is not otherwise
+   /// validated. The compiler validates generated source code.
+   ///
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(String value)
    {
@@ -514,6 +533,8 @@ public interface JavaDsl
 
    /// {@code Dsl.generic("T").render(DEFAULT)} -> {@code T}
    ///
+   /// The string parameter is not validated. The compiler validates generated source code.
+   ///
    /// @see #generic()
    @Contract(value = "_ -> new", pure = true)
    static GenericRenderable generic(String name)
@@ -540,6 +561,8 @@ public interface JavaDsl
    }
 
    /// a [javax.annotation.processing.Generated] annotation
+   ///
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_, _ -> new", pure = true)
    static AnnotationUsageRenderable generated(String generatorName)
    {
@@ -547,6 +570,8 @@ public interface JavaDsl
    }
 
    /// a [javax.annotation.processing.Generated] annotation
+   ///
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_, _ -> new", pure = true)
    static AnnotationUsageRenderable generated(String generatorName, @Nullable String comment)
    {

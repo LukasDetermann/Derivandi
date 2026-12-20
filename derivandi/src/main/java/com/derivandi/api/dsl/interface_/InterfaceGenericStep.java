@@ -10,6 +10,7 @@ import java.util.List;
 public interface InterfaceGenericStep
       extends InterfaceExtendsStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    InterfaceGenericStep genericDeclaration(String... genericDeclarations);
 
@@ -22,6 +23,7 @@ public interface InterfaceGenericStep
    @Contract(value = "_ -> new", pure = true)
    InterfaceGenericStep genericDeclaration(List<? extends GenericRenderable> genericDeclarations);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    InterfaceGenericStep genericUsage(String... genericUsages);
 

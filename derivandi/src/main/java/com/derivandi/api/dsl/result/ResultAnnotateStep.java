@@ -9,6 +9,7 @@ import java.util.List;
 public interface ResultAnnotateStep
       extends ResultTypeStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ResultAnnotateStep annotate(String... annotation);
 

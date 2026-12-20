@@ -10,6 +10,7 @@ import java.util.List;
 public interface RecordGenericStep
       extends RecordImplementsStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    RecordGenericStep genericDeclaration(String... genericDeclarations);
 
@@ -22,6 +23,7 @@ public interface RecordGenericStep
    @Contract(value = "_ -> new", pure = true)
    RecordGenericStep genericDeclaration(List<? extends GenericRenderable> genericDeclarations);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    RecordGenericStep genericUsage(String... genericUsages);
 

@@ -8,6 +8,7 @@ import java.util.Set;
 public interface ClassModifierStep
       extends ClassNameStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ClassModifierStep modifier(String... modifiers);
 

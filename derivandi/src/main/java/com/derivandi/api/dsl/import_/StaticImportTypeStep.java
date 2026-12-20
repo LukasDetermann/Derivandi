@@ -7,18 +7,21 @@ import org.jetbrains.annotations.Contract;
 
 public interface StaticImportTypeStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ImportRenderable declared(String name);
 
    @Contract(value = "_ -> new", pure = true)
    ImportRenderable declared(DeclaredRenderable declared);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_, _ -> new", pure = true)
    ImportRenderable method(String declared, String method);
 
    @Contract(value = "_, _ -> new", pure = true)
    ImportRenderable method(DeclaredRenderable declared, MethodRenderable method);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_, _ -> new", pure = true)
    ImportRenderable field(String declared, String field);
 

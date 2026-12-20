@@ -9,6 +9,7 @@ import java.util.List;
 public interface FieldAnnotateStep
       extends FieldModifierStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    FieldAnnotateStep annotate(String... annotation);
 

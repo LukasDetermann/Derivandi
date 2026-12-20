@@ -12,9 +12,11 @@ import java.util.List;
 public interface AnnotationBodyStep
       extends AnnotationRenderable
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    AnnotationRenderable body(String body);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    AnnotationBodyStep field(String... fields);
 
@@ -27,6 +29,7 @@ public interface AnnotationBodyStep
    @Contract(value = "_ -> new", pure = true)
    AnnotationBodyStep field(List<? extends FieldRenderable> fields);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    AnnotationBodyStep method(String... methods);
 
@@ -41,6 +44,7 @@ public interface AnnotationBodyStep
 
    AnnotationBodyStep method(MethodRenderable method, AnnotationValueRenderable defaultValue);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    AnnotationBodyStep inner(String... inner);
 

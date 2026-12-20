@@ -11,6 +11,7 @@ public interface AnnotationImportStep
       extends AnnotationJavaDocStep
 {
    /// [RenderingConfigurationBuilder#withoutAutomaticImports()] To disable automatic importing
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    AnnotationImportStep import_(String... name);
 

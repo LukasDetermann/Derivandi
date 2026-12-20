@@ -9,6 +9,7 @@ import java.util.List;
 public interface ClassPermitsStep
       extends ClassBodyStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ClassPermitsStep permits(String... declared);
 

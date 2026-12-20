@@ -8,6 +8,7 @@ import java.util.Set;
 public interface FieldModifierStep
       extends FieldTypeStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    FieldModifierStep modifier(String... modifiers);
 

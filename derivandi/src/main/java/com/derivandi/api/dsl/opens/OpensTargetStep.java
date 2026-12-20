@@ -9,6 +9,7 @@ import java.util.List;
 public interface OpensTargetStep
       extends OpensRenderable
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    OpensTargetStep to(String... moduleNames);
 

@@ -9,6 +9,7 @@ import java.util.List;
 public interface ClassImplementsStep
       extends ClassPermitsStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ClassImplementsStep implements_(String... interfaces);
 

@@ -60,16 +60,23 @@ public interface RenderingContext
 
    List<ImportRenderable> getImports();
 
+   /// Renders a type name supplied by the caller.
+   /// String parameters are not validated. The compiler validates the generated source code.
+   ///
    /// @see RenderingConfigurationBuilder#withoutAutomaticImports()
    /// @see #getImports()
    /// @see #renderName(String)
    String renderName(@Nullable String packageName, String typeName);
 
+   /// Renders a qualified type name supplied by the caller.
+   /// The string parameter is not validated. The compiler validates the generated source code.
+   ///
    /// @see RenderingConfigurationBuilder#withoutAutomaticImports()
    /// @see #getImports()
    /// @see #renderName(String, String)
    String renderName(String qualifiedName);
 
-   /// sets the current package name. for types of this package no imports will be rendered
+   /// Sets the current package name. For types of this package no imports will be rendered.
+   /// The string parameter is not validated. The compiler validates the generated source code.
    void setCurrentPackageName(String currentPackageName);
 }

@@ -13,9 +13,11 @@ import java.util.List;
 public interface RecordBodyStep
       extends ClassRenderable
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ClassRenderable body(String body);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    RecordBodyStep field(String... fields);
 
@@ -28,6 +30,7 @@ public interface RecordBodyStep
    @Contract(value = "_ -> new", pure = true)
    RecordBodyStep field(List<? extends FieldRenderable> fields);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    RecordBodyStep method(String... methods);
 
@@ -40,6 +43,7 @@ public interface RecordBodyStep
    @Contract(value = "_ -> new", pure = true)
    RecordBodyStep method(List<? extends MethodRenderable> methods);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    RecordBodyStep inner(String... inner);
 
@@ -52,9 +56,11 @@ public interface RecordBodyStep
    @Contract(value = "_ -> new", pure = true)
    RecordBodyStep inner(List<? extends DeclaredRenderable> inner);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    RecordBodyStep staticInitializer(String... staticInitializer);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    RecordBodyStep constructor(String... constructors);
 

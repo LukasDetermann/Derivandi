@@ -9,6 +9,7 @@ import java.util.List;
 public interface ModuleAnnotateStep
       extends ModuleNameStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ModuleAnnotateStep annotate(String... annotation);
 

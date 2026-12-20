@@ -9,6 +9,7 @@ import java.util.List;
 public interface ModuleProvidesStep
       extends ModuleRenderable
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ModuleProvidesStep provides(String... provides);
 

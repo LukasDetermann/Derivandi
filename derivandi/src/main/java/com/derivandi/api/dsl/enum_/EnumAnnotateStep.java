@@ -9,6 +9,7 @@ import java.util.List;
 public interface EnumAnnotateStep
       extends EnumModifierStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    EnumAnnotateStep annotate(String... annotation);
 

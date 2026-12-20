@@ -9,6 +9,7 @@ import java.util.List;
 public interface EnumImplementsStep
       extends EnumEnumConstantStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    EnumImplementsStep implements_(String... interfaces);
 

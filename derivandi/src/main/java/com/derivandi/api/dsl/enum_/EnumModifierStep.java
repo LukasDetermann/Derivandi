@@ -8,6 +8,7 @@ import java.util.Set;
 public interface EnumModifierStep
       extends EnumNameStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    EnumModifierStep modifier(String... modifiers);
 

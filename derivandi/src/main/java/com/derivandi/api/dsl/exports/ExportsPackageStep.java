@@ -5,6 +5,7 @@ import org.jetbrains.annotations.Contract;
 
 public interface ExportsPackageStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ExportsTargetStep package_(String packageName);
 

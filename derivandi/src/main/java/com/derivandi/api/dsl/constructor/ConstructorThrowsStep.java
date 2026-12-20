@@ -9,6 +9,7 @@ import java.util.List;
 public interface ConstructorThrowsStep
       extends ConstructorBodyStep
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ConstructorThrowsStep throws_(String... exception);
 

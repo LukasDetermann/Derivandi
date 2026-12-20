@@ -335,6 +335,7 @@ public interface SimpleContext
 
    /**
     * the created file will be registered for the next annotation processor round. writes .java files
+    * String parameters are not validated here. The Java compiler validates the generated source code.
     */
    void writeAndCompileSourceFile(String qualifiedName, String content);
 

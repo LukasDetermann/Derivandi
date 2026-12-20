@@ -12,9 +12,11 @@ import java.util.List;
 public interface ClassBodyStep
       extends ClassRenderable
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ClassRenderable body(String body);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ClassBodyStep field(String... fields);
 
@@ -27,6 +29,7 @@ public interface ClassBodyStep
    @Contract(value = "_ -> new", pure = true)
    ClassBodyStep field(List<? extends FieldRenderable> fields);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ClassBodyStep method(String... methods);
 
@@ -39,6 +42,7 @@ public interface ClassBodyStep
    @Contract(value = "_ -> new", pure = true)
    ClassBodyStep method(List<? extends MethodRenderable> methods);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ClassBodyStep inner(String... inner);
 
@@ -51,12 +55,15 @@ public interface ClassBodyStep
    @Contract(value = "_ -> new", pure = true)
    ClassBodyStep inner(List<? extends DeclaredRenderable> inner);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ClassBodyStep instanceInitializer(String... instanceInitializers);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ClassBodyStep staticInitializer(String... staticInitializer);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    ClassBodyStep constructor(String... constructors);
 

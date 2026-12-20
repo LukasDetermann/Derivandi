@@ -11,6 +11,7 @@ public interface RecordImportStep
       extends RecordJavaDocStep
 {
    /// [RenderingConfigurationBuilder#withoutAutomaticImports(] To disable automatic importing
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    RecordImportStep import_(String... name);
 

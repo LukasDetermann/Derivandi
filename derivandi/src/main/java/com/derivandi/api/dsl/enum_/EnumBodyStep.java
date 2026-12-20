@@ -12,9 +12,11 @@ import java.util.List;
 public interface EnumBodyStep
       extends EnumRenderable
 {
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    EnumRenderable body(String body);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    EnumBodyStep field(String... fields);
 
@@ -27,6 +29,7 @@ public interface EnumBodyStep
    @Contract(value = "_ -> new", pure = true)
    EnumBodyStep field(List<? extends FieldRenderable> fields);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    EnumBodyStep method(String... methods);
 
@@ -39,6 +42,7 @@ public interface EnumBodyStep
    @Contract(value = "_ -> new", pure = true)
    EnumBodyStep method(List<? extends MethodRenderable> methods);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    EnumBodyStep inner(String... inner);
 
@@ -51,12 +55,15 @@ public interface EnumBodyStep
    @Contract(value = "_ -> new", pure = true)
    EnumBodyStep inner(List<? extends DeclaredRenderable> inner);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    EnumBodyStep instanceInitializer(String... instanceInitializers);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    EnumBodyStep staticInitializer(String... staticInitializer);
 
+   /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
    EnumBodyStep constructor(String... constructors);
 
