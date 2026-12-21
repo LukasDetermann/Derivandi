@@ -128,7 +128,10 @@ public class GenericImpl extends TypeImpl<TypeVariable> implements JavaGeneric
       GenericExtendsStep extendsStep = generic().name(getName());
 
       List<JavaType> bounds = getBounds();
-      if (bounds.isEmpty())
+      if (bounds.isEmpty() ||
+          bounds.size() == 1 &&
+          bounds.getFirst() instanceof JavaClass bound &&
+          "java.lang.Object".equals(bound.getQualifiedName()))
       {
          return extendsStep.renderDeclaration(renderingContext);
       }

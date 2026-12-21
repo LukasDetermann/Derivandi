@@ -4,6 +4,7 @@ import com.derivandi.api.model.JavaClass;
 import com.derivandi.api.model.JavaGeneric;
 import org.junit.jupiter.api.Test;
 
+import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -67,6 +68,22 @@ class GenericTest
                                                                        .getFirst();
 
                                           assertEquals(number, generic.erasure());
+                                       })
+                              .run();
+   }
+
+   @Test
+   void implicitObjectBoundIsNotRendered()
+   {
+      processorTest().withCodeToCompile("GenericsExample.java", "public class GenericsExample<T>{}")
+                              .process(context ->
+                                       {
+                                          JavaGeneric generic = context.getClass("GenericsExample")
+                                                                       .orElseThrow()
+                                                                       .getGenericDeclarations()
+                                                                       .getFirst();
+
+                                          assertEquals("T", generic.renderDeclaration(createRenderingContext()));
                                        })
                               .run();
    }
