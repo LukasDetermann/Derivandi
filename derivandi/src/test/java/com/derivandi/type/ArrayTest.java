@@ -47,6 +47,25 @@ class ArrayTest
    }
 
    @Test
+   void isSameTypeUsesCompilerSemantics()
+   {
+      processorTest().withCodeToCompile("Pojo", """
+                                                class Pojo {
+                                                   <T> void first(T[] values) {}
+                                                   <T> void second(T[] values) {}
+                                                }""")
+                     .process(context ->
+                              {
+                                 JavaClass pojo = context.getClass("Pojo").orElseThrow();
+                                 JavaType firstParameter = pojo.getMethods("first").getFirst().getParameterTypes().getFirst();
+                                 JavaType secondParameter = pojo.getMethods("second").getFirst().getParameterTypes().getFirst();
+
+                                 assertFalse(firstParameter.isSameType(secondParameter));
+                              })
+                     .run();
+   }
+
+   @Test
    void getDirectSuperTypesTest()
    {
       processorTest().process(context ->

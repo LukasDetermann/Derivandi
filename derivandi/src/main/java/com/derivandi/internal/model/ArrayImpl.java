@@ -61,12 +61,6 @@ public final class ArrayImpl extends TypeImpl<ArrayType> implements JavaArray
    }
 
    @Override
-   public boolean isSameType(JavaType type)
-   {
-      return equals(type);
-   }
-
-   @Override
    public JavaArray erasure()
    {
       return adapt(getApi(), ((ArrayType) adapt(getApi()).toTypes().erasure(getMirror())));
