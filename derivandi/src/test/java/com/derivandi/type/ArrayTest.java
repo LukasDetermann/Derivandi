@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -42,6 +43,25 @@ class ArrayTest
                                  JavaClass string = context.getClass("java.lang.String").orElseThrow();
                                  JavaArray stringArray = string.asArray();
                                  assertEquals(string, stringArray.getComponentType());
+                              })
+                     .run();
+   }
+
+   @Test
+   void renderParameterizedComponentType()
+   {
+      processorTest().withCodeToCompile("Pojo", "class Pojo { java.util.List<String>[] values; }")
+                     .process(context ->
+                              {
+                                 JavaArray array = (JavaArray) context.getClass("Pojo")
+                                                                      .orElseThrow()
+                                                                      .getField("values")
+                                                                      .orElseThrow()
+                                                                      .getType();
+
+                                 String rendered = array.renderType(createRenderingContext());
+                                 assertTrue(rendered.contains("String"));
+                                 assertTrue(rendered.endsWith("[]"));
                               })
                      .run();
    }

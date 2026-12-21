@@ -69,7 +69,7 @@ public final class ArrayImpl extends TypeImpl<ArrayType> implements JavaArray
    @Override
    public String renderType(RenderingContext renderingContext)
    {
-      return getComponentType().renderName(renderingContext) + "[]";
+      return getComponentType().renderType(renderingContext) + "[]";
    }
 
    @Override
