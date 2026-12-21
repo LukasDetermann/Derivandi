@@ -72,7 +72,9 @@ public class GenericImpl extends TypeImpl<TypeVariable> implements JavaGeneric
    public Optional<JavaType> getSuper()
    {
       TypeMirror lowerBound = getMirror().getLowerBound();
-      if (lowerBound == null || lowerBound.getKind().equals(TypeKind.NONE))
+      if (lowerBound == null ||
+          lowerBound.getKind().equals(TypeKind.NONE) ||
+          lowerBound.getKind().equals(TypeKind.NULL))
       {
          return Optional.empty();
       }

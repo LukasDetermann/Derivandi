@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GenericTest
 {
@@ -36,5 +37,19 @@ class GenericTest
                                  assertEquals(genericsExample, generic.getEnclosing());
                               })
                      .run();
+   }
+
+   @Test
+   void declaredGenericHasNoSuperType()
+   {
+      processorTest().withCodeToCompile("GenericsExample.java", "public class GenericsExample<T>{}")
+                              .process(context ->
+                                       {
+                                          JavaClass genericsExample = context.getClass("GenericsExample").orElseThrow();
+                                          JavaGeneric generic = genericsExample.getGenericDeclarations().getFirst();
+
+                                          assertTrue(generic.getSuper().isEmpty());
+                                       })
+                              .run();
    }
 }
