@@ -3,8 +3,10 @@ package com.derivandi.type;
 import com.derivandi.api.model.*;
 import org.junit.jupiter.api.Test;
 
+import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class WildcardTest
 {
@@ -48,5 +50,24 @@ class WildcardTest
                                  assertEquals(context.getClass("java.lang.Number").orElseThrow(), wildcard.getSuper().orElseThrow());
                               })
                      .run();
+   }
+
+   @Test
+   void renderParameterizedSuperBound()
+   {
+      processorTest().withCodeToCompile("BoundsExample.java", """
+                                                                       public class BoundsExample {
+                                                                          public java.util.List<? super java.util.List<String>> values;
+                                                                       }
+                                                                       """)
+                              .process(context ->
+                                       {
+                                          JavaClass boundsExample = context.getClass("BoundsExample").orElseThrow();
+                                          JavaInterface listType = (JavaInterface) boundsExample.getField("values").orElseThrow().getType();
+                                          JavaWildcard wildcard = (JavaWildcard) listType.getGenericUsages().get(0);
+
+                                          assertTrue(wildcard.renderType(createRenderingContext()).contains("String"));
+                                       })
+                              .run();
    }
 }

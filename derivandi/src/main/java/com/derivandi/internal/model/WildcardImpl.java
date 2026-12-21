@@ -66,7 +66,7 @@ public class WildcardImpl extends TypeImpl<WildcardType> implements JavaWildcard
       Optional<JavaType> superType = getSuper();
       if (superType.isPresent())
       {
-         return "? super " + superType.get().renderName(renderingContext);
+         return "? super " + superType.get().renderType(renderingContext);
       }
       Optional<JavaType> extendsType = getExtends();
       if (extendsType.isPresent())
