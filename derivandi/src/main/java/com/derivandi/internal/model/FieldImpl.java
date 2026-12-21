@@ -11,6 +11,7 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
 import java.util.Optional;
 
+import static com.derivandi.api.dsl.JavaDsl.annotationValue;
 import static com.derivandi.api.dsl.JavaDsl.field;
 
 public class FieldImpl extends VariableImpl implements JavaField
@@ -51,7 +52,20 @@ public class FieldImpl extends VariableImpl implements JavaField
       {
          return initializationStep.renderDeclaration(renderingContext);
       }
-      return initializationStep.initializer(getConstantValue().orElseThrow().toString())
+      String initializer = switch (getConstantValue().orElseThrow())
+      {
+         case String value -> annotationValue(value).render(renderingContext);
+         case Boolean value -> annotationValue(value).render(renderingContext);
+         case Byte value -> annotationValue(value).render(renderingContext);
+         case Short value -> annotationValue(value).render(renderingContext);
+         case Integer value -> annotationValue(value).render(renderingContext);
+         case Long value -> annotationValue(value).render(renderingContext);
+         case Character value -> annotationValue(value).render(renderingContext);
+         case Float value -> annotationValue(value).render(renderingContext);
+         case Double value -> annotationValue(value).render(renderingContext);
+         default -> throw new IllegalStateException("Unsupported constant value");
+      };
+      return initializationStep.initializer(initializer)
                                .renderDeclaration(renderingContext);
    }
 

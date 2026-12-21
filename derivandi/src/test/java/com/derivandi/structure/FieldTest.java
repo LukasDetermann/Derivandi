@@ -4,6 +4,7 @@ import com.derivandi.api.model.JavaClass;
 import com.derivandi.api.model.JavaField;
 import org.junit.jupiter.api.Test;
 
+import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -47,5 +48,36 @@ class FieldTest
                                  assertEquals(2, field.getConstantValue().orElseThrow());
                               })
                      .run();
+   }
+
+   @Test
+   void renderConstantValues()
+   {
+      processorTest().withCodeToCompile("FieldExample.java", """
+                                                                     public class FieldExample {
+                                                                        public static final String TEXT = "hello";
+                                                                        public static final char QUOTE = '\\'';
+                                                                        public static final long LARGE = 2147483648L;
+                                                                        public static final float DECIMAL = 1.5F;
+                                                                     }
+                                                                     """)
+                              .process(context ->
+                                       {
+                                          JavaClass example = context.getClass("FieldExample").orElseThrow();
+
+                                          assertTrue(example.getField("TEXT").orElseThrow()
+                                                            .renderDeclaration(createRenderingContext())
+                                                            .contains("= \"hello\";"));
+                                          assertTrue(example.getField("QUOTE").orElseThrow()
+                                                            .renderDeclaration(createRenderingContext())
+                                                            .contains("= '\\'';"));
+                                          assertTrue(example.getField("LARGE").orElseThrow()
+                                                            .renderDeclaration(createRenderingContext())
+                                                            .contains("= 2147483648L;"));
+                                          assertTrue(example.getField("DECIMAL").orElseThrow()
+                                                            .renderDeclaration(createRenderingContext())
+                                                            .contains("= 1.5F;"));
+                                       })
+                              .run();
    }
 }
