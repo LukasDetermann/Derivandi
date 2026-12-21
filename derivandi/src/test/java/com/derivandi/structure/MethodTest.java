@@ -97,6 +97,24 @@ class MethodTest
    }
 
    @Test
+   void parameterModifiersDoNotIncludePackagePrivate()
+   {
+      processorTest().withCodeToCompile("MethodExample.java", "public class MethodExample {private void method(String value) {}}")
+                              .process(context ->
+                                       {
+                                          JavaParameter parameter = context.getClass("MethodExample")
+                                                                           .orElseThrow()
+                                                                           .getMethods("method")
+                                                                           .getFirst()
+                                                                           .getParameters()
+                                                                           .getFirst();
+
+                                          assertFalse(parameter.hasModifier(JavaModifier.PACKAGE_PRIVATE));
+                                       })
+                              .run();
+   }
+
+   @Test
    void getParameterTypes()
    {
       processorTest().withCodeToCompile("MethodExample.java", "public class MethodExample {private void varArgsMethod(String... args) {}}")

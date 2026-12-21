@@ -437,7 +437,9 @@ public class ContextImpl
    public static Set<JavaModifier> getModifiers(Element element)
    {
       Set<JavaModifier> result = element.getModifiers().stream().map(ContextImpl::mapModifier).collect(Collectors.toSet());
-      if ((element.getKind().isExecutable() || element.getKind().isDeclaredType() || element.getKind().isVariable()) &&
+      if ((element.getKind().isExecutable() ||
+           element.getKind().isDeclaredType() ||
+           element.getKind().equals(ElementKind.FIELD)) &&
           !result.contains(JavaModifier.PUBLIC) &&
           !result.contains(JavaModifier.PROTECTED) &&
           !result.contains(JavaModifier.PRIVATE))
