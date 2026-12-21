@@ -114,6 +114,17 @@ class MethodDslTest
    }
 
    @Test
+   void throwsRenderableTypes()
+   {
+      assertEquals("MyType foo() throws E, F {}",
+                   JavaDsl.method().resultType("MyType")
+                          .name("foo")
+                          .throws_(JavaDsl.generic("E"))
+                          .throws_(java.util.List.of(JavaDsl.generic("F")))
+                          .renderDeclaration(createRenderingContext()));
+   }
+
+   @Test
    void body()
    {
       assertEquals("""

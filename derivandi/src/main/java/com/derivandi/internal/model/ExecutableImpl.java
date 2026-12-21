@@ -76,12 +76,12 @@ public abstract class ExecutableImpl
       return Optional.of(new ReceiverImpl(getApi(), getMirror().getReceiverType()));
    }
 
-   public List<JavaClass> getThrows()
+   public List<JavaThrownType> getThrows()
    {
       return getMirror().getThrownTypes()
                         .stream()
                         .map(typeMirror -> Adapters.adapt(getApi(), typeMirror))
-                        .map(JavaClass.class::cast)
+                        .map(JavaThrownType.class::cast)
                         .toList();
    }
 

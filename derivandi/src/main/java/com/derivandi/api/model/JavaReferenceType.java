@@ -7,4 +7,4 @@ public sealed interface JavaReferenceType
               ReferenceTypeRenderable
       permits JavaArray,
               JavaDeclared,
-              JavaGeneric {}
+              JavaThrownType {}

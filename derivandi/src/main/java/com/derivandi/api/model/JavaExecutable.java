@@ -42,7 +42,8 @@ public sealed interface JavaExecutable
 
    List<JavaType> getParameterTypes();
 
-   List<JavaClass> getThrows();
+   /// Returns declared exception classes.
+   List<JavaThrownType> getThrows();
 
    /**
     * {@link List#of(Object[])}

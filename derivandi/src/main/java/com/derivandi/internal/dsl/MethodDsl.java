@@ -2,10 +2,10 @@ package com.derivandi.internal.dsl;
 
 
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.dsl.ThrownTypeRenderable;
 import com.derivandi.api.dsl.TypeRenderable;
 import com.derivandi.api.dsl.annotation.AnnotationRenderable;
 import com.derivandi.api.dsl.annotation_usage.AnnotationUsageRenderable;
-import com.derivandi.api.dsl.class_.ClassRenderable;
 import com.derivandi.api.dsl.generic.GenericRenderable;
 import com.derivandi.api.dsl.method.*;
 import com.derivandi.api.dsl.parameter.ParameterRenderable;
@@ -103,11 +103,20 @@ public class MethodDsl
    }
 
    @Override
-   public MethodThrowsStep throws_(List<? extends ClassRenderable> exception)
+   public MethodThrowsStep throws_(ThrownTypeRenderable... exception)
    {
       return addArrayRenderer(new MethodDsl(this),
                               exception,
-                              (renderingContext, classRenderable) -> classRenderable.renderName(renderingContext),
+                              (renderingContext, thrownTypeRenderable) -> thrownTypeRenderable.renderName(renderingContext),
+                              methodDsl -> methodDsl.exceptions::add);
+   }
+
+   @Override
+   public MethodThrowsStep throws_(List<? extends ThrownTypeRenderable> exception)
+   {
+      return addArrayRenderer(new MethodDsl(this),
+                              exception,
+                              (renderingContext, thrownTypeRenderable) -> thrownTypeRenderable.renderName(renderingContext),
                               methodDsl -> methodDsl.exceptions::add);
    }
 

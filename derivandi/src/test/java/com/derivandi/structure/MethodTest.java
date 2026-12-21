@@ -1,5 +1,6 @@
 package com.derivandi.structure;
 
+import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.model.*;
 import org.junit.jupiter.api.Test;
 
@@ -137,6 +138,29 @@ class MethodTest
 
                                  assertEquals(emptyList(), toString.getThrows());
                                  assertEquals(List.of(interruptedException), wait.getThrows());
+                              })
+                     .run();
+   }
+
+   @Test
+   void genericThrows()
+   {
+      processorTest().withCodeToCompile("GenericThrows.java", """
+                                                             class GenericThrows<E extends Exception> {
+                                                                GenericThrows() throws E {}
+                                                                void run() throws E {}
+                                                             }
+                                                             """)
+                     .process(context ->
+                              {
+                                 JavaClass genericThrows = context.getClass("GenericThrows").orElseThrow();
+                                 JavaMethod method = genericThrows.getMethods("run").get(0);
+
+                                 assertInstanceOf(JavaThrownType.class, method.getThrows().get(0));
+                                 assertInstanceOf(JavaThrownType.class,
+                                                  genericThrows.getConstructors().get(0).getThrows().get(0));
+                                 assertTrue(genericThrows.renderDeclaration(RenderingContext.createRenderingContext())
+                                                         .contains("throws E"));
                               })
                      .run();
    }

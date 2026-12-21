@@ -9,7 +9,7 @@ import java.util.Optional;
  * represents the generic parameter at a class, method, constructor etc.
  */
 public non-sealed interface JavaGeneric
-      extends JavaReferenceType,
+      extends JavaThrownType,
               JavaAnnotationable,
               JavaNameable,
               JavaErasable,

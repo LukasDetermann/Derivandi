@@ -1,9 +1,8 @@
 package com.derivandi.api.dsl.constructor;
 
-import com.derivandi.api.dsl.class_.ClassRenderable;
+import com.derivandi.api.dsl.ThrownTypeRenderable;
 import org.jetbrains.annotations.Contract;
 
-import java.util.Arrays;
 import java.util.List;
 
 public interface ConstructorThrowsStep
@@ -14,11 +13,8 @@ public interface ConstructorThrowsStep
    ConstructorThrowsStep throws_(String... exception);
 
    @Contract(value = "_ -> new", pure = true)
-   default ConstructorThrowsStep throws_(ClassRenderable... exception)
-   {
-      return throws_(Arrays.asList(exception));
-   }
+   ConstructorThrowsStep throws_(ThrownTypeRenderable... exception);
 
    @Contract(value = "_ -> new", pure = true)
-   ConstructorThrowsStep throws_(List<? extends ClassRenderable> exception);
+   ConstructorThrowsStep throws_(List<? extends ThrownTypeRenderable> exception);
 }

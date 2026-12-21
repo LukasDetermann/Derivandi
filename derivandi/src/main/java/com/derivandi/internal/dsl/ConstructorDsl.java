@@ -2,6 +2,7 @@ package com.derivandi.internal.dsl;
 
 
 import com.derivandi.api.dsl.RenderingContext;
+import com.derivandi.api.dsl.ThrownTypeRenderable;
 import com.derivandi.api.dsl.annotation_usage.AnnotationUsageRenderable;
 import com.derivandi.api.dsl.class_.ClassRenderable;
 import com.derivandi.api.dsl.constructor.*;
@@ -100,11 +101,20 @@ public class ConstructorDsl
    }
 
    @Override
-   public ConstructorThrowsStep throws_(List<? extends ClassRenderable> exception)
+   public ConstructorThrowsStep throws_(ThrownTypeRenderable... exception)
    {
       return addArrayRenderer(new ConstructorDsl(this),
                               exception,
-                              (renderingContext, classRenderable) -> classRenderable.renderName(renderingContext),
+                              (renderingContext, thrownTypeRenderable) -> thrownTypeRenderable.renderName(renderingContext),
+                              constructorDsl -> constructorDsl.exceptions::add);
+   }
+
+   @Override
+   public ConstructorThrowsStep throws_(List<? extends ThrownTypeRenderable> exception)
+   {
+      return addArrayRenderer(new ConstructorDsl(this),
+                              exception,
+                              (renderingContext, thrownTypeRenderable) -> thrownTypeRenderable.renderName(renderingContext),
                               constructorDsl -> constructorDsl.exceptions::add);
    }
 

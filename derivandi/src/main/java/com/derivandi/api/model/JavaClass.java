@@ -7,6 +7,7 @@ import java.util.Optional;
 
 public non-sealed interface JavaClass
       extends JavaDeclared,
+              JavaThrownType,
               JavaAbstractModifiable,
               JavaStaticModifiable,
               JavaSealable,

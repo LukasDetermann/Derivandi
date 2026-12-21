@@ -108,6 +108,16 @@ class ConstructorDslTest
    }
 
    @Test
+   void throwsRenderableTypes()
+   {
+      assertEquals("MyType() throws E, F {}",
+                   JavaDsl.constructor().type("MyType")
+                          .throws_(JavaDsl.generic("E"))
+                          .throws_(java.util.List.of(JavaDsl.generic("F")))
+                          .renderDeclaration(createRenderingContext()));
+   }
+
+   @Test
    void body()
    {
       assertEquals("""
