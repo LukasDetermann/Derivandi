@@ -1,6 +1,12 @@
 package com.derivandi.api.model;
 
-public interface JavaErasable
+public sealed interface JavaErasable
+      permits JavaArray,
+              JavaClass,
+              JavaGeneric,
+              JavaInterface,
+              JavaRecord,
+              JavaWildcard
 {
    /// Information regarding generics is lost after the compilation. For Example {@code List<String>} becomes {@code List}. This method Does the same.
    /// This can be useful if you want to check if a derivandi implements for example {@link java.util.Collection}

@@ -49,6 +49,29 @@ class RecordTest
    }
 
    @Test
+   void erasure()
+   {
+      processorTest().withCodeToCompile("GenericRecord.java", """
+                                                              record GenericRecord<T>(T value) {}
+                                                              class GenericRecordUsage {
+                                                                 GenericRecord<String> value;
+                                                              }
+                                                              """)
+                     .process(context ->
+                              {
+                                 JavaRecord erased = context.getRecord("GenericRecord").orElseThrow();
+                                 JavaRecord genericRecord = (JavaRecord) context.getClass("GenericRecordUsage")
+                                                                                .orElseThrow()
+                                                                                .getField("value")
+                                                                                .orElseThrow()
+                                                                                .getType();
+
+                                 assertEquals(erased, genericRecord.erasure());
+                              })
+                     .run();
+   }
+
+   @Test
    void capture()
    {
       processorTest().withCodeToCompile("InterpolateGenericsExample.java", """

@@ -117,9 +117,9 @@ public class GenericImpl extends TypeImpl<TypeVariable> implements JavaGeneric
    }
 
    @Override
-   public JavaGeneric erasure()
+   public JavaErasable erasure()
    {
-      return (JavaGeneric) adapt(getApi(), adapt(getApi()).toTypes().erasure(getMirror()));
+      return (JavaErasable) adapt(getApi(), adapt(getApi()).toTypes().erasure(getMirror()));
    }
 
    @Override

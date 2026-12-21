@@ -70,4 +70,24 @@ class WildcardTest
                                        })
                               .run();
    }
+
+   @Test
+   void erasure()
+   {
+      processorTest().withCodeToCompile("BoundsExample.java", """
+                                                                       public class BoundsExample {
+                                                                          public java.util.List<? extends java.util.List<String>> values;
+                                                                       }
+                                                                       """)
+                              .process(context ->
+                                       {
+                                          JavaClass boundsExample = context.getClass("BoundsExample").orElseThrow();
+                                          JavaInterface listType = (JavaInterface) boundsExample.getField("values").orElseThrow().getType();
+                                          JavaWildcard wildcard = (JavaWildcard) listType.getGenericUsages().get(0);
+                                          JavaInterface erasedBound = context.getInterface("java.util.List").orElseThrow();
+
+                                          assertEquals(erasedBound, wildcard.erasure());
+                                       })
+                              .run();
+   }
 }

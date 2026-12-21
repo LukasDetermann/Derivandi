@@ -55,9 +55,9 @@ public class WildcardImpl extends TypeImpl<WildcardType> implements JavaWildcard
    }
 
    @Override
-   public JavaWildcard erasure()
+   public JavaErasable erasure()
    {
-      return (JavaWildcard) Adapters.adapt(getApi(), adapt(getApi()).toTypes().erasure(getMirror()));
+      return (JavaErasable) Adapters.adapt(getApi(), adapt(getApi()).toTypes().erasure(getMirror()));
    }
 
    @Override

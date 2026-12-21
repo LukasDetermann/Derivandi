@@ -52,4 +52,22 @@ class GenericTest
                                        })
                               .run();
    }
+
+   @Test
+   void erasureReturnsBoundType()
+   {
+      processorTest().withCodeToCompile("GenericsExample.java",
+                                                 "public class GenericsExample<T extends Number>{}")
+                              .process(context ->
+                                       {
+                                          JavaClass number = context.getClass("java.lang.Number").orElseThrow();
+                                          JavaGeneric generic = context.getClass("GenericsExample")
+                                                                       .orElseThrow()
+                                                                       .getGenericDeclarations()
+                                                                       .getFirst();
+
+                                          assertEquals(number, generic.erasure());
+                                       })
+                              .run();
+   }
 }

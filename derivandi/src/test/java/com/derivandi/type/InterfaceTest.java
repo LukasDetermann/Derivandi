@@ -13,6 +13,29 @@ import static org.junit.jupiter.api.Assertions.*;
 class InterfaceTest
 {
    @Test
+   void erasure()
+   {
+      processorTest().withCodeToCompile("GenericInterface.java", """
+                                                                interface GenericInterface<T> {}
+                                                                class GenericInterfaceUsage {
+                                                                   GenericInterface<String> value;
+                                                                }
+                                                                """)
+                     .process(context ->
+                              {
+                                 JavaInterface erased = context.getInterface("GenericInterface").orElseThrow();
+                                 JavaInterface parameterized = (JavaInterface) context.getClass("GenericInterfaceUsage")
+                                                                                      .orElseThrow()
+                                                                                      .getField("value")
+                                                                                      .orElseThrow()
+                                                                                      .getType();
+
+                                 assertEquals(erased, parameterized.erasure());
+                              })
+                     .run();
+   }
+
+   @Test
    void withGenerics()
    {
       processorTest().withCodeToCompile("InterpolateGenericsExample.java", """

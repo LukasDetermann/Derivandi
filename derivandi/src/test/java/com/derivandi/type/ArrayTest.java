@@ -67,6 +67,40 @@ class ArrayTest
    }
 
    @Test
+   void erasure()
+   {
+      processorTest().withCodeToCompile("Pojo", "class Pojo { java.util.List<String>[] values; }")
+                     .process(context ->
+                              {
+                                 JavaArray array = (JavaArray) context.getClass("Pojo")
+                                                                      .orElseThrow()
+                                                                      .getField("values")
+                                                                      .orElseThrow()
+                                                                      .getType();
+                                 JavaArray erasedListArray = context.getInterface("java.util.List")
+                                                                    .orElseThrow()
+                                                                    .asArray();
+
+                                 assertEquals(erasedListArray, array.erasure());
+                              })
+                     .run();
+   }
+
+   @Test
+   void intersectionErasure()
+   {
+      processorTest().process(context ->
+                              {
+                                 JavaArray intArray = context.getConstants().getPrimitiveInt().asArray();
+                                 JavaGeneric intersection = (JavaGeneric) intArray.getDirectSuperTypes().getFirst();
+                                 JavaInterface serializable = context.getInterface("java.io.Serializable").orElseThrow();
+
+                                 assertEquals(serializable, intersection.erasure());
+                              })
+                     .run();
+   }
+
+   @Test
    void isSameTypeUsesCompilerSemantics()
    {
       processorTest().withCodeToCompile("Pojo", """

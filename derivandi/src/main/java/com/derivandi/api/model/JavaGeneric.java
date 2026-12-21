@@ -57,5 +57,5 @@ public non-sealed interface JavaGeneric
     * for {@link JavaGeneric}s this means for example {@code T extends Number} -&gt; {@code Number}
     */
    @Override
-   JavaGeneric erasure();
+   JavaErasable erasure();
 }

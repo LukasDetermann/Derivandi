@@ -69,9 +69,9 @@ public class IntersectionImpl extends TypeImpl<IntersectionType> implements Java
    }
 
    @Override
-   public JavaGeneric erasure()
+   public JavaErasable erasure()
    {
-      return (JavaGeneric) adapt(getApi(), adapt(getApi()).toTypes().erasure(getMirror()));
+      return (JavaErasable) adapt(getApi(), adapt(getApi()).toTypes().erasure(getMirror()));
    }
 
    @Override

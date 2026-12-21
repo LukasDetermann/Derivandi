@@ -55,5 +55,5 @@ public non-sealed interface JavaWildcard
     * for {@link JavaWildcard}s this means for example {@code ? extends java.lang.Number} -&gt; {@code java.lang.Number}
     */
    @Override
-   JavaWildcard erasure();
+   JavaErasable erasure();
 }

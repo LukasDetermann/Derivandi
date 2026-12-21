@@ -12,6 +12,30 @@ import static org.junit.jupiter.api.Assertions.*;
 class ClassTest
 {
    @Test
+   void erasure()
+   {
+      processorTest().withCodeToCompile("GenericClass.java",
+                                        """
+                                        class GenericClass<T> {}
+                                        class GenericClassUsage {
+                                           GenericClass<String> value;
+                                        }
+                                        """)
+                     .process(context ->
+                              {
+                                 JavaClass erased = context.getClass("GenericClass").orElseThrow();
+                                 JavaClass parameterized = (JavaClass) context.getClass("GenericClassUsage")
+                                                                              .orElseThrow()
+                                                                              .getField("value")
+                                                                              .orElseThrow()
+                                                                              .getType();
+
+                                 assertEquals(erased, parameterized.erasure());
+                              })
+                     .run();
+   }
+
+   @Test
    void directSupertypesRespectGenericUsage()
    {
       processorTest().withCodeToCompile("GenericSupertypesExample.java", """
