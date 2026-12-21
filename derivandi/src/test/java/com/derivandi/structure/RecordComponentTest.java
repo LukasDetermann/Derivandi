@@ -5,6 +5,7 @@ import com.derivandi.api.model.JavaRecord;
 import com.derivandi.api.model.JavaRecordComponent;
 import org.junit.jupiter.api.Test;
 
+import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -64,5 +65,20 @@ class RecordComponentTest
                                  assertEquals(cLong, id.getType());
                               })
                      .run();
+   }
+
+   @Test
+   void renderParameterizedType()
+   {
+      processorTest().withCodeToCompile("RecordComponentExample.java",
+                                                 "public record RecordComponentExample(java.util.List<String> values) {}")
+                              .process(context ->
+                                       {
+                                          JavaRecord example = context.getRecord("RecordComponentExample").orElseThrow();
+                                          JavaRecordComponent values = example.getRecordComponent("values").orElseThrow();
+
+                                          assertTrue(values.renderDeclaration(createRenderingContext()).contains("String"));
+                                       })
+                              .run();
    }
 }

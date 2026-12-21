@@ -67,7 +67,7 @@ public class RecordComponentDsl
    {
       return setTypeRenderer(new RecordComponentDsl(this),
                              type,
-                             (renderingContext, typeRenderable) -> typeRenderable.renderName(renderingContext),
+                             (renderingContext, typeRenderable) -> typeRenderable.renderType(renderingContext),
                              (recordComponentDsl, function) -> recordComponentDsl.type = function);
    }
 
