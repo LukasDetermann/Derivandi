@@ -236,6 +236,98 @@ class PropertyTest
    }
 
    @Test
+   void overloadedSetterWithMatchingType()
+   {
+      processorTest().withCodeToCompile("Pojo", """
+                                                class Pojo {
+                                                   public String getName() { return ""; }
+                                                   public void setName(String name) {}
+                                                   public void setName(Object name) {}
+                                                }""")
+                     .process(context ->
+                              {
+                                 JavaBeanProperty property = context.getClass("Pojo")
+                                                                    .orElseThrow()
+                                                                    .getProperty("name")
+                                                                    .orElseThrow();
+
+                                 assertTrue(property.isMutable());
+                                 assertEquals("String", ((JavaNameable) property.getSetter().orElseThrow().getParameters()
+                                                                                 .getFirst().getType()).getName());
+                              })
+                     .run();
+   }
+
+   @Test
+   void setterSelection()
+   {
+      processorTest().withCodeToCompile("Pojo", """
+                                                         interface TaskContract {}
+                                                         class Task implements TaskContract {}
+                                                         class Pojo {
+                                                            public Number getAssignable() { return null; }
+                                                            public void setAssignable(Integer value) {}
+
+                                                            public String getSingleMismatch() { return ""; }
+                                                            public void setSingleMismatch(Integer value) {}
+
+                                                            public Number getOverloadedSubtype() { return null; }
+                                                            public void setOverloadedSubtype(Integer value) {}
+                                                            public void setOverloadedSubtype(String value) {}
+
+                                                            public TaskContract getImplemented() { return null; }
+                                                            public void setImplemented(Task value) {}
+                                                            public void setImplemented(String value) {}
+
+                                                            public Task getSingleImplemented() { return null; }
+                                                            public void setSingleImplemented(TaskContract value) {}
+
+                                                            public String getNoMatch() { return ""; }
+                                                            public void setNoMatch(Integer value) {}
+                                                            public void setNoMatch(Double value) {}
+
+                                                            public String getReadOnly() { return ""; }
+                                                         }""")
+                              .process(context ->
+                                       {
+                                          JavaClass pojo = context.getClass("Pojo").orElseThrow();
+
+                                          assertEquals("Integer", ((JavaNameable) pojo.getProperty("assignable")
+                                                                                   .orElseThrow()
+                                                                                   .getSetter()
+                                                                                   .orElseThrow()
+                                                                                   .getParameters()
+                                                                                   .getFirst()
+                                                                                   .getType()).getName());
+                                          assertTrue(pojo.getProperty("singleMismatch").orElseThrow().getSetter().isEmpty());
+                                          assertEquals("Integer", ((JavaNameable) pojo.getProperty("overloadedSubtype")
+                                                                                          .orElseThrow()
+                                                                                          .getSetter()
+                                                                                          .orElseThrow()
+                                                                                          .getParameters()
+                                                                                          .getFirst()
+                                                                                          .getType()).getName());
+                                          assertEquals("Task", ((JavaNameable) pojo.getProperty("implemented")
+                                                                                   .orElseThrow()
+                                                                                   .getSetter()
+                                                                                   .orElseThrow()
+                                                                                   .getParameters()
+                                                                                   .getFirst()
+                                                                                   .getType()).getName());
+                                          assertEquals("TaskContract", ((JavaNameable) pojo.getProperty("singleImplemented")
+                                                                                          .orElseThrow()
+                                                                                          .getSetter()
+                                                                                          .orElseThrow()
+                                                                                          .getParameters()
+                                                                                          .getFirst()
+                                                                                          .getType()).getName());
+                                          assertTrue(pojo.getProperty("noMatch").orElseThrow().getSetter().isEmpty());
+                                          assertTrue(pojo.getProperty("readOnly").orElseThrow().getSetter().isEmpty());
+                                       })
+                              .run();
+   }
+
+   @Test
    void duplicateInterfaceAccessors()
    {
       processorTest().withCodeToCompile("FirstContract", "interface FirstContract { String getName(); void setName(String name); }")

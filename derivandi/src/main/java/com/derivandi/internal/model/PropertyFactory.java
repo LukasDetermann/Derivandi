@@ -22,7 +22,13 @@ public class PropertyFactory
                            AccessorType type,
                            String prefix,
                            String name,
-                           int position) {}
+                           int position) {
+
+      private JavaType getSetterParamType()
+      {
+         return method().getParameters().getFirst().getType();
+      }
+   }
 
    enum AccessorType
    {
@@ -96,7 +102,7 @@ public class PropertyFactory
                .ifPresentOrElse(index ->
                                 {
                                    JavaMethod existing = distinctMethods.get(index);
-                                   if (method.overrides(existing) || isSubtype(method.getResultType(), existing.getResultType()))
+                                   if (method.overrides(existing) || isSubtype(existing.getResultType(), method.getResultType()))
                                    {
                                       distinctMethods.set(index, method);
                                    }
@@ -110,7 +116,7 @@ public class PropertyFactory
       return first;
    }
 
-   private static boolean isSubtype(JavaType subtype, JavaType supertype)
+   private static boolean isSubtype(JavaType supertype, JavaType subtype)
    {
       if (subtype.isSameType(supertype))
       {
@@ -124,29 +130,55 @@ public class PropertyFactory
       {
          return array.isSubtypeOf(supertype);
       }
-      return subtype instanceof JavaGeneric generic && generic.getBounds().stream().anyMatch(bound -> isSubtype(bound, supertype));
+      return subtype instanceof JavaGeneric generic && generic.getBounds().stream().anyMatch(bound -> isSubtype(supertype, bound));
    }
 
    private static Optional<JavaField> findField(Map<String, JavaField> nameField, JavaType type, String name)
    {
       JavaField field = nameField.get(name);
-      if (field == null || !field.getType().isSameType(type))
+      if (field != null && (isSubtype(type, field.getType()) || implements_(field.getType(), type)))
       {
-         return Optional.empty();
+         return Optional.of(field);
       }
-      return Optional.of(field);
+      return Optional.empty();
    }
 
    private static Optional<JavaMethod> findSetter(Map<AccessorType, List<Accessor>> typeAccessors, JavaType type)
    {
       List<Accessor> setters = typeAccessors.get(SETTER);
-      if (setters == null ||
-          setters.size() != 1 ||
-          !setters.get(0).method().getParameters().get(0).getType().isSameType(type))
+      if (setters == null)
       {
          return Optional.empty();
       }
-      return Optional.of(setters.get(0).method());
+      if (setters.size() == 1)
+      {
+         if (isSubtype(type, setters.getFirst().getSetterParamType()) || implements_(setters.getFirst().getSetterParamType(), type))
+         {
+            return Optional.of(setters.getFirst().method());
+         }
+
+         return Optional.empty();
+      }
+      Optional<Accessor> sameType = setters.stream().filter(accessor -> accessor.getSetterParamType().isSameType(type)).findFirst();
+      if (sameType.isPresent())
+      {
+         return Optional.of(sameType.get().method());
+      }
+
+      Optional<Accessor> isSubtype = setters.stream().filter(accessor -> isSubtype(type, accessor.getSetterParamType())).findFirst();
+      if (isSubtype.isPresent())
+      {
+         return Optional.of(isSubtype.get().method());
+      }
+
+      return Optional.empty();
+   }
+
+   private static boolean implements_(JavaType type, JavaType potentialInterface)
+   {
+      return type instanceof JavaInterface javaInterface &&
+             potentialInterface instanceof JavaDeclared javaDeclared &&
+             javaDeclared.getInterfaces().contains(javaInterface);
    }
 
    private static Accessor findGetter(Map<AccessorType, List<Accessor>> typeAccessors)
