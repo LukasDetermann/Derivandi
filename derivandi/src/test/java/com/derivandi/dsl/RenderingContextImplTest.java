@@ -36,6 +36,16 @@ class RenderingContextImplTest
    }
 
    @Test
+   void qualifiedNameUsesCurrentPackageBeforeSplitting()
+   {
+      RenderingContext context = RenderingContext.createRenderingContext();
+      context.setCurrentPackageName("lowercase");
+
+      assertEquals("outer.inner", context.renderName("lowercase.outer.inner"));
+      assertTrue(context.getImports().isEmpty());
+   }
+
+   @Test
    void innerType()
    {
       assertEquals(new QualifiedName("org.example", "Outer.Inner"), splitName("org.example.Outer.Inner"));

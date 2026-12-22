@@ -105,8 +105,7 @@ public class RenderingContextImpl
    public String renderName(String qualifiedName)
    {
       // The string parameter is not validated. The compiler validates the generated source code.
-      QualifiedName splitName = splitName(qualifiedName);
-      return renderName(splitName.packageName(), splitName.typeName());
+      return importContext.renderName(qualifiedName);
    }
 
    /// Splits a qualified name for rendering only.

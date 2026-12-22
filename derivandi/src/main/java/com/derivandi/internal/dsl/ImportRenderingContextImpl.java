@@ -148,6 +148,23 @@ public class ImportRenderingContextImpl
       return name.typeName();
    }
 
+   public String renderName(String qualifiedName)
+   {
+      requireNonNull(qualifiedName);
+
+      if (currentPackageName != null && !currentPackageName.isEmpty())
+      {
+         String prefix = currentPackageName + ".";
+         if (qualifiedName.startsWith(prefix))
+         {
+            return renderName(currentPackageName, qualifiedName.substring(prefix.length()));
+         }
+      }
+
+      QualifiedName name = RenderingContextImpl.splitName(qualifiedName);
+      return renderName(name.packageName(), name.typeName());
+   }
+
    void setCurrentPackageName(String currentPackageName)
    {
       this.currentPackageName = currentPackageName;
