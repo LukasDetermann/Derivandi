@@ -8,9 +8,9 @@ import java.util.Optional;
 
 public class AnnotationValueAdapter
 {
-   private final JavaAnnotationValue annotationValue;
+   private final JavaAnnotationValue<Object> annotationValue;
 
-   AnnotationValueAdapter(JavaAnnotationValue annotationValue)
+   AnnotationValueAdapter(JavaAnnotationValue<Object> annotationValue)
    {
       this.annotationValue = annotationValue;
    }

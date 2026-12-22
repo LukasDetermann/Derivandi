@@ -356,7 +356,7 @@ public abstract class AnnotationValueImpl<R>
    @Override
    public boolean equals(Object other)
    {
-      return other instanceof JavaAnnotationValue annotationValue1 &&
+      return other instanceof JavaAnnotationValue<?> annotationValue1 &&
              Objects.equals(getValue(), annotationValue1.getValue());
    }
 

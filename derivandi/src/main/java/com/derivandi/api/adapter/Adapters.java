@@ -31,7 +31,7 @@ public interface Adapters
       return new AnnotationUsageAdapter(annotationUsage);
    }
 
-   static AnnotationValueAdapter adapt(JavaAnnotationValue annotationValue)
+   static AnnotationValueAdapter adapt(JavaAnnotationValue<Object> annotationValue)
    {
       return new AnnotationValueAdapter(annotationValue);
    }
@@ -369,24 +369,24 @@ public interface Adapters
    }
 
    ///
-   /// @param value usualy from [javax.lang.model.element.AnnotationMirror#getElementValues]
-   /// @param valueOrDefault usualy from [javax.lang.model.util.Elements#getElementValuesWithDefaults]
+   /// @param explicitValue usualy from [javax.lang.model.element.AnnotationMirror#getElementValues]
+   /// @param value usualy from [javax.lang.model.util.Elements#getElementValuesWithDefaults]
    static JavaAnnotationValue<Object> adapt(SimpleContext context,
-                                            @Nullable AnnotationValue value,
-                                            @NotNull AnnotationValue valueOrDefault)
+                                            @Nullable AnnotationValue explicitValue,
+                                            @NotNull AnnotationValue value)
    {
       //noinspection DataFlowIssue,unchecked
-      return (JavaAnnotationValue<Object>) valueOrDefault.accept(new AbstractAnnotationValueVisitor14<JavaAnnotationValue<? extends Object>, Void>()
+      return (JavaAnnotationValue<Object>) value.accept(new AbstractAnnotationValueVisitor14<JavaAnnotationValue<? extends Object>, Void>()
       {
          @Override
          public JavaAnnotationValue<Boolean> visitBoolean(boolean b, Void unused)
          {
             return new AnnotationValueImpl.BooleanValueImpl(context,
+                                                            explicitValue,
+                                                            ofNullable(explicitValue).map(AnnotationValue::getValue)
+                                                                                     .map(Boolean.class::cast)
+                                                                                     .orElse(null),
                                                             value,
-                                                            ofNullable(value).map(AnnotationValue::getValue)
-                                                                             .map(Boolean.class::cast)
-                                                                             .orElse(null),
-                                                            valueOrDefault,
                                                             b);
          }
 
@@ -394,11 +394,11 @@ public interface Adapters
          public JavaAnnotationValue<Byte> visitByte(byte b, Void unused)
          {
             return new AnnotationValueImpl.ByteValueImpl(context,
+                                                         explicitValue,
+                                                         ofNullable(explicitValue).map(AnnotationValue::getValue)
+                                                                                  .map(Byte.class::cast)
+                                                                                  .orElse(null),
                                                          value,
-                                                         ofNullable(value).map(AnnotationValue::getValue)
-                                                                          .map(Byte.class::cast)
-                                                                          .orElse(null),
-                                                         valueOrDefault,
                                                          b);
          }
 
@@ -406,11 +406,11 @@ public interface Adapters
          public JavaAnnotationValue<Character> visitChar(char c, Void unused)
          {
             return new AnnotationValueImpl.CharacterValueImpl(context,
+                                                              explicitValue,
+                                                              ofNullable(explicitValue).map(AnnotationValue::getValue)
+                                                                                       .map(Character.class::cast)
+                                                                                       .orElse(null),
                                                               value,
-                                                              ofNullable(value).map(AnnotationValue::getValue)
-                                                                               .map(Character.class::cast)
-                                                                               .orElse(null),
-                                                              valueOrDefault,
                                                               c);
          }
 
@@ -418,11 +418,11 @@ public interface Adapters
          public JavaAnnotationValue<Double> visitDouble(double d, Void unused)
          {
             return new AnnotationValueImpl.DoubleValueImpl(context,
+                                                           explicitValue,
+                                                           ofNullable(explicitValue).map(AnnotationValue::getValue)
+                                                                                    .map(Double.class::cast)
+                                                                                    .orElse(null),
                                                            value,
-                                                           ofNullable(value).map(AnnotationValue::getValue)
-                                                                            .map(Double.class::cast)
-                                                                            .orElse(null),
-                                                           valueOrDefault,
                                                            d);
          }
 
@@ -430,11 +430,11 @@ public interface Adapters
          public JavaAnnotationValue<Float> visitFloat(float f, Void unused)
          {
             return new AnnotationValueImpl.FloatValueImpl(context,
+                                                          explicitValue,
+                                                          ofNullable(explicitValue).map(AnnotationValue::getValue)
+                                                                                   .map(Float.class::cast)
+                                                                                   .orElse(null),
                                                           value,
-                                                          ofNullable(value).map(AnnotationValue::getValue)
-                                                                           .map(Float.class::cast)
-                                                                           .orElse(null),
-                                                          valueOrDefault,
                                                           f);
          }
 
@@ -442,11 +442,11 @@ public interface Adapters
          public JavaAnnotationValue<Integer> visitInt(int i, Void unused)
          {
             return new AnnotationValueImpl.IntegerValueImpl(context,
+                                                            explicitValue,
+                                                            ofNullable(explicitValue).map(AnnotationValue::getValue)
+                                                                                     .map(Integer.class::cast)
+                                                                                     .orElse(null),
                                                             value,
-                                                            ofNullable(value).map(AnnotationValue::getValue)
-                                                                             .map(Integer.class::cast)
-                                                                             .orElse(null),
-                                                            valueOrDefault,
                                                             i);
          }
 
@@ -454,11 +454,11 @@ public interface Adapters
          public JavaAnnotationValue<Long> visitLong(long i, Void unused)
          {
             return new AnnotationValueImpl.LongValueImpl(context,
+                                                         explicitValue,
+                                                         ofNullable(explicitValue).map(AnnotationValue::getValue)
+                                                                                  .map(Long.class::cast)
+                                                                                  .orElse(null),
                                                          value,
-                                                         ofNullable(value).map(AnnotationValue::getValue)
-                                                                          .map(Long.class::cast)
-                                                                          .orElse(null),
-                                                         valueOrDefault,
                                                          i);
          }
 
@@ -466,11 +466,11 @@ public interface Adapters
          public JavaAnnotationValue<Short> visitShort(short s, Void unused)
          {
             return new AnnotationValueImpl.ShortValueImpl(context,
+                                                          explicitValue,
+                                                          ofNullable(explicitValue).map(AnnotationValue::getValue)
+                                                                                   .map(Short.class::cast)
+                                                                                   .orElse(null),
                                                           value,
-                                                          ofNullable(value).map(AnnotationValue::getValue)
-                                                                           .map(Short.class::cast)
-                                                                           .orElse(null),
-                                                          valueOrDefault,
                                                           s);
          }
 
@@ -478,11 +478,11 @@ public interface Adapters
          public JavaAnnotationValue<String> visitString(String s, Void unused)
          {
             return new AnnotationValueImpl.StringValueImpl(context,
+                                                           explicitValue,
+                                                           ofNullable(explicitValue).map(AnnotationValue::getValue)
+                                                                                    .map(String.class::cast)
+                                                                                    .orElse(null),
                                                            value,
-                                                           ofNullable(value).map(AnnotationValue::getValue)
-                                                                            .map(String.class::cast)
-                                                                            .orElse(null),
-                                                           valueOrDefault,
                                                            s);
          }
 
@@ -490,12 +490,12 @@ public interface Adapters
          public JavaAnnotationValue<JavaType> visitType(TypeMirror t, Void unused)
          {
             return new AnnotationValueImpl.TypeValueImpl(context,
+                                                         explicitValue,
+                                                         ofNullable(explicitValue).map(AnnotationValue::getValue)
+                                                                                  .map(TypeMirror.class::cast)
+                                                                                  .map(typeMirror -> adapt(context, typeMirror))
+                                                                                  .orElse(null),
                                                          value,
-                                                         ofNullable(value).map(AnnotationValue::getValue)
-                                                                          .map(TypeMirror.class::cast)
-                                                                          .map(typeMirror -> adapt(context, typeMirror))
-                                                                          .orElse(null),
-                                                         valueOrDefault,
                                                          adapt(context, t));
          }
 
@@ -503,13 +503,13 @@ public interface Adapters
          public JavaAnnotationValue<JavaEnumConstant> visitEnumConstant(VariableElement c, Void unused)
          {
             return new AnnotationValueImpl.EnumValueImpl(context,
+                                                         explicitValue,
+                                                         ofNullable(explicitValue).map(AnnotationValue::getValue)
+                                                                                  .map(VariableElement.class::cast)
+                                                                                  .map(variableElement -> adapt(context, variableElement))
+                                                                                  .map(JavaEnumConstant.class::cast)
+                                                                                  .orElse(null),
                                                          value,
-                                                         ofNullable(value).map(AnnotationValue::getValue)
-                                                                          .map(VariableElement.class::cast)
-                                                                          .map(variableElement -> adapt(context, variableElement))
-                                                                          .map(JavaEnumConstant.class::cast)
-                                                                          .orElse(null),
-                                                         valueOrDefault,
                                                          ((JavaEnumConstant) adapt(context, c)));
          }
 
@@ -517,14 +517,14 @@ public interface Adapters
          public JavaAnnotationValue<JavaAnnotationUsage> visitAnnotation(AnnotationMirror a, Void unused)
          {
             return new AnnotationValueImpl.AnnotationUsageValueImpl(context,
+                                                                    explicitValue,
+                                                                    ofNullable(explicitValue).map(AnnotationValue::getValue)
+                                                                                             .map(AnnotationMirror.class::cast)
+                                                                                             .map(annotationMirror -> adapt(context,
+                                                                                                                            null,
+                                                                                                                            annotationMirror))
+                                                                                             .orElse(null),
                                                                     value,
-                                                                    ofNullable(value).map(AnnotationValue::getValue)
-                                                                                     .map(AnnotationMirror.class::cast)
-                                                                                     .map(annotationMirror -> adapt(context,
-                                                                                                                    null,
-                                                                                                                    annotationMirror))
-                                                                                     .orElse(null),
-                                                                    valueOrDefault,
                                                                     adapt(context, null, a));
          }
 
@@ -533,26 +533,26 @@ public interface Adapters
          {
             //noinspection unchecked,rawtypes
             return new AnnotationValueImpl.ValuesImpl(context,
+                                                      explicitValue,
+                                                      ofNullable(explicitValue).map(AnnotationValue::getValue)
+                                                                               .map(obj ->
+                                                                                    {
+                                                                                       //noinspection unchecked
+                                                                                       return ((List<AnnotationValue>) obj);
+                                                                                    })
+                                                                               .map(annotationValues ->
+                                                                                          annotationValues.stream()
+                                                                                                          .map(annotationValue ->
+                                                                                                                     adapt(context,
+                                                                                                                           annotationValue,
+                                                                                                                           annotationValue))
+                                                                                                          .toList())
+                                                                               .orElse(null),
                                                       value,
-                                                      ofNullable(value).map(AnnotationValue::getValue)
-                                                                       .map(obj ->
-                                                                            {
-                                                                               //noinspection unchecked
-                                                                               return ((List<AnnotationValue>) obj);
-                                                                            })
-                                                                       .map(annotationValues ->
-                                                                                  annotationValues.stream()
-                                                                                                  .map(annotationValue ->
-                                                                                                             adapt(context,
-                                                                                                                   annotationValue,
-                                                                                                                   annotationValue))
-                                                                                                  .toList())
-                                                                       .orElse(null),
-                                                      valueOrDefault,
                                                       vals.stream()
                                                           .map(annotationValue ->
                                                                      adapt(context,
-                                                                           value == null ? null : annotationValue,
+                                                                           explicitValue == null ? null : annotationValue,
                                                                            annotationValue))
                                                           .toList());
          }

@@ -247,7 +247,7 @@ class AnnotationValueDslTest
    @Test
    void c_annotationValuesNull()
    {
-      assertThrows(NullPointerException.class, () -> JavaDsl.annotationValue(((JavaAnnotationValue) null)).render(createRenderingContext()));
+      assertThrows(NullPointerException.class, () -> JavaDsl.annotationValue(((JavaAnnotationValue<Object>) null)).render(createRenderingContext()));
    }
 
    @Test

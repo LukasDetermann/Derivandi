@@ -91,7 +91,7 @@ public class AnnotationUsageImpl
    {
       AnnotationUsageNameStep nameStep = annotationUsage().type(getAnnotation());
 
-      for (Map.Entry<? extends JavaMethod, ? extends JavaAnnotationValue> entry : getValues().entrySet())
+      for (Map.Entry<? extends JavaMethod, ? extends JavaAnnotationValue<?>> entry : getValues().entrySet())
       {
          nameStep = nameStep.name(entry.getKey().getName()).value(entry.getValue());
       }

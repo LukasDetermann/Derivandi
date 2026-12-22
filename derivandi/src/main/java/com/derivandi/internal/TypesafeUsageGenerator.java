@@ -120,7 +120,7 @@ public class TypesafeUsageGenerator
                                            """))
                      .method(method().annotate(OVERRIDE_USAGE)
                                      .public_()
-                                     .resultType(interface_().package_("java.util").name("Map").genericUsage("JavaMethod", "JavaAnnotationValue"))
+                                     .resultType(interface_().package_("java.util").name("Map").genericUsage("JavaMethod", "JavaAnnotationValue<Object>"))
                                      .name("getValues")
                                      .body("return %s.getValues();".formatted(fieldName)))
                      .method(method().annotate(OVERRIDE_USAGE)

@@ -69,9 +69,10 @@ class TypesafeUsageGeneratorTest
 
                                  List<String> expectedApiTypes = List.of(
                                        "implements %s".formatted(JavaAnnotationUsage.class.getSimpleName()),
-                                       "%s<%s, %s> getValues()".formatted(Map.class.getSimpleName(),
-                                                                          JavaMethod.class.getSimpleName(),
-                                                                          JavaAnnotationValue.class.getSimpleName()),
+                                       "%s<%s, %s<%s>> getValues()".formatted(Map.class.getSimpleName(),
+                                                                              JavaMethod.class.getSimpleName(),
+                                                                              JavaAnnotationValue.class.getSimpleName(),
+                                                                              Object.class.getSimpleName()),
                                        methodSignature(JavaAnnotation.class, "getAnnotation"),
                                        methodSignature(JavaOrigin.class, "getOrigin"),
                                        "%s renderDeclaration(%s renderingContext)".formatted(String.class.getSimpleName(),

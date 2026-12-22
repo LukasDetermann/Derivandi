@@ -493,7 +493,7 @@ class AnnotationUsageTest
                                  JavaClass cClass = context.getClass("AnnotationUsageExample").orElseThrow();
                                  JavaField field = cClass.getField("testField").orElseThrow();
                                  JavaAnnotationUsage overwrittenStringValue = field.getAnnotationUsages().get(0);
-                                 JavaAnnotationValue annotationValue = overwrittenStringValue.getValue("stingValue").orElseThrow();
+                                 JavaAnnotationValue<Object> annotationValue = overwrittenStringValue.getValue("stingValue").orElseThrow();
                                  assertFalse(annotationValue.isExplicit());
                                  assertEquals("custom Value", annotationValue.getValue());
                               })

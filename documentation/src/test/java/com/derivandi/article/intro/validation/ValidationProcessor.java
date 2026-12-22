@@ -25,8 +25,7 @@ public class ValidationProcessor extends DerivandiProcessor {
       for (JavaDeclared annotated : context.getDeclaredAnnotatedWith(staticInterface)) {
 
          JavaAnnotationUsage staticInterfaceUsage = annotated.getFirstUsageOf(staticInterface).orElseThrow();
-         JavaAnnotationValue value = staticInterfaceUsage.getValue("value").orElseThrow();
-         JavaType usedType = ((JavaAnnotationValue.TypeValue) value).getValue();
+         JavaType usedType = staticInterfaceUsage.getTypeValue("value").orElseThrow();
 
          if (!(usedType instanceof JavaInterface interfaceToImplement)) {
             context.logAndRaiseErrorAt(annotated, "Not an Interface");

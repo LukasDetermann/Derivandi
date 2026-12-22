@@ -48,7 +48,7 @@ class ResultTest
 
                                  List<JavaAnnotationUsage> usages = cReturn.getAnnotationUsages();
                                  assertEquals(1, usages.size());
-                                 JavaAnnotationValue annotationValue = usages.get(0).getValue("value").orElseThrow();
+                                 JavaAnnotationValue<Object> annotationValue = usages.get(0).getValue("value").orElseThrow();
                                  assertEquals(2, annotationValue.getValue());
                               })
                      .run();
