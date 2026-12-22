@@ -6,8 +6,8 @@ public interface RequiresModifierStep
       extends RequiresNameStep
 {
    @Contract(value = " -> new", pure = true)
-   RequiresNameStep transitive();
+   RequiresModifierStep transitive();
 
    @Contract(value = " -> new", pure = true)
-   RequiresNameStep static_();
+   RequiresModifierStep static_();
 }

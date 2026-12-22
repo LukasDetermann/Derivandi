@@ -4,7 +4,6 @@ package com.derivandi.internal.dsl;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.module.ModuleRenderable;
 import com.derivandi.api.dsl.requires.RequiresModifierStep;
-import com.derivandi.api.dsl.requires.RequiresNameStep;
 import com.derivandi.api.dsl.requires.RequiresRenderable;
 
 import static com.derivandi.internal.dsl.DslSupport.setType;
@@ -14,27 +13,29 @@ public class RequiresDsl
       implements RequiresModifierStep,
                  RequiresRenderable
 {
-   private String modifier;
+   private boolean isStatic;
+   private boolean isTransitive;
    private Renderable dependency;
 
    public RequiresDsl() {}
 
    private RequiresDsl(RequiresDsl other)
    {
-      this.modifier = other.modifier;
+      this.isStatic = other.isStatic;
+      this.isTransitive = other.isTransitive;
       this.dependency = other.dependency;
    }
 
    @Override
-   public RequiresNameStep transitive()
+   public RequiresModifierStep transitive()
    {
-      return setType(new RequiresDsl(this), "transitive", (requiresDsl, s) -> requiresDsl.modifier = s);
+      return setType(new RequiresDsl(this), "transitive", (requiresDsl, s) -> requiresDsl.isTransitive = true);
    }
 
    @Override
-   public RequiresNameStep static_()
+   public RequiresModifierStep static_()
    {
-      return setType(new RequiresDsl(this), "static", (requiresDsl, s) -> requiresDsl.modifier = s);
+      return setType(new RequiresDsl(this), "static", (requiresDsl, s) -> requiresDsl.isStatic = true);
    }
 
    @Override
@@ -57,10 +58,13 @@ public class RequiresDsl
    {
       StringBuilder sb = new StringBuilder();
       sb.append("requires ");
-      if (modifier != null)
+      if (isTransitive)
       {
-         sb.append(modifier);
-         sb.append(' ');
+         sb.append("transitive ");
+      }
+      if (isStatic)
+      {
+         sb.append("static ");
       }
       sb.append(dependency.render(renderingContext));
       sb.append(';');

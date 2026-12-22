@@ -1,11 +1,13 @@
 package com.derivandi.structure;
 
 import com.derivandi.api.model.JavaModule;
+import com.derivandi.api.model.JavaRequires;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.util.Objects;
 
+import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static java.util.stream.Collectors.joining;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -71,6 +73,28 @@ class ModuleTest
                                                     .stream()
                                                     .map(Objects::toString)
                                                     .collect(joining(", ")));
+                              })
+                     .run();
+   }
+
+   @Test
+   void renderRequiresStaticTransitive()
+   {
+      processorTest().withCodeToCompile("module-info.java",
+                                        "module test.module { requires transitive static java.compiler; }")
+                     .process(context ->
+                              {
+                                 JavaModule module = context.getModule("test.module").orElseThrow();
+                                 String rendered = module.getDirectives()
+                                                          .stream()
+                                                          .filter(JavaRequires.class::isInstance)
+                                                          .map(JavaRequires.class::cast)
+                                                          .filter(requires -> requires.getDependency().getQualifiedName().equals("java.compiler"))
+                                                          .findFirst()
+                                                          .orElseThrow(() -> new AssertionError(module.getDirectives().toString()))
+                                                          .renderDeclaration(createRenderingContext());
+
+                                 assertEquals("requires transitive static java.compiler;", rendered);
                               })
                      .run();
    }

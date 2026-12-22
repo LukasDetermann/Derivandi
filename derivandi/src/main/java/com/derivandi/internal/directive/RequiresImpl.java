@@ -2,7 +2,7 @@ package com.derivandi.internal.directive;
 
 import com.derivandi.api.adapter.Adapters;
 import com.derivandi.api.dsl.RenderingContext;
-import com.derivandi.api.dsl.requires.RequiresNameStep;
+import com.derivandi.api.dsl.requires.RequiresModifierStep;
 import com.derivandi.api.model.JavaModule;
 import com.derivandi.api.model.JavaRequires;
 import com.derivandi.api.processor.SimpleContext;
@@ -49,18 +49,14 @@ public class RequiresImpl extends DirectiveImpl implements JavaRequires
    @Override
    public String renderDeclaration(RenderingContext renderingContext)
    {
-      RequiresNameStep nameStep;
+      RequiresModifierStep nameStep = requires();
       if (isStatic())
       {
-         nameStep = requires().static_();
+         nameStep = nameStep.static_();
       }
-      else if (isTransitive())
+      if (isTransitive())
       {
-         nameStep = requires().transitive();
-      }
-      else
-      {
-         nameStep = requires();
+         nameStep = nameStep.transitive();
       }
       return nameStep.dependency(getDependency()).renderDeclaration(renderingContext);
    }
