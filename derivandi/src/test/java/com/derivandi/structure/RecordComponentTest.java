@@ -71,14 +71,40 @@ class RecordComponentTest
    void renderParameterizedType()
    {
       processorTest().withCodeToCompile("RecordComponentExample.java",
-                                                 "public record RecordComponentExample(java.util.List<String> values) {}")
-                              .process(context ->
-                                       {
-                                          JavaRecord example = context.getRecord("RecordComponentExample").orElseThrow();
-                                          JavaRecordComponent values = example.getRecordComponent("values").orElseThrow();
+                                        "public record RecordComponentExample(java.util.List<String> values) {}")
+                     .process(context ->
+                              {
+                                 JavaRecord example = context.getRecord("RecordComponentExample").orElseThrow();
+                                 JavaRecordComponent values = example.getRecordComponent("values").orElseThrow();
 
-                                          assertTrue(values.renderDeclaration(createRenderingContext()).contains("String"));
-                                       })
-                              .run();
+                                 assertTrue(values.renderDeclaration(createRenderingContext()).contains("String"));
+                              })
+                     .run();
+   }
+
+   @Test
+   void genericUsageRespectsRecordComponentTypes()
+   {
+      processorTest().withCodeToCompile("GenericRecordUsage.java",
+                                        """
+                                        record GenericRecord<T>(T value) {}
+                                        class GenericRecordUsage {
+                                           GenericRecord<String> record;
+                                        }
+                                        """)
+                     .process(context ->
+                              {
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaRecord record = (JavaRecord) context.getClass("GenericRecordUsage")
+                                                                         .orElseThrow()
+                                                                         .getField("record")
+                                                                         .orElseThrow()
+                                                                         .getType();
+                                 JavaRecordComponent component = record.getRecordComponent("value").orElseThrow();
+
+                                 assertEquals(string, component.getType());
+                                 assertEquals(string, component.getGetter().getResultType());
+                              })
+                     .run();
    }
 }

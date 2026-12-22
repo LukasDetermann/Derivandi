@@ -11,6 +11,7 @@ import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;
+import javax.lang.model.type.ExecutableType;
 import javax.lang.model.type.TypeMirror;
 import java.util.List;
 
@@ -38,7 +39,11 @@ public class RecordImpl
    {
       return getElement().getRecordComponents()
                          .stream()
-                         .map(recordComponentElement -> adapt(getApi(), recordComponentElement))
+                         .map(recordComponentElement -> adapt(getApi(),
+                                                              recordComponentElement,
+                                                              adapt(getApi()).toTypes().asMemberOf(getMirror(), recordComponentElement),
+                                                              (ExecutableType) adapt(getApi()).toTypes().asMemberOf(getMirror(),
+                                                                                                                    recordComponentElement.getAccessor())))
                          .toList();
    }
 

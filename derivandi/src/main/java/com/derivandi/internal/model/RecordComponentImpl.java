@@ -19,12 +19,17 @@ public class RecordComponentImpl implements JavaRecordComponent
    private final RecordComponentElement recordComponentElement;
    private final SimpleContext context;
    private final TypeMirror typeMirror;
+   private final ExecutableType accessorType;
 
-   public RecordComponentImpl(SimpleContext context, RecordComponentElement recordComponentElement)
+   public RecordComponentImpl(SimpleContext context,
+                              RecordComponentElement recordComponentElement,
+                              TypeMirror typeMirror,
+                              ExecutableType accessorType)
    {
-      this.typeMirror = recordComponentElement.asType();
       this.context = context;
       this.recordComponentElement = recordComponentElement;
+      this.typeMirror = typeMirror;
+      this.accessorType = accessorType;
    }
 
    @Override
@@ -48,13 +53,13 @@ public class RecordComponentImpl implements JavaRecordComponent
    @Override
    public JavaType getType()
    {
-      return adapt(getApi(), getElement().asType());
+      return adapt(getApi(), getMirror());
    }
 
    @Override
    public JavaMethod getGetter()
    {
-      return (JavaMethod) adapt(getApi(), getElement().getAccessor(), (ExecutableType) getElement().getAccessor().asType());
+      return (JavaMethod) adapt(getApi(), getElement().getAccessor(), accessorType);
    }
 
    @Override

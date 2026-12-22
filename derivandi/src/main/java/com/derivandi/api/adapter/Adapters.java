@@ -178,7 +178,27 @@ public interface Adapters
 
    static JavaRecordComponent adapt(SimpleContext context, RecordComponentElement recordComponentElement)
    {
-      return new RecordComponentImpl(context, recordComponentElement);
+      return adapt(context,
+                   recordComponentElement,
+                   recordComponentElement.asType(),
+                   (ExecutableType) recordComponentElement.getAccessor().asType());
+   }
+
+   /**
+    * Adapts a record component using its type and accessor type in the record's usage context.
+    *
+    * @param context        the API context
+    * @param element        the record component declaration
+    * @param typeMirror     the component type to expose, including use-site substitutions
+    * @param accessorType the accessor type to expose, including use-site substitutions
+    * @return the adapted record component
+    */
+   static JavaRecordComponent adapt(SimpleContext context,
+                                   RecordComponentElement element,
+                                   TypeMirror typeMirror,
+                                   ExecutableType accessorType)
+   {
+      return new RecordComponentImpl(context, element, typeMirror, accessorType);
    }
 
    static JavaModule adapt(SimpleContext context, ModuleElement moduleElement)
