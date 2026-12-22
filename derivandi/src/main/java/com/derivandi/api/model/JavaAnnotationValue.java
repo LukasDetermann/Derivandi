@@ -5,9 +5,17 @@ import com.derivandi.api.dsl.annotation_value.AnnotationValueRenderable;
 import java.util.List;
 import java.util.Optional;
 
-public sealed interface JavaAnnotationValue
+public sealed interface JavaAnnotationValue<T>
       extends AnnotationValueRenderable
 {
+   T getValue();
+
+   /// was this value explicitly used?
+   boolean isExplicit();
+
+   /// returns the value explicitly written in the souce, if present
+   Optional<T> getExplicitValue();
+
    /**
     * Compares this annotation value with another annotation value by value.
     */
@@ -19,8 +27,6 @@ public sealed interface JavaAnnotationValue
     */
    @Override
    int hashCode();
-
-   Object getValue();
 
    default String asString() throws IllegalStateException
    {
@@ -82,143 +88,47 @@ public sealed interface JavaAnnotationValue
       throw new IllegalStateException();
    }
 
-   default List<JavaAnnotationValue> asValues() throws IllegalStateException
+   default List<JavaAnnotationValue<Object>> asValues() throws IllegalStateException
    {
       throw new IllegalStateException();
    }
 
-   /// is this the default value specified in the annotation?
-   boolean isDefault();
-
-   Optional<? extends Object> getExplicitValue();
-
    non-sealed interface StringValue
-         extends JavaAnnotationValue
-   {
-      @Override
-      String getValue();
-
-      @Override
-      Optional<String> getExplicitValue();
-   }
+         extends JavaAnnotationValue<String> {}
 
    non-sealed interface BooleanValue
-         extends JavaAnnotationValue
-   {
-      @Override
-      Boolean getValue();
-
-      @Override
-      Optional<Boolean> getExplicitValue();
-   }
+         extends JavaAnnotationValue<Boolean> {}
 
    non-sealed interface ByteValue
-         extends JavaAnnotationValue
-   {
-      @Override
-      Byte getValue();
-
-      @Override
-      Optional<Byte> getExplicitValue();
-   }
+         extends JavaAnnotationValue<Byte> {}
 
    non-sealed interface ShortValue
-         extends JavaAnnotationValue
-   {
-      @Override
-      Short getValue();
-
-      @Override
-      Optional<Short> getExplicitValue();
-   }
+         extends JavaAnnotationValue<Short> {}
 
    non-sealed interface IntegerValue
-         extends JavaAnnotationValue
-   {
-      @Override
-      Integer getValue();
-
-      @Override
-      Optional<Integer> getExplicitValue();
-   }
+         extends JavaAnnotationValue<Integer> {}
 
    non-sealed interface LongValue
-         extends JavaAnnotationValue
-   {
-      @Override
-      Long getValue();
-
-      @Override
-      Optional<Long> getExplicitValue();
-   }
+         extends JavaAnnotationValue<Long> {}
 
    non-sealed interface CharacterValue
-         extends JavaAnnotationValue
-   {
-      @Override
-      Character getValue();
-
-      @Override
-      Optional<Character> getExplicitValue();
-   }
+         extends JavaAnnotationValue<Character> {}
 
    non-sealed interface FloatValue
-         extends JavaAnnotationValue
-   {
-      @Override
-      Float getValue();
-
-      @Override
-      Optional<Float> getExplicitValue();
-   }
+         extends JavaAnnotationValue<Float> {}
 
    non-sealed interface DoubleValue
-         extends JavaAnnotationValue
-   {
-      @Override
-      Double getValue();
-
-      @Override
-      Optional<Double> getExplicitValue();
-   }
+         extends JavaAnnotationValue<Double> {}
 
    non-sealed interface TypeValue
-         extends JavaAnnotationValue
-   {
-      @Override
-      JavaType getValue();
-
-      @Override
-      Optional<JavaType> getExplicitValue();
-   }
+         extends JavaAnnotationValue<JavaType> {}
 
    non-sealed interface EnumValue
-         extends JavaAnnotationValue
-   {
-      @Override
-      JavaEnumConstant getValue();
-
-      @Override
-      Optional<JavaEnumConstant> getExplicitValue();
-   }
+         extends JavaAnnotationValue<JavaEnumConstant> {}
 
    non-sealed interface AnnotationUsageValue
-         extends JavaAnnotationValue
-   {
-      @Override
-      JavaAnnotationUsage getValue();
+         extends JavaAnnotationValue<JavaAnnotationUsage> {}
 
-      @Override
-      Optional<JavaAnnotationUsage> getExplicitValue();
-   }
-
-   non-sealed interface Values<T extends JavaAnnotationValue>
-         extends JavaAnnotationValue
-   {
-      @Override
-      List<T> getValue();
-
-      @Override
-      Optional<List<T>> getExplicitValue();
-   }
+   non-sealed interface Values<T extends JavaAnnotationValue<Object>>
+         extends JavaAnnotationValue<List<T>> {}
 }

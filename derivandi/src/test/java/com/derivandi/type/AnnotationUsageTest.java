@@ -370,7 +370,7 @@ class AnnotationUsageTest
                                  JavaAnnotationUsage
                                        defaultUsage = (JavaAnnotationUsage) defaultValues.getValue("annotationUsageValue").orElseThrow()
                                                                                          .getValue();
-                                 JavaAnnotationValue defaultRetentionValue = defaultUsage.getValue("value").orElseThrow();
+                                 JavaAnnotationValue<Object> defaultRetentionValue = defaultUsage.getValue("value").orElseThrow();
                                  assertEquals(classPolicy, defaultRetentionValue.getValue());
                               })
                      .run();
@@ -395,11 +395,41 @@ class AnnotationUsageTest
                                  JavaAnnotationUsage defaultValues = cClass.getAnnotationUsages().get(0);
 
                                  //noinspection unchecked
-                                 List<JavaAnnotationValue> values = (List<JavaAnnotationValue>) defaultValues.getValue("asListOfValues").orElseThrow()
+                                 List<JavaAnnotationValue<Object>> values = (List<JavaAnnotationValue<Object>>) defaultValues.getValue("asListOfValues").orElseThrow()
                                                                                                              .getValue();
                                  List<Object> list = values.stream().map(JavaAnnotationValue::getValue).toList();
                               })
                      .run();
+   }
+
+   @Test
+   void explicitArrayElementsAreNotDefaults()
+   {
+      processorTest().withCodeToCompile("AnnotationUsageAnnotation.java", """
+                                                                                   @java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy.RUNTIME)
+                                                                                   public @interface AnnotationUsageAnnotation {
+                                                                                      String[] values() default {"default"};
+                                                                                   }
+                                                                                   """)
+                              .withCodeToCompile("AnnotationUsageExample.java", """
+                                                                                @AnnotationUsageAnnotation(values = {"explicit"})
+                                                                                public class AnnotationUsageExample {}
+                                                                                """)
+                              .process(context ->
+                                       {
+                                          JavaAnnotationValue<Object> values = context.getClass("AnnotationUsageExample")
+                                                                              .orElseThrow()
+                                                                              .getAnnotationUsages()
+                                                                              .getFirst()
+                                                                              .getValue("values")
+                                                                              .orElseThrow();
+
+                                          assertFalse(values.isExplicit());
+                                          JavaAnnotationValue<Object> explicitValue = values.asValues().getFirst();
+                                          assertFalse(explicitValue.isExplicit());
+                                          assertEquals("explicit", explicitValue.getExplicitValue().orElseThrow());
+                                       })
+                              .run();
    }
 
    @Test
@@ -438,7 +468,7 @@ class AnnotationUsageTest
 
                                  assertTrue(defaultValues.getValues().values()
                                                          .stream()
-                                                         .allMatch(JavaAnnotationValue::isDefault));
+                                                         .allMatch(JavaAnnotationValue::isExplicit));
                               })
                      .run();
    }
@@ -464,7 +494,7 @@ class AnnotationUsageTest
                                  JavaField field = cClass.getField("testField").orElseThrow();
                                  JavaAnnotationUsage overwrittenStringValue = field.getAnnotationUsages().get(0);
                                  JavaAnnotationValue annotationValue = overwrittenStringValue.getValue("stingValue").orElseThrow();
-                                 assertFalse(annotationValue.isDefault());
+                                 assertFalse(annotationValue.isExplicit());
                                  assertEquals("custom Value", annotationValue.getValue());
                               })
                      .run();

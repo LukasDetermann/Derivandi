@@ -371,19 +371,19 @@ public interface Adapters
    ///
    /// @param value usualy from [javax.lang.model.element.AnnotationMirror#getElementValues]
    /// @param valueOrDefault usualy from [javax.lang.model.util.Elements#getElementValuesWithDefaults]
-   static JavaAnnotationValue adapt(SimpleContext context,
-                                    @Nullable AnnotationValue value,
-                                    @NotNull AnnotationValue valueOrDefault)
+   static JavaAnnotationValue<Object> adapt(SimpleContext context,
+                                            @Nullable AnnotationValue value,
+                                            @NotNull AnnotationValue valueOrDefault)
    {
-      //noinspection DataFlowIssue
-      return valueOrDefault.accept(new AbstractAnnotationValueVisitor14<JavaAnnotationValue, Void>()
+      //noinspection DataFlowIssue,unchecked
+      return (JavaAnnotationValue<Object>) valueOrDefault.accept(new AbstractAnnotationValueVisitor14<JavaAnnotationValue<? extends Object>, Void>()
       {
          @Override
-         public JavaAnnotationValue visitBoolean(boolean b, Void unused)
+         public JavaAnnotationValue<Boolean> visitBoolean(boolean b, Void unused)
          {
             return new AnnotationValueImpl.BooleanValueImpl(context,
                                                             value,
-                                                            ofNullable(value).map(javax.lang.model.element.AnnotationValue::getValue)
+                                                            ofNullable(value).map(AnnotationValue::getValue)
                                                                              .map(Boolean.class::cast)
                                                                              .orElse(null),
                                                             valueOrDefault,
@@ -391,11 +391,11 @@ public interface Adapters
          }
 
          @Override
-         public JavaAnnotationValue visitByte(byte b, Void unused)
+         public JavaAnnotationValue<Byte> visitByte(byte b, Void unused)
          {
             return new AnnotationValueImpl.ByteValueImpl(context,
                                                          value,
-                                                         ofNullable(value).map(javax.lang.model.element.AnnotationValue::getValue)
+                                                         ofNullable(value).map(AnnotationValue::getValue)
                                                                           .map(Byte.class::cast)
                                                                           .orElse(null),
                                                          valueOrDefault,
@@ -403,11 +403,11 @@ public interface Adapters
          }
 
          @Override
-         public JavaAnnotationValue visitChar(char c, Void unused)
+         public JavaAnnotationValue<Character> visitChar(char c, Void unused)
          {
             return new AnnotationValueImpl.CharacterValueImpl(context,
                                                               value,
-                                                              ofNullable(value).map(javax.lang.model.element.AnnotationValue::getValue)
+                                                              ofNullable(value).map(AnnotationValue::getValue)
                                                                                .map(Character.class::cast)
                                                                                .orElse(null),
                                                               valueOrDefault,
@@ -415,11 +415,11 @@ public interface Adapters
          }
 
          @Override
-         public JavaAnnotationValue visitDouble(double d, Void unused)
+         public JavaAnnotationValue<Double> visitDouble(double d, Void unused)
          {
             return new AnnotationValueImpl.DoubleValueImpl(context,
                                                            value,
-                                                           ofNullable(value).map(javax.lang.model.element.AnnotationValue::getValue)
+                                                           ofNullable(value).map(AnnotationValue::getValue)
                                                                             .map(Double.class::cast)
                                                                             .orElse(null),
                                                            valueOrDefault,
@@ -427,11 +427,11 @@ public interface Adapters
          }
 
          @Override
-         public JavaAnnotationValue visitFloat(float f, Void unused)
+         public JavaAnnotationValue<Float> visitFloat(float f, Void unused)
          {
             return new AnnotationValueImpl.FloatValueImpl(context,
                                                           value,
-                                                          ofNullable(value).map(javax.lang.model.element.AnnotationValue::getValue)
+                                                          ofNullable(value).map(AnnotationValue::getValue)
                                                                            .map(Float.class::cast)
                                                                            .orElse(null),
                                                           valueOrDefault,
@@ -439,11 +439,11 @@ public interface Adapters
          }
 
          @Override
-         public JavaAnnotationValue visitInt(int i, Void unused)
+         public JavaAnnotationValue<Integer> visitInt(int i, Void unused)
          {
             return new AnnotationValueImpl.IntegerValueImpl(context,
                                                             value,
-                                                            ofNullable(value).map(javax.lang.model.element.AnnotationValue::getValue)
+                                                            ofNullable(value).map(AnnotationValue::getValue)
                                                                              .map(Integer.class::cast)
                                                                              .orElse(null),
                                                             valueOrDefault,
@@ -451,11 +451,11 @@ public interface Adapters
          }
 
          @Override
-         public JavaAnnotationValue visitLong(long i, Void unused)
+         public JavaAnnotationValue<Long> visitLong(long i, Void unused)
          {
             return new AnnotationValueImpl.LongValueImpl(context,
                                                          value,
-                                                         ofNullable(value).map(javax.lang.model.element.AnnotationValue::getValue)
+                                                         ofNullable(value).map(AnnotationValue::getValue)
                                                                           .map(Long.class::cast)
                                                                           .orElse(null),
                                                          valueOrDefault,
@@ -463,11 +463,11 @@ public interface Adapters
          }
 
          @Override
-         public JavaAnnotationValue visitShort(short s, Void unused)
+         public JavaAnnotationValue<Short> visitShort(short s, Void unused)
          {
             return new AnnotationValueImpl.ShortValueImpl(context,
                                                           value,
-                                                          ofNullable(value).map(javax.lang.model.element.AnnotationValue::getValue)
+                                                          ofNullable(value).map(AnnotationValue::getValue)
                                                                            .map(Short.class::cast)
                                                                            .orElse(null),
                                                           valueOrDefault,
@@ -475,11 +475,11 @@ public interface Adapters
          }
 
          @Override
-         public JavaAnnotationValue visitString(String s, Void unused)
+         public JavaAnnotationValue<String> visitString(String s, Void unused)
          {
             return new AnnotationValueImpl.StringValueImpl(context,
                                                            value,
-                                                           ofNullable(value).map(javax.lang.model.element.AnnotationValue::getValue)
+                                                           ofNullable(value).map(AnnotationValue::getValue)
                                                                             .map(String.class::cast)
                                                                             .orElse(null),
                                                            valueOrDefault,
@@ -487,11 +487,11 @@ public interface Adapters
          }
 
          @Override
-         public JavaAnnotationValue visitType(TypeMirror t, Void unused)
+         public JavaAnnotationValue<JavaType> visitType(TypeMirror t, Void unused)
          {
             return new AnnotationValueImpl.TypeValueImpl(context,
                                                          value,
-                                                         ofNullable(value).map(javax.lang.model.element.AnnotationValue::getValue)
+                                                         ofNullable(value).map(AnnotationValue::getValue)
                                                                           .map(TypeMirror.class::cast)
                                                                           .map(typeMirror -> adapt(context, typeMirror))
                                                                           .orElse(null),
@@ -500,7 +500,7 @@ public interface Adapters
          }
 
          @Override
-         public JavaAnnotationValue visitEnumConstant(VariableElement c, Void unused)
+         public JavaAnnotationValue<JavaEnumConstant> visitEnumConstant(VariableElement c, Void unused)
          {
             return new AnnotationValueImpl.EnumValueImpl(context,
                                                          value,
@@ -514,11 +514,11 @@ public interface Adapters
          }
 
          @Override
-         public JavaAnnotationValue visitAnnotation(AnnotationMirror a, Void unused)
+         public JavaAnnotationValue<JavaAnnotationUsage> visitAnnotation(AnnotationMirror a, Void unused)
          {
             return new AnnotationValueImpl.AnnotationUsageValueImpl(context,
                                                                     value,
-                                                                    ofNullable(value).map(javax.lang.model.element.AnnotationValue::getValue)
+                                                                    ofNullable(value).map(AnnotationValue::getValue)
                                                                                      .map(AnnotationMirror.class::cast)
                                                                                      .map(annotationMirror -> adapt(context,
                                                                                                                     null,
@@ -529,31 +529,32 @@ public interface Adapters
          }
 
          @Override
-         public JavaAnnotationValue visitArray(List<? extends AnnotationValue> vals, Void unused)
+         public JavaAnnotationValue<JavaAnnotationValue<Object>> visitArray(List<? extends AnnotationValue> vals, Void unused)
          {
-            return new AnnotationValueImpl.ValuesImpl<>(context,
-                                                        value,
-                                                        ofNullable(value).map(AnnotationValue::getValue)
-                                                                         .map(obj ->
-                                                                              {
-                                                                                 //noinspection unchecked
-                                                                                 return ((List<AnnotationValue>) obj);
-                                                                              })
-                                                                         .map(annotationValues ->
-                                                                                    annotationValues.stream()
-                                                                                                    .map(annotationValue ->
-                                                                                                               adapt(context,
-                                                                                                                     null,
-                                                                                                                     annotationValue))
-                                                                                                    .toList())
-                                                                         .orElse(null),
-                                                        valueOrDefault,
-                                                        vals.stream()
-                                                            .map(annotationValue ->
-                                                                       adapt(context,
-                                                                             null,
-                                                                             annotationValue))
-                                                            .toList());
+            //noinspection unchecked,rawtypes
+            return new AnnotationValueImpl.ValuesImpl(context,
+                                                      value,
+                                                      ofNullable(value).map(AnnotationValue::getValue)
+                                                                       .map(obj ->
+                                                                            {
+                                                                               //noinspection unchecked
+                                                                               return ((List<AnnotationValue>) obj);
+                                                                            })
+                                                                       .map(annotationValues ->
+                                                                                  annotationValues.stream()
+                                                                                                  .map(annotationValue ->
+                                                                                                             adapt(context,
+                                                                                                                   annotationValue,
+                                                                                                                   annotationValue))
+                                                                                                  .toList())
+                                                                       .orElse(null),
+                                                      valueOrDefault,
+                                                      vals.stream()
+                                                          .map(annotationValue ->
+                                                                     adapt(context,
+                                                                           value == null ? null : annotationValue,
+                                                                           annotationValue))
+                                                          .toList());
          }
       }, null);
    }

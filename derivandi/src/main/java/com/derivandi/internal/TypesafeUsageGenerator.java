@@ -58,20 +58,15 @@ public class TypesafeUsageGenerator
    {
       return context.getAnnotation(GENERATE_TYPESAFE_USAGE_NAME)
                     .map(annotation ->
-                         {
-                            //noinspection unchecked
-                            return context.getAnnotatedWith(annotation)
-                                          .stream()
-                                          .map(annotation1 -> annotation1.getFirstUsageOf(annotation).orElseThrow())
-                                          .map(annotationUsage -> annotationUsage.getValue("value").orElseThrow())
-                                          .map(annotationValue -> ((JavaAnnotationValue.Values<JavaAnnotationValue.TypeValue>) annotationValue))
-                                          .map(JavaAnnotationValue.Values::getValue)
-                                          .flatMap(Collection::stream)
-                                          .map(JavaAnnotationValue.TypeValue::getValue)
-                                          .filter(JavaAnnotation.class::isInstance)
-                                          .map(JavaAnnotation.class::cast)
-                                          .collect(Collectors.toSet());
-                         }).orElse(Collections.emptySet());
+                               context.getAnnotatedWith(annotation)
+                                      .stream()
+                                      .map(annotation1 -> annotation1.getFirstUsageOf(annotation).orElseThrow())
+                                      .map(annotationUsage -> annotationUsage.getValuesValue("value").orElseThrow())
+                                      .flatMap(Collection::stream)
+                                      .map(JavaAnnotationValue::asType)
+                                      .filter(JavaAnnotation.class::isInstance)
+                                      .map(JavaAnnotation.class::cast)
+                                      .collect(Collectors.toSet())).orElse(Collections.emptySet());
    }
 
    public static ClassRenderable createTypeSafeUsage(JavaAnnotation annotation)

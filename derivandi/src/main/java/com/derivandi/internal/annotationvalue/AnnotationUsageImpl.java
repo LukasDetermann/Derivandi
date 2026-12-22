@@ -24,7 +24,7 @@ public class AnnotationUsageImpl
    private final AnnotationMirror annotationMirror;
    private final AnnotatedConstruct annotated;
 
-   private Map<JavaMethod, JavaAnnotationValue> values;
+   private Map<JavaMethod, JavaAnnotationValue<Object>> values;
 
    public AnnotationUsageImpl(SimpleContext context, AnnotatedConstruct annotated, AnnotationMirror annotationMirror)
    {
@@ -34,7 +34,7 @@ public class AnnotationUsageImpl
    }
 
    @Override
-   public Map<JavaMethod, JavaAnnotationValue> getValues()
+   public Map<JavaMethod, JavaAnnotationValue<Object>> getValues()
    {
       if (values == null)
       {

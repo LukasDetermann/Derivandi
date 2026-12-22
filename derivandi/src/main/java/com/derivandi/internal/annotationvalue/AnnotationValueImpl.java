@@ -268,7 +268,7 @@ public abstract class AnnotationValueImpl<R>
       }
    }
 
-   public static class ValuesImpl<T extends JavaAnnotationValue>
+   public static class ValuesImpl<T extends JavaAnnotationValue<Object>>
          extends AnnotationValueImpl<List<T>>
          implements JavaAnnotationValue.Values<T>
    {
@@ -282,10 +282,10 @@ public abstract class AnnotationValueImpl<R>
       }
 
       @Override
-      public List<JavaAnnotationValue> asValues() throws IllegalStateException
+      public List<JavaAnnotationValue<Object>> asValues() throws IllegalStateException
       {
-         //noinspection unchecked
-         return (List<JavaAnnotationValue>) getValue();
+            //noinspection unchecked
+         return (List<JavaAnnotationValue<Object>>) getValue();
       }
    }
 
@@ -302,7 +302,7 @@ public abstract class AnnotationValueImpl<R>
       this.valueOrDefault = valueOrDefault;
    }
 
-   public boolean isDefault()
+   public boolean isExplicit()
    {
       return explicitValue == null;
    }
