@@ -39,10 +39,10 @@ class ClassTest
    void directSupertypesRespectGenericUsage()
    {
       processorTest().withCodeToCompile("GenericSupertypesExample.java", """
-                                                                            interface Marker<T> {}
-                                                                            class Parent<T> {}
-                                                                            class Child<T> extends Parent<T> implements Marker<T> {}
-                                                                            """)
+                                                                         interface Marker<T> {}
+                                                                         class Parent<T> {}
+                                                                         class Child<T> extends Parent<T> implements Marker<T> {}
+                                                                         """)
                      .process(context ->
                               {
                                  JavaClass string = context.getClass("java.lang.String").orElseThrow();
@@ -114,7 +114,7 @@ class ClassTest
                               {
                                  JavaClass declared = context.getClass("InterpolateGenericsExample").orElseThrow()
                                                              .withGenerics(context.getClass("java.lang.String").orElseThrow(),
-                                                                          context.getConstants().getUnboundWildcard());
+                                                                           context.getConstants().getUnboundWildcard());
 
                                  JavaClass capture = declared.capture();
                                  JavaType interpolated = Optional.of((JavaGeneric) capture.getGenericUsages().get(1))
@@ -136,7 +136,7 @@ class ClassTest
 
                                  JavaClass dependentExample = context.getClass("InterpolateGenericsExample.DependentGeneric").orElseThrow()
                                                                      .withGenerics(context.getConstants().getUnboundWildcard(),
-                                                                                  context.getClass("java.lang.String").orElseThrow());
+                                                                                   context.getClass("java.lang.String").orElseThrow());
 
                                  JavaClass dependentCapture = dependentExample.capture();
                                  JavaType interpolatedDependent = Optional.of(((JavaGeneric) dependentCapture.getGenericUsages().get(0)))

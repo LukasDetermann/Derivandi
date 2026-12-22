@@ -80,4 +80,29 @@ class FieldTest
                                        })
                               .run();
    }
+
+   @Test
+   void fieldTypeRespectsGenericUsage()
+   {
+      processorTest().withCodeToCompile("GenericFieldUsage.java", """
+                                                                  class GenericField<T> {
+                                                                     T value;
+                                                                  }
+                                                                  class GenericFieldUsage {
+                                                                     GenericField<String> field;
+                                                                  }
+                                                                  """)
+                     .process(context ->
+                              {
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaClass genericField = (JavaClass) context.getClass("GenericFieldUsage")
+                                                                             .orElseThrow()
+                                                                             .getField("field")
+                                                                             .orElseThrow()
+                                                                             .getType();
+
+                                 assertEquals(string, genericField.getField("value").orElseThrow().getType());
+                              })
+                     .run();
+   }
 }

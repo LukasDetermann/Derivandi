@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.IntStream;
 
 import static com.derivandi.api.adapter.Adapters.adapt;
 import static java.util.Optional.ofNullable;
@@ -25,12 +26,13 @@ public abstract class ExecutableImpl
 {
    private final SimpleContext context;
    private final ExecutableElement executableElement;
+   private final ExecutableType executableType;
 
-
-   protected ExecutableImpl(SimpleContext context, ExecutableElement executableElement)
+   protected ExecutableImpl(SimpleContext context, ExecutableElement executableElement, ExecutableType executableType)
    {
       this.context = context;
       this.executableElement = executableElement;
+      this.executableType = executableType;
    }
 
    public Set<JavaModifier> getModifiers()
@@ -146,10 +148,12 @@ public abstract class ExecutableImpl
 
    public List<JavaParameter> getParameters()
    {
-      return getElement().getParameters()
-                         .stream()
-                         .map(VariableElement.class::cast)
-                         .map(variableElement -> adapt(getApi(), variableElement))
+      List<? extends VariableElement> parameters = getElement().getParameters();
+      List<? extends TypeMirror> parameterTypes = getMirror().getParameterTypes();
+      return IntStream.range(0, parameters.size())
+                         .mapToObj(index -> Adapters.adapt(getApi(),
+                                                           parameters.get(index),
+                                                           parameterTypes.get(index)))
                          .map(JavaParameter.class::cast)
                          .toList();
    }
@@ -194,7 +198,7 @@ public abstract class ExecutableImpl
 
    public ExecutableType getMirror()
    {
-      return (ExecutableType) executableElement.asType();
+      return executableType;
    }
 
    @Override

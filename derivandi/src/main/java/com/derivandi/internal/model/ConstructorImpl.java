@@ -8,6 +8,7 @@ import com.derivandi.api.model.*;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.ExecutableElement;
+import javax.lang.model.type.ExecutableType;
 
 import static com.derivandi.api.adapter.Adapters.adapt;
 import static com.derivandi.api.dsl.JavaDsl.constructor;
@@ -16,9 +17,9 @@ public class ConstructorImpl
       extends ExecutableImpl
       implements JavaConstructor
 {
-   public ConstructorImpl(SimpleContext context, ExecutableElement executableElement)
+   public ConstructorImpl(SimpleContext context, ExecutableElement executableElement, ExecutableType executableType)
    {
-      super(context, executableElement);
+      super(context, executableElement, executableType);
    }
 
    @Override

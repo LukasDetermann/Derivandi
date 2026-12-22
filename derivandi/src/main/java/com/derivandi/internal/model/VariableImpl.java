@@ -19,11 +19,13 @@ public abstract class VariableImpl
 {
    private final VariableElement variableElement;
    private final SimpleContext context;
+   private final TypeMirror typeMirror;
 
-   protected VariableImpl(SimpleContext context, VariableElement variableElement)
+   protected VariableImpl(SimpleContext context, VariableElement variableElement, TypeMirror typeMirror)
    {
       this.context = context;
       this.variableElement = variableElement;
+      this.typeMirror = typeMirror;
    }
 
    public Set<JavaModifier> getModifiers()
@@ -53,7 +55,7 @@ public abstract class VariableImpl
 
    public JavaVariableType getType()
    {
-      return (JavaVariableType) adapt(getApi(), getElement().asType());
+      return (JavaVariableType) adapt(getApi(), getMirror());
    }
 
    public VariableElement getElement()
@@ -93,7 +95,7 @@ public abstract class VariableImpl
 
    public TypeMirror getMirror()
    {
-      return variableElement.asType();
+      return typeMirror;
    }
 
    @Override

@@ -9,6 +9,7 @@ import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
+import javax.lang.model.type.TypeMirror;
 import java.util.Optional;
 
 import static com.derivandi.api.dsl.JavaDsl.annotationValue;
@@ -16,9 +17,9 @@ import static com.derivandi.api.dsl.JavaDsl.field;
 
 public class FieldImpl extends VariableImpl implements JavaField
 {
-   public FieldImpl(SimpleContext context, VariableElement variableElement)
+   public FieldImpl(SimpleContext context, VariableElement variableElement, TypeMirror typeMirror)
    {
-      super(context, variableElement);
+      super(context, variableElement, typeMirror);
    }
 
    @Override

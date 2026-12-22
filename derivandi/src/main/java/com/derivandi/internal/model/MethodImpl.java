@@ -6,6 +6,7 @@ import com.derivandi.api.model.JavaMethod;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.ExecutableElement;
+import javax.lang.model.type.ExecutableType;
 
 import static com.derivandi.api.dsl.JavaDsl.method;
 
@@ -13,9 +14,9 @@ public class MethodImpl
       extends ExecutableImpl
       implements JavaMethod
 {
-   public MethodImpl(SimpleContext context, ExecutableElement executableElement)
+   public MethodImpl(SimpleContext context, ExecutableElement executableElement, ExecutableType executableType)
    {
-      super(context, executableElement);
+      super(context, executableElement, executableType);
    }
 
    @Override

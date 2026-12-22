@@ -9,6 +9,7 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.DeclaredType;
+import javax.lang.model.type.ExecutableType;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import java.util.*;
@@ -71,7 +72,9 @@ public class DeclaredImpl extends TypeImpl<DeclaredType>
                          .stream()
                          .filter(element -> element.getKind().equals(ElementKind.FIELD))
                          .map(VariableElement.class::cast)
-                         .map(variableElement -> adapt(getApi(), variableElement))
+                         .map(variableElement -> adapt(getApi(),
+                                                       variableElement,
+                                                       adapt(getApi()).toTypes().asMemberOf(getMirror(), variableElement)))
                          .map(JavaField.class::cast)
                          .toList();
    }
@@ -80,7 +83,10 @@ public class DeclaredImpl extends TypeImpl<DeclaredType>
    {
       return ElementFilter.methodsIn(getElement().getEnclosedElements())
                           .stream()
-                          .map(element -> adapt(getApi(), element))
+                          .map(element -> adapt(getApi(),
+                                                element,
+                                                (ExecutableType) adapt(getApi()).toTypes()
+                                                                                .asMemberOf(getMirror(), element)))
                           .map(JavaMethod.class::cast)
                           .toList();
    }
@@ -89,7 +95,10 @@ public class DeclaredImpl extends TypeImpl<DeclaredType>
    {
       return ElementFilter.constructorsIn(getElement().getEnclosedElements())
                           .stream()
-                          .map(element -> adapt(getApi(), element))
+                          .map(element -> adapt(getApi(),
+                                                element,
+                                                (ExecutableType) adapt(getApi()).toTypes()
+                                                                                .asMemberOf(getMirror(), element)))
                           .map(JavaConstructor.class::cast)
                           .toList();
    }

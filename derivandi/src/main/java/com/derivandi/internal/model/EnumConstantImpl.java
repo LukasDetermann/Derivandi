@@ -7,14 +7,15 @@ import com.derivandi.api.model.JavaEnumConstant;
 import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.VariableElement;
+import javax.lang.model.type.TypeMirror;
 
 import static com.derivandi.api.dsl.JavaDsl.enumConstant;
 
 public class EnumConstantImpl extends VariableImpl implements JavaEnumConstant
 {
-   public EnumConstantImpl(SimpleContext context, VariableElement variableElement)
+   public EnumConstantImpl(SimpleContext context, VariableElement variableElement, TypeMirror typeMirror)
    {
-      super(context, variableElement);
+      super(context, variableElement, typeMirror);
    }
 
    @Override

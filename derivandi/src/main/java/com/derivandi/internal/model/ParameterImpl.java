@@ -11,6 +11,8 @@ import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.VariableElement;
+import javax.lang.model.type.ExecutableType;
+import javax.lang.model.type.TypeMirror;
 import java.util.List;
 import java.util.Objects;
 
@@ -18,9 +20,9 @@ import static com.derivandi.api.dsl.JavaDsl.parameter;
 
 public class ParameterImpl extends VariableImpl implements JavaParameter
 {
-   public ParameterImpl(SimpleContext context, VariableElement variableElement)
+   public ParameterImpl(SimpleContext context, VariableElement variableElement, TypeMirror typeMirror)
    {
-      super(context, variableElement);
+      super(context, variableElement, typeMirror);
    }
 
    @Override
@@ -69,7 +71,8 @@ public class ParameterImpl extends VariableImpl implements JavaParameter
    @Override
    public JavaExecutable getSurrounding()
    {
-      return Adapters.adapt(getApi(), ((ExecutableElement) getElement().getEnclosingElement()));
+      ExecutableElement enclosingElement = (ExecutableElement) getElement().getEnclosingElement();
+      return Adapters.adapt(getApi(), enclosingElement, (ExecutableType) enclosingElement.asType());
    }
 
    @Override

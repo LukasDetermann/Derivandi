@@ -36,7 +36,11 @@ public class EnumImpl
                          .stream()
                          .filter(element -> ElementKind.ENUM_CONSTANT.equals(element.getKind()))
                          .map(VariableElement.class::cast)
-                         .map(variableElement -> Adapters.adapt(getApi(), variableElement))
+                         .map(variableElement -> Adapters.adapt(getApi(),
+                                                               variableElement,
+                                                               Adapters.adapt(getApi())
+                                                                       .toTypes()
+                                                                       .asMemberOf(getMirror(), variableElement)))
                          .map(JavaEnumConstant.class::cast)
                          .toList();
    }

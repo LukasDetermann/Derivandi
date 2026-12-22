@@ -256,4 +256,32 @@ class MethodTest
                               })
                      .run();
    }
+
+   @Test
+   void methodTypesRespectGenericUsage()
+   {
+      processorTest().withCodeToCompile("GenericMethodUsage.java", """
+                                                                   class GenericMethod<T> {
+                                                                      T get() { return null; }
+                                                                      void set(T value) {}
+                                                                   }
+                                                                   class GenericMethodUsage {
+                                                                      GenericMethod<String> value;
+                                                                   }
+                                                                   """)
+                     .process(context ->
+                              {
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaClass genericMethod = (JavaClass) context.getClass("GenericMethodUsage")
+                                                                              .orElseThrow()
+                                                                              .getField("value")
+                                                                              .orElseThrow()
+                                                                              .getType();
+
+                                 assertEquals(string, genericMethod.getMethods("get").getFirst().getResultType());
+                                 assertEquals(List.of(string),
+                                              genericMethod.getMethods("set").getFirst().getParameterTypes());
+                              })
+                     .run();
+   }
 }

@@ -10,6 +10,7 @@ import javax.lang.model.AnnotatedConstruct;
 import javax.lang.model.element.AnnotationMirror;
 import javax.lang.model.element.AnnotationValue;
 import javax.lang.model.element.ExecutableElement;
+import javax.lang.model.type.ExecutableType;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -47,7 +48,7 @@ public class AnnotationUsageImpl
 
          for (Map.Entry<? extends ExecutableElement, ? extends AnnotationValue> entry : withDefaults.entrySet())
          {
-            values.put((JavaMethod) Adapters.adapt(context, entry.getKey()),
+            values.put((JavaMethod) Adapters.adapt(context, entry.getKey(), (ExecutableType) entry.getKey().asType()),
                        Adapters.adapt(context, withoutDefaults.get(entry.getKey()), withDefaults.get(entry.getKey())));
          }
       }

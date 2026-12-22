@@ -133,24 +133,44 @@ public interface Adapters
 
    //jdk -> derivandi
 
-   static JavaExecutable adapt(SimpleContext context, ExecutableElement element)
+   /**
+    * Adapts a method or constructor with its executable type. To preserve generic substitutions
+    * when viewing a member through a declared type, supply the type returned by
+    * {@link javax.lang.model.util.Types#asMemberOf(DeclaredType, Element)}.
+    *
+    * @param context        the API context
+    * @param element        the method or constructor declaration
+    * @param executableType the executable type to expose, including any use-site substitutions
+    * @return the adapted executable
+    */
+   static JavaExecutable adapt(SimpleContext context, ExecutableElement element, ExecutableType executableType)
    {
       return switch (element.getKind())
       {
-         case METHOD -> new MethodImpl(context, element);
-         case CONSTRUCTOR -> new ConstructorImpl(context, element);
+         case METHOD -> new MethodImpl(context, element, executableType);
+         case CONSTRUCTOR -> new ConstructorImpl(context, element, executableType);
          default -> throw new IllegalStateException(
                "javax.lang.model.element.ExecutableElement that is nether a METHOD, FIELD or CONSTRUCTOR\n" + element);
       };
    }
 
-   static JavaVariable adapt(SimpleContext context, VariableElement element)
+   /**
+    * Adapts a variable using the supplied type mirror. This preserves generic substitutions when
+    * the mirror comes from {@link javax.lang.model.util.Types#asMemberOf(DeclaredType, Element)} for fields and enum
+    * constants, or from an {@link ExecutableType}'s parameter types for parameters.
+    *
+    * @param context    the API context
+    * @param element    the variable declaration
+    * @param typeMirror the variable type to expose, including any use-site substitutions
+    * @return the adapted variable
+    */
+   static JavaVariable adapt(SimpleContext context, VariableElement element, TypeMirror typeMirror)
    {
       return switch (element.getKind())
       {
-         case ENUM_CONSTANT -> new EnumConstantImpl(context, element);
-         case FIELD -> new FieldImpl(context, element);
-         case PARAMETER -> new ParameterImpl(context, element);
+         case ENUM_CONSTANT -> new EnumConstantImpl(context, element, typeMirror);
+         case FIELD -> new FieldImpl(context, element, typeMirror);
+         case PARAMETER -> new ParameterImpl(context, element, typeMirror);
          default -> throw new IllegalStateException(
                "javax.lang.model.element.VariableElement that is nether a ENUM_CONSTANT, FIELD or PARAMETER\n" + element);
       };
@@ -201,8 +221,8 @@ public interface Adapters
          case TYPE_PARAMETER -> adapt(context, (TypeParameterElement) element);
          case MODULE -> adapt(context, (ModuleElement) element);
          case RECORD_COMPONENT -> adapt(context, (RecordComponentElement) element);
-         case METHOD, CONSTRUCTOR -> adapt(context, ((ExecutableElement) element));
-         case PARAMETER, FIELD, ENUM_CONSTANT -> adapt(context, ((VariableElement) element));
+         case METHOD, CONSTRUCTOR -> adapt(context, ((ExecutableElement) element), (ExecutableType) element.asType());
+         case PARAMETER, FIELD, ENUM_CONSTANT -> adapt(context, ((VariableElement) element), element.asType());
          case OTHER, STATIC_INIT, INSTANCE_INIT, EXCEPTION_PARAMETER, RESOURCE_VARIABLE,
               BINDING_VARIABLE, LOCAL_VARIABLE ->
                throw new IllegalArgumentException(element.getKind() + " is not exposed through annotation processing and not supported");
@@ -506,11 +526,11 @@ public interface Adapters
                                                          explicitValue,
                                                          ofNullable(explicitValue).map(AnnotationValue::getValue)
                                                                                   .map(VariableElement.class::cast)
-                                                                                  .map(variableElement -> adapt(context, variableElement))
+                                                                                  .map(variableElement -> adapt(context, variableElement, variableElement.asType()))
                                                                                   .map(JavaEnumConstant.class::cast)
                                                                                   .orElse(null),
                                                          value,
-                                                         ((JavaEnumConstant) adapt(context, c)));
+                                                         ((JavaEnumConstant) adapt(context, c, c.asType())));
          }
 
          @Override

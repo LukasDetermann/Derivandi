@@ -10,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 import javax.annotation.processing.ProcessingEnvironment;
 import javax.annotation.processing.RoundEnvironment;
 import javax.lang.model.element.*;
+import javax.lang.model.type.ExecutableType;
 import javax.lang.model.util.Elements;
 import javax.lang.model.util.Types;
 import javax.tools.Diagnostic;
@@ -66,7 +67,7 @@ public class ContextImpl
                                {
                                   if (element.getKind().isExecutable())
                                   {
-                                     return (JavaAnnotationable) Adapters.adapt(getApi(), ((ExecutableElement) element));
+                                     return (JavaAnnotationable) Adapters.adapt(getApi(), ((ExecutableElement) element), (ExecutableType) element.asType());
                                   }
                                   return ((JavaAnnotationable) Adapters.adapt(getApi(), element));
                                })

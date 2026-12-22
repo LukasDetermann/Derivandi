@@ -148,4 +148,31 @@ class ConstructorTest
                               })
                      .run();
    }
+
+   @Test
+   void parameterTypesRespectGenericUsage()
+   {
+      processorTest().withCodeToCompile("GenericConstructorUsage.java", """
+                                                                        class GenericConstructor<T> {
+                                                                           GenericConstructor(T value) {}
+                                                                        }
+                                                                        class GenericConstructorUsage {
+                                                                           GenericConstructor<String> value;
+                                                                        }
+                                                                        """)
+                     .process(context ->
+                              {
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaClass genericConstructor = (JavaClass) context.getClass("GenericConstructorUsage")
+                                                                                     .orElseThrow()
+                                                                                     .getField("value")
+                                                                                     .orElseThrow()
+                                                                                     .getType();
+                                 JavaConstructor constructor = genericConstructor.getConstructors().getFirst();
+
+                                 assertEquals(List.of(string), constructor.getParameterTypes());
+                                 assertEquals(string, constructor.getParameters().getFirst().getType());
+                              })
+                     .run();
+   }
 }

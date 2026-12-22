@@ -111,4 +111,33 @@ class ParameterTest
                               })
                      .run();
    }
+
+   @Test
+   void parameterTypeRespectsGenericUsage()
+   {
+      processorTest().withCodeToCompile("GenericParameterUsage.java", """
+                                                                      class GenericParameter<T> {
+                                                                         void set(T value) {}
+                                                                      }
+                                                                      class GenericParameterUsage {
+                                                                         GenericParameter<String> value;
+                                                                      }
+                                                                      """)
+                     .process(context ->
+                              {
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaClass genericParameter = (JavaClass) context.getClass("GenericParameterUsage")
+                                                                                  .orElseThrow()
+                                                                                  .getField("value")
+                                                                                  .orElseThrow()
+                                                                                  .getType();
+                                 JavaParameter parameter = genericParameter.getMethods("set")
+                                                                            .getFirst()
+                                                                            .getParameters()
+                                                                            .getFirst();
+
+                                 assertEquals(string, parameter.getType());
+                              })
+                     .run();
+   }
 }

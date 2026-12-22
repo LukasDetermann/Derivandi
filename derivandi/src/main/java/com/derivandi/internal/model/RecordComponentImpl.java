@@ -6,6 +6,7 @@ import com.derivandi.api.processor.SimpleContext;
 
 import javax.lang.model.element.RecordComponentElement;
 import javax.lang.model.element.TypeElement;
+import javax.lang.model.type.ExecutableType;
 import javax.lang.model.type.TypeMirror;
 import java.util.List;
 import java.util.Objects;
@@ -53,7 +54,7 @@ public class RecordComponentImpl implements JavaRecordComponent
    @Override
    public JavaMethod getGetter()
    {
-      return (JavaMethod) adapt(getApi(), getElement().getAccessor());
+      return (JavaMethod) adapt(getApi(), getElement().getAccessor(), (ExecutableType) getElement().getAccessor().asType());
    }
 
    @Override
