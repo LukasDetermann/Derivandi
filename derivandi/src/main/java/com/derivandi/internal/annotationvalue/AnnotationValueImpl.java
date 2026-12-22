@@ -304,7 +304,7 @@ public abstract class AnnotationValueImpl<R>
 
    public boolean isExplicit()
    {
-      return explicitValue == null;
+      return explicitValue != null;
    }
 
    public Optional<AnnotationValue> getAnnotationValue()

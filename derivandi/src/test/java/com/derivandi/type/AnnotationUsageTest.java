@@ -424,9 +424,9 @@ class AnnotationUsageTest
                                                                               .getValue("values")
                                                                               .orElseThrow();
 
-                                          assertFalse(values.isExplicit());
+                                          assertTrue(values.isExplicit());
                                           JavaAnnotationValue<Object> explicitValue = values.asValues().getFirst();
-                                          assertFalse(explicitValue.isExplicit());
+                                          assertTrue(explicitValue.isExplicit());
                                           assertEquals("explicit", explicitValue.getExplicitValue().orElseThrow());
                                        })
                               .run();
@@ -468,7 +468,7 @@ class AnnotationUsageTest
 
                                  assertTrue(defaultValues.getValues().values()
                                                          .stream()
-                                                         .allMatch(JavaAnnotationValue::isExplicit));
+                                                         .noneMatch(JavaAnnotationValue::isExplicit));
                               })
                      .run();
    }
@@ -494,7 +494,7 @@ class AnnotationUsageTest
                                  JavaField field = cClass.getField("testField").orElseThrow();
                                  JavaAnnotationUsage overwrittenStringValue = field.getAnnotationUsages().get(0);
                                  JavaAnnotationValue<Object> annotationValue = overwrittenStringValue.getValue("stingValue").orElseThrow();
-                                 assertFalse(annotationValue.isExplicit());
+                                 assertTrue(annotationValue.isExplicit());
                                  assertEquals("custom Value", annotationValue.getValue());
                               })
                      .run();
