@@ -72,16 +72,19 @@ public class RecordComponentDsl
    }
 
    @Override
-   public String renderDeclaration(RenderingContext renderingContext)
+   public String renderDeclaration(RenderingContext context)
    {
-      StringBuilder sb = new StringBuilder();
+      return context.withSurrounding(this, context1 ->
+      {
+         StringBuilder sb = new StringBuilder();
 
-      renderElement(sb, annotations, " ", renderingContext, " ");
+         renderElement(sb, annotations, " ", context, " ");
 
-      sb.append(type.render(renderingContext));
-      sb.append(" ");
-      sb.append(name);
+         sb.append(type.render(context));
+         sb.append(" ");
+         sb.append(name);
 
-      return sb.toString();
+         return sb.toString();
+      });
    }
 }

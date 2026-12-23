@@ -86,11 +86,24 @@ class InterfaceDslTest
       assertEquals("""
                    package org.example;
                    
-                   interface MyInterface extends SomeInterface, org.example.Another {
+                   interface MyInterface extends SomeInterface, Another {
                    }""",
                    INTERFACE.name("MyInterface")
                             .extends_("SomeInterface")
                             .extends_(JavaDsl.interface_().package_("org.example").name("Another"))
+                            .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void extendsGenericInterface()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   interface MyInterface extends SomeInterface<T> {
+                   }""",
+                   INTERFACE.name("MyInterface")
+                            .extends_(interface_().noPackage().name("SomeInterface").genericUsage("T"))
                             .renderDeclaration(RenderingContext.createRenderingContext()));
    }
 

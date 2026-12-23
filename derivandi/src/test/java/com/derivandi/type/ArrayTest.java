@@ -101,6 +101,22 @@ class ArrayTest
    }
 
    @Test
+   void renderIntersectionSuperType()
+   {
+      processorTest().process(context ->
+                              {
+                                 JavaArray intArray = context.getConstants().getPrimitiveInt().asArray();
+                                 JavaGeneric intersection = (JavaGeneric) intArray.getDirectSuperTypes().getFirst();
+
+                                 String rendered = intersection.renderDeclaration(createRenderingContext());
+
+                                 assertTrue(rendered.contains("Serializable"));
+                                 assertTrue(rendered.contains("Cloneable"));
+                              })
+                     .run();
+   }
+
+   @Test
    void isSameTypeUsesCompilerSemantics()
    {
       processorTest().withCodeToCompile("Pojo", """

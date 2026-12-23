@@ -375,7 +375,7 @@ public class InterfaceDsl
    {
       return addArrayRenderer(new InterfaceDsl(this),
                               interfaces,
-                              (renderingContext, interfaceRenderable) -> interfaceRenderable.renderQualifiedName(renderingContext),
+                              (renderingContext, interfaceRenderable) -> interfaceRenderable.renderType(renderingContext),
                               interfaceDsl -> interfaceDsl.extends_::add);
    }
 

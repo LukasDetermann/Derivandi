@@ -93,6 +93,19 @@ class RecordDslTest
    }
 
    @Test
+   void implementsGenericInterface()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   record MyRecord() implements SomeInterface<T> {
+                   }""",
+                   RECORD.name("MyRecord")
+                         .implements_(JavaDsl.interface_().noPackage().name("SomeInterface").genericUsage("T"))
+                         .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
    void body()
    {
       assertEquals("""

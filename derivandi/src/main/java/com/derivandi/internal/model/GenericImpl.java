@@ -155,9 +155,31 @@ public class GenericImpl extends TypeImpl<TypeVariable> implements JavaGeneric
    }
 
    @Override
-   public String renderType(RenderingContext renderingContext)
+   public String renderType(RenderingContext context)
    {
-      return renderName(renderingContext);
+      GenericExtendsStep extendsStep = generic().name(getName());
+
+      List<JavaType> bounds = getBounds();
+      if (bounds.isEmpty())
+      {
+         return extendsStep.renderType(context);
+      }
+      GenericAndExtendsStep andExtendsStep = switch (bounds.getFirst())
+      {
+         case JavaClass cClass -> extendsStep.extends_(cClass);
+         case JavaInterface cInterface -> extendsStep.extends_(cInterface);
+         case JavaGeneric generic -> extendsStep.extends_(generic);
+         default -> throw new IllegalStateException();
+      };
+      if (bounds.size() == 1)
+      {
+         return andExtendsStep.renderType(context);
+      }
+      for (JavaType additionalBound : bounds.subList(1, bounds.size()))
+      {
+         andExtendsStep = andExtendsStep.extends_(((InterfaceRenderable) additionalBound));
+      }
+      return andExtendsStep.renderType(context);
    }
 
    @Override

@@ -9,7 +9,6 @@ import com.derivandi.api.dsl.generic.GenericAnnotateStep;
 import com.derivandi.api.dsl.generic.GenericExtendsStep;
 import com.derivandi.api.dsl.generic.GenericRenderable;
 import com.derivandi.api.dsl.interface_.InterfaceRenderable;
-import com.derivandi.api.dsl.parameter.ParameterRenderable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -73,7 +72,7 @@ public class GenericDsl
    {
       return setType(new GenericDsl(this),
                      bound,
-                     (genericDsl, classRenderable) -> genericDsl.extends_.add(classRenderable::renderQualifiedName));
+                     (genericDsl, classRenderable) -> genericDsl.extends_.add(classRenderable::renderType));
    }
 
    @Override
@@ -81,7 +80,7 @@ public class GenericDsl
    {
       return setType(new GenericDsl(this),
                      bound,
-                     (genericDsl, interfaceRenderable) -> genericDsl.extends_.add(interfaceRenderable::renderQualifiedName));
+                     (genericDsl, interfaceRenderable) -> genericDsl.extends_.add(interfaceRenderable::renderType));
    }
 
    @Override
@@ -89,33 +88,26 @@ public class GenericDsl
    {
       return setType(new GenericDsl(this),
                      bound,
-                     (genericDsl, genericRenderable) -> genericDsl.extends_.add(genericRenderable::renderName));
+                     (genericDsl, genericRenderable) -> genericDsl.extends_.add(genericRenderable::renderType));
    }
 
    @Override
-   public String renderDeclaration(RenderingContext renderingContext)
+   public String renderDeclaration(RenderingContext context)
    {
       StringBuilder sb = new StringBuilder();
 
-      renderElement(sb, annotations, " ", renderingContext, " ");
+      renderElement(sb, annotations, " ", context, " ");
 
-      sb.append(renderType(renderingContext));
+      sb.append(name);
 
+      renderElement(sb, " extends ", extends_, context, " & ");
       return sb.toString();
    }
 
    @Override
    public String renderType(RenderingContext context)
    {
-      if (!context.getSurrounding().isEmpty() && context.getSurrounding().getLast() instanceof ParameterRenderable)
-      {
-         return renderName(context);
-      }
-      StringBuilder sb = new StringBuilder();
-      sb.append(name);
-
-      renderElement(sb, " extends ", extends_, context, " & ");
-      return sb.toString();
+      return name;
    }
 
    @Override

@@ -1,6 +1,7 @@
 package com.derivandi.internal.dsl;
 
 
+import com.derivandi.api.dsl.JavaDsl;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.ThrownTypeRenderable;
 import com.derivandi.api.dsl.TypeRenderable;
@@ -265,7 +266,7 @@ public class MethodDsl
    {
       return setType(new MethodDsl(this),
                      resultType,
-                     (methodDsl, string) -> methodDsl.result = renderingContext -> renderingContext.renderName(string));
+                     (methodDsl, string) -> methodDsl.result = JavaDsl.result().type(string)::renderDeclaration);
    }
 
    @Override
@@ -273,7 +274,7 @@ public class MethodDsl
    {
       return setType(new MethodDsl(this),
                      resultType,
-                     (methodDsl, typeNameRenderable) -> methodDsl.result = typeNameRenderable::renderType);
+                     (methodDsl, typeNameRenderable) -> methodDsl.result = JavaDsl.result().type(typeNameRenderable)::renderDeclaration);
    }
 
    @Override

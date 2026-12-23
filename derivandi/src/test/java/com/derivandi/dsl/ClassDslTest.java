@@ -118,6 +118,19 @@ class ClassDslTest
    }
 
    @Test
+   void implementsGenericInterface()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   class MyClass implements SomeInterface<T> {
+                   }""",
+                   CLASS.name("MyClass")
+                        .implements_(JavaDsl.interface_().noPackage().name("SomeInterface").genericUsage("T"))
+                        .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
    void permits()
    {
       assertEquals("""

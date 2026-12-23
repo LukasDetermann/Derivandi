@@ -28,7 +28,7 @@ class IntersectionTest
                                  JavaGeneric generic = intersectionExample.getGenericDeclarations().get(0);
 
                                  assertEquals(expected, generic.getBounds());
-                                 assertEquals("T extends java.util.Collection & java.io.Serializable",
+                                 assertEquals("T extends Collection & Serializable",
                                               generic.renderDeclaration(RenderingContext.createRenderingContext()));
                               })
                      .run();

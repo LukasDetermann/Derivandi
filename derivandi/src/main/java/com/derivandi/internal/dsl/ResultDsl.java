@@ -77,14 +77,17 @@ public class ResultDsl
    }
 
    @Override
-   public String renderDeclaration(RenderingContext renderingContext)
+   public String renderDeclaration(RenderingContext context)
    {
-      StringBuilder sb = new StringBuilder();
+      return context.withSurrounding(this, context1 ->
+      {
+         StringBuilder sb = new StringBuilder();
 
-      renderElement(sb, annotations, " ", renderingContext, " ");
+         renderElement(sb, annotations, " ", context1, " ");
 
-      sb.append(type.render(renderingContext));
+         sb.append(type.render(context1));
 
-      return sb.toString();
+         return sb.toString();
+      });
    }
 }
