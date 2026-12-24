@@ -35,7 +35,7 @@ public class ClassImpl
    }
 
    @Override
-   public boolean isAssignableFrom(JavaType type)
+   public boolean isAssignable(JavaType type)
    {
       return adapt(getApi()).toTypes().isAssignable(getMirror(), adapt(type).toTypeMirror());
    }

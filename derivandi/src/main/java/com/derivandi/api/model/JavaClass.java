@@ -45,10 +45,13 @@ public non-sealed interface JavaClass
    }
 
    /**
-    * Equivalent to {@link JavaDeclared#isSubtypeOf(JavaReferenceType)} except for primitives.
-    * if one is a primitive and the other is not it tries to convert them
+    * Returns whether a value of this type can be assigned to a variable of the given type, applying Java's assignment
+    * conversion rules, including primitive and boxed type conversions.
+    *
+    * @param type the type of the variable to which a value of this type would be assigned
+    * @return {@code true} if a value of this type can be assigned to a variable of the given type
     */
-   boolean isAssignableFrom(JavaType type);
+   boolean isAssignable(JavaType type);
 
    List<JavaConstructor> getConstructors();
 

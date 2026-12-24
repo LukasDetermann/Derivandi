@@ -234,11 +234,11 @@ class ClassTest
                                  JavaClass integer = context.getClass("java.lang.Integer").orElseThrow();
                                  JavaClass number = context.getClass("java.lang.Number").orElseThrow();
 
-                                 assertTrue(declaredLong.isAssignableFrom(number));
-                                 assertTrue(declaredLong.isAssignableFrom(declaredLong));
-                                 assertFalse(number.isAssignableFrom(declaredLong));
+                                 assertTrue(declaredLong.isAssignable(number));
+                                 assertTrue(declaredLong.isAssignable(declaredLong));
+                                 assertFalse(number.isAssignable(declaredLong));
 
-                                 assertTrue(integer.isAssignableFrom(context.getConstants().getPrimitiveInt()));
+                                 assertTrue(integer.isAssignable(context.getConstants().getPrimitiveInt()));
                               })
                      .run();
    }
