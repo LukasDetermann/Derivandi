@@ -340,4 +340,33 @@ class ClassDslTest
                    CLASS.name("MyClass")
                         .renderQualifiedName(RenderingContext.createRenderingContext()));
    }
+
+   @Test
+   void renderQualifiedNameWithoutPackage()
+   {
+      assertEquals("MyClass",
+                   JavaDsl.class_()
+                          .noPackage()
+                          .name("MyClass")
+                          .renderQualifiedName(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void renderQualifiedNameOfInnerClass()
+   {
+      assertEquals("org.example.Outer.Inner",
+                   JavaDsl.innerClass()
+                          .outer(JavaDsl.class_().package_("org.example").name("Outer"))
+                          .name("Inner")
+                          .renderQualifiedName(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void renderQualifiedNameIncludesPackageWhenItIsTheCurrentPackage()
+   {
+      RenderingContext context = RenderingContext.createRenderingContext();
+      context.setCurrentPackageName("org.example");
+
+      assertEquals("org.example.MyClass", CLASS.name("MyClass").renderQualifiedName(context));
+   }
 }
