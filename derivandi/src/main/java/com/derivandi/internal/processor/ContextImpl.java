@@ -17,6 +17,7 @@ import javax.tools.Diagnostic;
 import javax.tools.FileObject;
 import javax.tools.StandardLocation;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.io.Writer;
 import java.util.*;
 import java.util.function.Function;
@@ -279,11 +280,11 @@ public class ContextImpl
    }
 
    @Override
-   public void writeClassFile(String qualifiedName, String content)
+   public void writeClassFile(String qualifiedName, byte[] content)
    {
-      try (Writer writer = getProcessingEnv().getFiler().createClassFile(qualifiedName).openWriter())
+      try (OutputStream outputStream = getProcessingEnv().getFiler().createClassFile(qualifiedName).openOutputStream())
       {
-         writer.write(content);
+         outputStream.write(content);
       }
       catch (IOException e)
       {

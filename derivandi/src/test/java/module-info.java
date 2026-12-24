@@ -11,4 +11,5 @@ module com.derivandi.test {
    opens com.derivandi.javadoc to org.junit.platform.commons;
    opens com.derivandi.type to  org.junit.platform.commons;
    opens com.derivandi.structure to  org.junit.platform.commons;
+   opens com.derivandi.processor to  org.junit.platform.commons;
 }

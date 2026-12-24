@@ -8,4 +8,6 @@ public sealed interface JavaFile
    String getName();
 
    String getContent();
+
+   byte[] getBytes();
 }

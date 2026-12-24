@@ -39,7 +39,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaAnnotationable> getAnnotatedWith(String qualifiedAnnotation);
 
@@ -49,7 +48,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaAnnotationable> getAnnotatedWith(JavaAnnotation annotation);
 
@@ -59,7 +57,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaDeclared> getDeclaredAnnotatedWith(String qualifiedAnnotation);
 
@@ -69,7 +66,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaDeclared> getDeclaredAnnotatedWith(JavaAnnotation annotation);
 
@@ -79,7 +75,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaClass> getClassesAnnotatedWith(String qualifiedAnnotation);
 
@@ -89,7 +84,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaClass> getClassesAnnotatedWith(JavaAnnotation annotation);
 
@@ -99,7 +93,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaEnum> getEnumsAnnotatedWith(String qualifiedAnnotation);
 
@@ -109,7 +102,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaEnum> getEnumsAnnotatedWith(JavaAnnotation annotation);
 
@@ -119,7 +111,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaInterface> getInterfacesAnnotatedWith(String qualifiedAnnotation);
 
@@ -129,7 +120,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaInterface> getInterfacesAnnotatedWith(JavaAnnotation annotation);
 
@@ -139,7 +129,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaRecord> getRecordsAnnotatedWith(String qualifiedAnnotation);
 
@@ -149,7 +138,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaRecord> getRecordsAnnotatedWith(JavaAnnotation annotation);
 
@@ -159,7 +147,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaField> getFieldsAnnotatedWith(String qualifiedAnnotation);
 
@@ -169,7 +156,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaField> getFieldsAnnotatedWith(JavaAnnotation annotation);
 
@@ -179,7 +165,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaParameter> getParametersAnnotatedWith(String qualifiedAnnotation);
 
@@ -189,7 +174,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaParameter> getParametersAnnotatedWith(JavaAnnotation annotation);
 
@@ -199,7 +183,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaMethod> getMethodsAnnotatedWith(String qualifiedAnnotation);
 
@@ -209,7 +192,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaMethod> getMethodsAnnotatedWith(JavaAnnotation annotation);
 
@@ -219,7 +201,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaConstructor> getConstructorsAnnotatedWith(String qualifiedAnnotation);
 
@@ -229,7 +210,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaConstructor> getConstructorsAnnotatedWith(JavaAnnotation annotation);
 
@@ -239,7 +219,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaAnnotation> getAnnotationsAnnotatedWith(String qualifiedAnnotation);
 
@@ -249,7 +228,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaAnnotation> getAnnotationsAnnotatedWith(JavaAnnotation annotation);
 
@@ -259,7 +237,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaPackage> getPackagesAnnotatedWith(String qualifiedAnnotation);
 
@@ -269,7 +246,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaPackage> getPackagesAnnotatedWith(JavaAnnotation annotation);
 
@@ -279,7 +255,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaGeneric> getGenericDeclarationsAnnotatedWith(String qualifiedAnnotation);
 
@@ -289,7 +264,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaGeneric> getGenericsAnnotatedWith(JavaAnnotation annotation);
 
@@ -299,7 +273,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaModule> getModulesAnnotatedWith(String qualifiedAnnotation);
 
@@ -309,7 +282,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaModule> getModulesAnnotatedWith(JavaAnnotation annotation);
 
@@ -319,7 +291,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaRecordComponent> getRecordComponentsAnnotatedWith(String qualifiedAnnotation);
 
@@ -329,7 +300,6 @@ public interface SimpleContext
     * If a processor generates sources the next round will contain only these.
     *
     * @see #writeAndCompileSourceFile(String, String)
-    * @see #writeClassFile(String, String)
     */
    Set<JavaRecordComponent> getRecordComponentsAnnotatedWith(JavaAnnotation annotation);
 
@@ -367,9 +337,12 @@ public interface SimpleContext
    }
 
    /**
-    * the created file will be registered for the next annotation processor round. writes .class files
+    * Creates a class file containing the supplied bytes.
+    *
+    * @param qualifiedName the qualified name of the class to create
+    * @param content the bytes of the class file
     */
-   void writeClassFile(String qualifiedName, String content);
+   void writeClassFile(String qualifiedName, byte[] content);
 
    /**
     * the created file will NOT be registered for the next annotation processor round. writes anything

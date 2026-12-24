@@ -6,11 +6,14 @@ import com.derivandi.api.test.ProcessorTest;
 import org.jetbrains.annotations.NotNull;
 
 import javax.tools.*;
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 /**
  * The compiler wants to write java sources it compiles. This is not needed for {@link ProcessorTest}s.
@@ -52,6 +55,12 @@ class TestFileManager
          }
 
          @Override
+         public InputStream openInputStream()
+         {
+            return new ByteArrayInputStream(content);
+         }
+
+         @Override
          public ByteArrayOutputStream openOutputStream()
          {
             return new ByteArrayOutputStream()
@@ -74,14 +83,22 @@ class TestFileManager
 
    private static JavaFile createJavaFile(InternalFile internalFile)
    {
+      JavaFileObject javaFileObject = internalFile.javaFileObject();
+      Supplier<String> contentSupplier = () -> getString(javaFileObject);
+      Supplier<byte[]> bytesSupplier = () -> getBytes(javaFileObject);
+
+      return switch (javaFileObject.getKind())
+      {
+         case SOURCE -> new JavaFileImpl.Source(internalFile.name(), contentSupplier, bytesSupplier);
+         case CLASS -> new JavaFileImpl.Class(internalFile.name(), contentSupplier, bytesSupplier);
+         case HTML, OTHER -> new JavaFileImpl.Other(internalFile.name(), contentSupplier, bytesSupplier);
+      };
+   }
+
+   private static @NotNull String getString(JavaFileObject javaFileObject) {
       try
       {
-         return switch (internalFile.javaFileObject().getKind())
-         {
-            case SOURCE -> new JavaFileImpl.Source(internalFile.name(), (String) internalFile.javaFileObject().getCharContent(false));
-            case CLASS -> new JavaFileImpl.Class(internalFile.name(), (String) internalFile.javaFileObject().getCharContent(false));
-            case HTML, OTHER -> new JavaFileImpl.Other(internalFile.name(), (String) internalFile.javaFileObject().getCharContent(false));
-         };
+         return javaFileObject.getCharContent(false).toString();
       }
       catch (IOException e)
       {
@@ -89,6 +106,16 @@ class TestFileManager
       }
    }
 
-   private record InternalFile(String name,
-                               JavaFileObject javaFileObject) {}
+   private static byte @NotNull [] getBytes(JavaFileObject javaFileObject) {
+      try (InputStream inputStream = javaFileObject.openInputStream())
+      {
+         return inputStream.readAllBytes();
+      }
+      catch (IOException e)
+      {
+         throw new RuntimeException(e);
+      }
+   }
+
+   private record InternalFile(String name, JavaFileObject javaFileObject) {}
 }
