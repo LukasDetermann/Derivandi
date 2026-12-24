@@ -47,8 +47,16 @@ public non-sealed interface JavaRecord
    List<JavaGeneric> getGenericDeclarations();
 
    /**
+    * Returns this record parameterized with the supplied type arguments in declaration order. If no arguments are
+    * supplied, this instance is returned unchanged; otherwise, the number of arguments must match the number of
+    * generic declarations.
+    * <p>
     * {@code context.getRecord("org.example.MyRecord").orElseThrow()} represents {@code MyRecord}
     * {@code context.getRecord("org.example.MyRecord").orElseThrow().withGenerics(context.getDeclared("java.lang.String").orElseThrow())} represents {@code MyRecord<String>}
+    *
+    * @param generics the type arguments to apply
+    * @return this record with the supplied type arguments, or this instance if no arguments are supplied
+    * @throws IllegalArgumentException if the number of arguments does not match the generic declarations
     */
    JavaRecord withGenerics(JavaType... generics);
 

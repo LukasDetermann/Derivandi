@@ -89,7 +89,10 @@ public class ClassImpl
    @Override
    public JavaClass withGenerics(JavaType... generics)
    {
-      if (generics.length == 0 || getGenericDeclarations().size() != generics.length)
+      if (generics.length == 0) {
+         return this;
+      }
+      if (getGenericDeclarations().size() != generics.length)
       {
          throw new IllegalArgumentException(getQualifiedName() +
                                             " has " +

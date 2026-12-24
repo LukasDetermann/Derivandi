@@ -66,8 +66,19 @@ public non-sealed interface JavaClass
    List<JavaGeneric> getGenericDeclarations();
 
    /**
+    * Returns this class parameterized with the supplied type arguments in declaration order. If no arguments are
+    * supplied, this instance is returned unchanged; otherwise, the number of arguments must match the number of
+    * generic declarations.
+    * <p>
+    * A non-static member class cannot be parameterized this way when its enclosing class declares type parameters.
+    * <p>
     * {@code context.getDeclared("java.util.List").orElseThrow()} represents {@code List}
     * {@code context.getDeclared("java.util.List").orElseThrow().withGenerics(context.getDeclared("java.lang.String").orElseThrow())} represents {@code List<String>}
+    *
+    * @param generics the type arguments to apply
+    * @return this class with the supplied type arguments, or this instance if no arguments are supplied
+    * @throws IllegalArgumentException if the number of arguments does not match the generic declarations, or if this
+    *                                  is a non-static member class whose enclosing class declares type parameters
     */
    JavaClass withGenerics(JavaType... generics);
 
