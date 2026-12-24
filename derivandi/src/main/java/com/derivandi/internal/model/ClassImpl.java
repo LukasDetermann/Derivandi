@@ -22,6 +22,8 @@ public class ClassImpl
       extends DeclaredImpl
       implements JavaClass
 {
+   private List<JavaBeanProperty> javaBeanPropertiesCache;
+
    public ClassImpl(SimpleContext context, DeclaredType declaredTypeMirror)
    {
       super(context, declaredTypeMirror);
@@ -60,7 +62,10 @@ public class ClassImpl
    @Override
    public List<JavaBeanProperty> getProperties()
    {
-      return PropertyFactory.of(this);
+      if (javaBeanPropertiesCache == null) {
+         javaBeanPropertiesCache = PropertyFactory.of(this);
+      }
+      return javaBeanPropertiesCache;
    }
 
    @Override
