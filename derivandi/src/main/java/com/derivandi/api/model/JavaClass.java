@@ -29,7 +29,12 @@ public non-sealed interface JavaClass
    int hashCode();
 
    /**
-    * returns the super class of this class. calling {@code getSuperClass())} on {@link Integer} will return {@link Number}.
+    * Returns this class's direct superclass, if it has one. Implemented interfaces are not included; use
+    * {@link JavaDeclared#getDirectSuperTypes()} to retrieve all direct supertypes.
+    * <p>
+    * For example, the superclass of {@link Integer} is {@link Number}. The superclass of {@link Object} is absent.
+    *
+    * @return the direct superclass, or an empty {@link Optional} if this class has no superclass
     */
    Optional<JavaClass> getSuperClass();
 
