@@ -86,8 +86,10 @@ public non-sealed interface JavaClass
     * Integer -&gt; int<br>
     * Long -&gt; long<br>
     * etc...
+    *
+    * @throws IllegalArgumentException if unboxing is not possible
     */
-   JavaPrimitive asUnboxed();
+   JavaPrimitive asUnboxed() throws IllegalArgumentException;
 
    /**
     * Information regarding generics is lost after the compilation. For Example {@code List<String>} becomes {@code List}. This method Does the same.

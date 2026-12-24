@@ -244,6 +244,43 @@ class ClassTest
    }
 
    @Test
+   void asUnboxed()
+   {
+      processorTest().process(context ->
+                              {
+                                 assertEquals(context.getConstants().getPrimitiveBoolean(),
+                                              context.getClass("java.lang.Boolean").orElseThrow().asUnboxed());
+                                 assertEquals(context.getConstants().getPrimitiveByte(),
+                                              context.getClass("java.lang.Byte").orElseThrow().asUnboxed());
+                                 assertEquals(context.getConstants().getPrimitiveShort(),
+                                              context.getClass("java.lang.Short").orElseThrow().asUnboxed());
+                                 assertEquals(context.getConstants().getPrimitiveChar(),
+                                              context.getClass("java.lang.Character").orElseThrow().asUnboxed());
+                                 assertEquals(context.getConstants().getPrimitiveInt(),
+                                              context.getClass("java.lang.Integer").orElseThrow().asUnboxed());
+                                 assertEquals(context.getConstants().getPrimitiveLong(),
+                                              context.getClass("java.lang.Long").orElseThrow().asUnboxed());
+                                 assertEquals(context.getConstants().getPrimitiveFloat(),
+                                              context.getClass("java.lang.Float").orElseThrow().asUnboxed());
+                                 assertEquals(context.getConstants().getPrimitiveDouble(),
+                                              context.getClass("java.lang.Double").orElseThrow().asUnboxed());
+                              })
+                     .run();
+   }
+
+   @Test
+   void asUnboxedThrowsForNonWrapperClass()
+   {
+      processorTest().process(context ->
+                              {
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+
+                                 assertThrows(IllegalArgumentException.class, string::asUnboxed);
+                              })
+                     .run();
+   }
+
+   @Test
    void iGetDirectSuperTypes()
    {
       processorTest().withCodeToCompile("ClassParent.java", "abstract class ClassParent extends Number {}")

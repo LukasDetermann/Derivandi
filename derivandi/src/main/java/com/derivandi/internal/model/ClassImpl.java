@@ -125,7 +125,11 @@ public class ClassImpl
    @Override
    public JavaPrimitive asUnboxed()
    {
-      return adapt(getApi(), adapt(getApi()).toTypes().unboxedType(getMirror()));
+      try {
+         return adapt(getApi(), adapt(getApi()).toTypes().unboxedType(getMirror()));
+      } catch (IllegalArgumentException e) {
+         throw new IllegalArgumentException(getQualifiedName() + " can not be unboxed");
+      }
    }
 
    @Override

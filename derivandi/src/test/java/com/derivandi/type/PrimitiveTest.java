@@ -5,12 +5,36 @@ import com.derivandi.api.model.JavaPrimitive;
 import org.junit.jupiter.api.Test;
 
 import static com.derivandi.api.test.ProcessorTest.processorTest;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 
 class PrimitiveTest
 {
+   @Test
+   void asBoxed()
+   {
+      processorTest().process(context ->
+                              {
+                                 assertEquals(context.getClass("java.lang.Boolean").orElseThrow(),
+                                              context.getConstants().getPrimitiveBoolean().asBoxed());
+                                 assertEquals(context.getClass("java.lang.Byte").orElseThrow(),
+                                              context.getConstants().getPrimitiveByte().asBoxed());
+                                 assertEquals(context.getClass("java.lang.Short").orElseThrow(),
+                                              context.getConstants().getPrimitiveShort().asBoxed());
+                                 assertEquals(context.getClass("java.lang.Character").orElseThrow(),
+                                              context.getConstants().getPrimitiveChar().asBoxed());
+                                 assertEquals(context.getClass("java.lang.Integer").orElseThrow(),
+                                              context.getConstants().getPrimitiveInt().asBoxed());
+                                 assertEquals(context.getClass("java.lang.Long").orElseThrow(),
+                                              context.getConstants().getPrimitiveLong().asBoxed());
+                                 assertEquals(context.getClass("java.lang.Float").orElseThrow(),
+                                              context.getConstants().getPrimitiveFloat().asBoxed());
+                                 assertEquals(context.getClass("java.lang.Double").orElseThrow(),
+                                              context.getConstants().getPrimitiveDouble().asBoxed());
+                              })
+                     .run();
+   }
+
    @Test
    void testIsAssignableFrom()
    {
