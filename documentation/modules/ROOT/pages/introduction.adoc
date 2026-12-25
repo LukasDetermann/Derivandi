@@ -23,18 +23,12 @@ It is possible to query the code model from modules down to method parameters.
 
 [%linenums,java]
 ----
-import com.derivandi.api.model.JavaBeanProperty;
-import com.derivandi.api.model.JavaClass;
-import com.derivandi.api.model.JavaMethod;
-import com.derivandi.api.model.JavaParameter;
-
-JavaClass string = context.getClass("java.lang.String").orElseThrow();
-for (JavaBeanProperty property : string.getProperties()) {
-   JavaMethod getter = property.getGetter();
-   for (JavaParameter parameter : getter.getParameters()) {
-      System.out.println(parameter.isFinal());
-   }
-}
+ifndef::site-gen-antora[]
+include::../../../src/test/java/com/derivandi/article/intro/ApiExamplesTest.java[tag=model-lookup]
+endif::[]
+ifdef::site-gen-antora[]
+include::example$article/intro/ApiExamplesTest.java[tag=model-lookup]
+endif::[]
 ----
 
 ==== JavaDsl
@@ -44,14 +38,12 @@ Its staged API guides callers through valid construction steps, and builders acc
 
 [%linenums,java]
 ----
-import com.derivandi.api.dsl.JavaDsl;
-import com.derivandi.api.dsl.RenderingContext;
-
-JavaDsl.class_().package_("org.example")
-             .public_().name("MyClass")
-             .field(JavaDsl.field().private_().type("String").name("foo"))
-             .method(JavaDsl.method().public_().resultType("void").name("bar"))
-             .renderDeclaration(RenderingContext.createRenderingContext());
+ifndef::site-gen-antora[]
+include::../../../src/test/java/com/derivandi/article/intro/ApiExamplesTest.java[tag=java-dsl]
+endif::[]
+ifdef::site-gen-antora[]
+include::example$article/intro/ApiExamplesTest.java[tag=java-dsl]
+endif::[]
 ----
 
 ==== File Generation
@@ -66,9 +58,12 @@ The Java DSL can be passed directly to `SimpleContext.writeAndCompileSourceFile`
 
 [%linenums,java]
 ----
-context.writeAndCompileSourceFile(JavaDsl.class_().package_("org.example")
-                                         .public_().name("MyClass")
-                                         .constructor(JavaDsl.constructor().surroundingType()));
+ifndef::site-gen-antora[]
+include::../../../src/test/java/com/derivandi/article/intro/ApiExamplesTest.java[tag=source-generation]
+endif::[]
+ifdef::site-gen-antora[]
+include::example$article/intro/ApiExamplesTest.java[tag=source-generation]
+endif::[]
 ----
 
 ==== Logging
@@ -79,14 +74,12 @@ It is possible to log with a reference to a specific place in the code.
 
 [%linenums,java]
 ----
-import com.derivandi.api.model.JavaClass;
-
-context.logAndRaiseError("broken");
-
-JavaClass string = context.getClass("java.lang.String").orElseThrow();
-context.logWarningAt(string, "let me warn you about Strings!");
-
-context.logInfo("i was here");
+ifndef::site-gen-antora[]
+include::../../../src/test/java/com/derivandi/article/intro/ApiExamplesTest.java[tag=logging]
+endif::[]
+ifdef::site-gen-antora[]
+include::example$article/intro/ApiExamplesTest.java[tag=logging]
+endif::[]
 ----
 
 === Compiler

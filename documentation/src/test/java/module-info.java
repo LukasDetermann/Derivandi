@@ -15,4 +15,5 @@ module documentation {
    opens com.derivandi.builder to org.junit.platform.commons;
    opens com.derivandi.article.intro.validation to org.junit.platform.commons;
    opens com.derivandi.article.intro.generation to org.junit.platform.commons;
+   opens com.derivandi.article.intro to org.junit.platform.commons;
 }
