@@ -11,6 +11,31 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class WildcardTest
 {
    @Test
+   void erasureJavadocSnippet()
+   {
+      //@start region="JavaWildcard.erasure.source"
+      String source = """
+                      class WildcardErasureExample {
+                         java.util.List<? extends Number> values;
+                      }
+                      """;
+      //@end
+
+      processorTest().withCodeToCompile("WildcardErasureExample.java", source)
+                     .process(context ->
+                              {
+                                 //@start region="JavaWildcard.erasure"
+                                 JavaClass example = context.getClass("WildcardErasureExample").orElseThrow();
+                                 JavaInterface list = (JavaInterface) example.getField("values").orElseThrow().getType();
+                                 JavaWildcard wildcard = (JavaWildcard) list.getGenericUsages().getFirst();
+
+                                 assertEquals(context.getClass("java.lang.Number").orElseThrow(), wildcard.erasure());
+                                 //@end
+                              })
+                     .run();
+   }
+
+   @Test
    void testGetExtends()
    {
       processorTest().withCodeToCompile("BoundsExample.java", """

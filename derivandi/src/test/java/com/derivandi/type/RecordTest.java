@@ -13,6 +13,52 @@ import static org.junit.jupiter.api.Assertions.*;
 class RecordTest
 {
    @Test
+   void withGenericsJavadocSnippet()
+   {
+      //@start region="JavaRecord.withGenerics.source"
+      String source = """
+                      record Box<T>(T value) {}
+                      """;
+      //@end
+
+      processorTest().withCodeToCompile("Box.java", source)
+                     .process(context ->
+                              {
+                                 //@start region="JavaRecord.withGenerics"
+                                 JavaRecord box = context.getRecord("Box").orElseThrow();
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaRecord boxOfString = box.withGenerics(string);
+
+                                 assertEquals(List.of(string), boxOfString.getGenericUsages());
+                                 //@end
+                              })
+                     .run();
+   }
+
+   @Test
+   void erasureJavadocSnippet()
+   {
+      //@start region="JavaRecord.erasure.source"
+      String source = """
+                      record Box<T>(T value) {}
+                      """;
+      //@end
+
+      processorTest().withCodeToCompile("Box.java", source)
+                     .process(context ->
+                              {
+                                 //@start region="JavaRecord.erasure"
+                                 JavaRecord box = context.getRecord("Box").orElseThrow();
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaRecord boxOfString = box.withGenerics(string);
+
+                                 assertEquals(box, boxOfString.erasure());
+                                 //@end
+                              })
+                     .run();
+   }
+
+   @Test
    void withGenerics()
    {
       processorTest().withCodeToCompile("InterpolateGenericsExample.java", """

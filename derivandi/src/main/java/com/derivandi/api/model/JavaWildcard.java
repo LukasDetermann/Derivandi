@@ -1,6 +1,5 @@
 package com.derivandi.api.model;
 
-import java.util.Collection;
 import java.util.Optional;
 
 /**
@@ -48,11 +47,10 @@ public non-sealed interface JavaWildcard
    boolean contains(JavaReferenceType referenceType);
 
    /**
-    * Information regarding generics is lost after the compilation. For Example {@code List<String>} becomes {@code List}. This method Does the same.
-    * This can be useful if you want to check if a derivandi implements for example {@link Collection}
-    * {@code typeToTest.erasure().isSubtypeOf(context.getDeclared("java.util.Collection").orElseThrow().erasure())}
-    * <p>
-    * for {@link JavaWildcard}s this means for example {@code ? extends java.lang.Number} -&gt; {@code java.lang.Number}
+    * Returns the erasure of this wildcard's bound. For example, {@code ? extends Number} erases to {@link Number}:
+    * {@snippet class = "com.derivandi.type.WildcardTest" region = "JavaWildcard.erasure"}
+    * The input source is:
+    * {@snippet class = "com.derivandi.type.WildcardTest" region = "JavaWildcard.erasure.source"}
     */
    @Override
    JavaErasable erasure();

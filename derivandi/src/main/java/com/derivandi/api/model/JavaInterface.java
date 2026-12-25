@@ -44,8 +44,10 @@ public non-sealed interface JavaInterface
     * supplied, this instance is returned unchanged; otherwise, the number of arguments must match the number of
     * generic declarations.
     * <p>
-    * {@code context.getDeclared("java.util.List").orElseThrow()} represents {@code List}
-    * {@code context.getDeclared("java.util.List").orElseThrow().withGenerics(context.getDeclared("java.lang.String").orElseThrow())} represents {@code List<String>}
+    * For example, this parameterizes the interface {@code Box<T>} with {@link String}:
+    * {@snippet class = "com.derivandi.type.InterfaceTest" region = "JavaInterface.withGenerics"}
+    * The input source is:
+    * {@snippet class = "com.derivandi.type.InterfaceTest" region = "JavaInterface.withGenerics.source"}
     *
     * @param generics the type arguments to apply
     * @return this interface with the supplied type arguments, or this instance if no arguments are supplied
@@ -65,11 +67,10 @@ public non-sealed interface JavaInterface
    JavaInterface capture();
 
    /**
-    * Information regarding generics is lost after the compilation. For Example {@code List<String>} becomes {@code List}. This method Does the same.
-    * This can be useful if you want to check if a derivandi implements for example {@link java.util.Collection}
-    * {@code typeToTest.erasure().isSubtypeOf(context.getDeclared("java.util.Collection").orElseThrow().erasure())}
-    * <p>
-    * for {@link JavaInterface}s this means for example {@code interface MyInterface<T>{}} -&gt; {@code interface MyInterface{}}
+    * Returns this interface without its generic type arguments. For example, {@code Box<String>} erases to {@code Box}:
+    * {@snippet class = "com.derivandi.type.InterfaceTest" region = "JavaInterface.erasure"}
+    * The input source is:
+    * {@snippet class = "com.derivandi.type.InterfaceTest" region = "JavaInterface.erasure.source"}
     */
    @Override
    JavaInterface erasure();

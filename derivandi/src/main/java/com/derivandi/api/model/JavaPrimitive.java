@@ -43,14 +43,14 @@ public sealed interface JavaPrimitive
    boolean isAssignableFrom(JavaType type);
 
    /**
-    * int -&gt; Integer<br>
-    * long -&gt; Long<br>
-    * etc...
+    * Returns the wrapper class corresponding to this primitive. For example, {@code int} boxes to {@link Integer}:
+    * {@snippet class = "com.derivandi.type.PrimitiveTest" region = "JavaPrimitive.asBoxed"}
     */
    JavaClass asBoxed();
 
    /**
-    * int -&gt; int[]
+    * Returns an array type with this primitive as its component. For example, {@code int} becomes {@code int[]}:
+    * {@snippet class = "com.derivandi.type.PrimitiveTest" region = "JavaPrimitive.asArray"}
     */
    JavaArray asArray();
 }

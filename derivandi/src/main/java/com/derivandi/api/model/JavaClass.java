@@ -32,7 +32,7 @@ public non-sealed interface JavaClass
     * Returns this class's direct superclass, if it has one. Implemented interfaces are not included; use
     * {@link JavaDeclared#getDirectSuperTypes()} to retrieve all direct supertypes.
     * <p>
-    * For example, the superclass of {@link Integer} is {@link Number}. The superclass of {@link Object} is absent.
+    * {@snippet class = "com.derivandi.type.ClassTest" region = "JavaClass.getSuperClass"}
     *
     * @return the direct superclass, or an empty {@link Optional} if this class has no superclass
     */
@@ -77,8 +77,10 @@ public non-sealed interface JavaClass
     * <p>
     * A non-static member class cannot be parameterized this way when its enclosing class declares type parameters.
     * <p>
-    * {@code context.getDeclared("java.util.List").orElseThrow()} represents {@code List}
-    * {@code context.getDeclared("java.util.List").orElseThrow().withGenerics(context.getDeclared("java.lang.String").orElseThrow())} represents {@code List<String>}
+    * For example, the following parameterizes {@code Box} as {@code Box<String>}:
+    * {@snippet class = "com.derivandi.type.ClassTest" region = "JavaClass.withGenerics"}
+    * The input source is:
+    * {@snippet class = "com.derivandi.type.ClassTest" region = "JavaClass.withGenerics.source"}
     *
     * @param generics the type arguments to apply
     * @return this class with the supplied type arguments, or this instance if no arguments are supplied
@@ -99,20 +101,19 @@ public non-sealed interface JavaClass
    JavaClass capture();
 
    /**
-    * Integer -&gt; int<br>
-    * Long -&gt; long<br>
-    * etc...
+    * Returns the primitive type corresponding to this wrapper class. For example, {@link Integer} unboxes to {@code int}:
+    * {@snippet class = "com.derivandi.type.ClassTest" region = "JavaClass.asUnboxed"}
     *
     * @throws IllegalArgumentException if unboxing is not possible
     */
    JavaPrimitive asUnboxed() throws IllegalArgumentException;
 
    /**
-    * Information regarding generics is lost after the compilation. For Example {@code List<String>} becomes {@code List}. This method Does the same.
-    * This can be useful if you want to check if a derivandi implements for example {@link java.util.Collection}
-    * {@code typeToTest.erasure().isSubtypeOf(context.getDeclared("java.util.Collection").orElseThrow().erasure())}
-    * <p>
-    * for {@link JavaClass}s this means for example {@code class MyClass<T>{}} -&gt; {@code class MyClass{}}
+    * Returns this class without its generic type arguments, following Java's type-erasure rules. The example shows a
+    * parameterized class erasing to its raw class:
+    * {@snippet class = "com.derivandi.type.ClassTest" region = "JavaClass.erasure"}
+    * The input source is:
+    * {@snippet class = "com.derivandi.type.ClassTest" region = "JavaClass.erasure.source"}
     */
    JavaClass erasure();
 }

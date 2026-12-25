@@ -13,6 +13,30 @@ import static org.junit.jupiter.api.Assertions.*;
 class ClassTest
 {
    @Test
+   void erasureJavadocSnippet()
+   {
+      //@start region="JavaClass.erasure.source"
+      String source = """
+                      class MyClass<T> {}
+                      """;
+      //@end
+
+      processorTest().withCodeToCompile("MyClass.java", source)
+                     .process(context ->
+                              {
+                                 //@start region="JavaClass.erasure"
+                                 JavaClass myClass = context.getClass("MyClass").orElseThrow();
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaClass parameterized = myClass.withGenerics(string);
+                                 JavaClass erased = parameterized.erasure();
+
+                                 assertEquals(myClass, erased);
+                                 //@end
+                              })
+                     .run();
+   }
+
+   @Test
    void erasure()
    {
       processorTest().withCodeToCompile("GenericClass.java",
@@ -95,6 +119,28 @@ class ClassTest
                                                               .getType();
 
                                  assertEquals("Outer.StaticInner<Long>", staticType.renderType(createRenderingContext()));
+                              })
+                     .run();
+   }
+
+   @Test
+   void withGenericsJavadocSnippet()
+   {
+      //@start region="JavaClass.withGenerics.source"
+      String source = """
+                      class Box<T> {}
+                      """;
+      //@end
+
+      processorTest().withCodeToCompile("Box.java", source)
+                     .process(context ->
+                              {
+                                 //@start region="JavaClass.withGenerics"
+                                 JavaClass box = context.getClass("Box").orElseThrow();
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaClass boxOfString = box.withGenerics(string);
+                                 assertEquals(List.of(string), boxOfString.getGenericUsages());
+                                 //@end
                               })
                      .run();
    }
@@ -216,6 +262,38 @@ class ClassTest
    }
 
    @Test
+   void getSuperClassJavadocSnippet()
+   {
+      processorTest().process(context ->
+                              {
+                                 //@start region="JavaClass.getSuperClass"
+                                 JavaClass integer = context.getClass("java.lang.Integer").orElseThrow();
+                                 JavaClass number = context.getClass("java.lang.Number").orElseThrow();
+                                 JavaClass object = context.getClass("java.lang.Object").orElseThrow();
+
+                                 assertEquals(number, integer.getSuperClass().orElseThrow());
+                                 assertTrue(object.getSuperClass().isEmpty());
+                                 //@end
+                              })
+                     .run();
+   }
+
+   @Test
+   void asArrayJavadocSnippet()
+   {
+      processorTest().process(context ->
+                              {
+                                 //@start region="JavaDeclared.asArray"
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaArray stringArray = string.asArray();
+
+                                 assertEquals(string, stringArray.getComponentType());
+                                 //@end
+                              })
+                     .run();
+   }
+
+   @Test
    void getPermittedSubclasses()
    {
       processorTest().withCodeToCompile("PermittedSubClassesExample.java", """
@@ -309,6 +387,20 @@ class ClassTest
                                               context.getClass("java.lang.Float").orElseThrow().asUnboxed());
                                  assertEquals(context.getConstants().getPrimitiveDouble(),
                                               context.getClass("java.lang.Double").orElseThrow().asUnboxed());
+                              })
+                     .run();
+   }
+
+   @Test
+   void asUnboxedJavadocSnippet()
+   {
+      processorTest().process(context ->
+                              {
+                                 //@start region="JavaClass.asUnboxed"
+                                 JavaClass integer = context.getClass("java.lang.Integer").orElseThrow();
+
+                                 assertEquals(context.getConstants().getPrimitiveInt(), integer.asUnboxed());
+                                 //@end
                               })
                      .run();
    }

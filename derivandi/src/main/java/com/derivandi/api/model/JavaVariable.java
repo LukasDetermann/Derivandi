@@ -1,7 +1,5 @@
 package com.derivandi.api.model;
 
-import java.util.Collection;
-
 public sealed interface JavaVariable
       extends JavaAnnotationable,
               JavaDocumented,
@@ -24,9 +22,11 @@ public sealed interface JavaVariable
    int hashCode();
 
    /**
-    * returns true if this can be cast to that.
-    * This can be useful if you want to check if a type implements for example a
-    * {@link Collection} {@code typeToTest.erasure().isSubtypeOf(context.getDeclared("java.util.Collection").orElseThrow().erasure())}
+    * Returns whether this variable's type is a subtype of the given type. For example, a {@code String} parameter is
+    * a subtype of {@link CharSequence}:
+    * {@snippet class = "com.derivandi.structure.VariableJavadocTest" region = "JavaVariable.isSubtypeOf"}
+    * The input source is:
+    * {@snippet class = "com.derivandi.structure.VariableJavadocTest" region = "JavaVariable.isSubtypeOf.source"}
     */
    boolean isSubtypeOf(JavaType type);
 

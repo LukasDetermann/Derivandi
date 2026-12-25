@@ -11,6 +11,34 @@ import static org.junit.jupiter.api.Assertions.*;
 class AnnotationUsageTest
 {
    @Test
+   void annotationUsageJavadocSnippet()
+   {
+      //@start region="JavaAnnotationUsage.source"
+      String source = """
+                      @interface ExampleAnnotation {
+                         String value();
+                      }
+
+                      @ExampleAnnotation("testValue")
+                      class AnnotatedClass {}
+                      """;
+      //@end
+
+      processorTest().withCodeToCompile("Example.java", source)
+                     .process(context ->
+                              {
+                                 //@start region="JavaAnnotationUsage.example"
+                                 JavaAnnotationUsage usage = context.getClass("AnnotatedClass")
+                                                                    .orElseThrow()
+                                                                    .getAnnotationUsages()
+                                                                    .getFirst();
+                                 assertEquals("testValue", usage.getStringValue("value").orElseThrow());
+                                 //@end
+                              })
+                     .run();
+   }
+
+   @Test
    void annotationValueConversions()
    {
       processorTest().withCodeToCompile("AnnotationValueConversions.java", """

@@ -50,11 +50,11 @@ public non-sealed interface JavaGeneric
    JavaOrigin getOrigin();
 
    /**
-    * Information regarding generics is lost after the compilation. For Example {@code List<String>} becomes {@code List}. This method Does the same.
-    * This can be useful if you want to check if a derivandi implements for example {@link java.util.Collection}
-    * {@code typeToTest.erasure().isSubtypeOf(context.getDeclared("java.util.Collection").orElseThrow().erasure())}
-    * <p>
-    * for {@link JavaGeneric}s this means for example {@code T extends Number} -&gt; {@code Number}
+    * Returns the erasure of this type parameter's bound. For example, a type parameter bounded by {@link Number}
+    * erases to {@code Number}:
+    * {@snippet class = "com.derivandi.type.GenericTest" region = "JavaGeneric.erasure"}
+    * The input source is:
+    * {@snippet class = "com.derivandi.type.GenericTest" region = "JavaGeneric.erasure.source"}
     */
    @Override
    JavaErasable erasure();

@@ -43,7 +43,8 @@ public non-sealed interface JavaArray
    List<JavaType> getDirectSuperTypes();
 
    /**
-    * String[] -&gt; String[][]
+    * Returns an array type with this array as its component. For example, a {@code String[]} becomes a {@code String[][]}:
+    * {@snippet class = "com.derivandi.type.ArrayTest" region = "JavaArray.asArray"}
     */
    JavaArray asArray();
 
@@ -52,11 +53,11 @@ public non-sealed interface JavaArray
    JavaWildcard asSuperWildcard();
 
    /**
-    * Information regarding generics is lost after the compilation. For Example {@code List<String>} becomes {@code List}. This method Does the same.
-    * This can be useful if you want to check if a derivandi implements for example {@link java.util.Collection}
-    * {@code typeToTest.erasure().isSubtypeOf(context.getDeclared("java.util.Collection").orElseThrow().erasure())}
-    * <p>
-    * for {@link JavaArray}s this means for example {@code T[]} -&gt; {@code java.lang.Object[]}
+    * Returns this array with its component type erased. For example, an array of an unbounded type variable erases to
+    * {@code Object[]}:
+    * {@snippet class = "com.derivandi.type.ArrayTest" region = "JavaArray.erasure"}
+    * The input source is:
+    * {@snippet class = "com.derivandi.type.ArrayTest" region = "JavaArray.erasure.source"}
     */
    @Override
    JavaArray erasure();

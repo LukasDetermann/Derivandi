@@ -87,6 +87,50 @@ class ArrayTest
    }
 
    @Test
+   void asArrayJavadocSnippet()
+   {
+      processorTest().process(context ->
+                              {
+                                 //@start region="JavaArray.asArray"
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaArray stringArray = string.asArray();
+                                 JavaArray twoDimensionalArray = stringArray.asArray();
+
+                                 assertEquals(stringArray, twoDimensionalArray.getComponentType());
+                                 //@end
+                              })
+                     .run();
+   }
+
+   @Test
+   void erasureJavadocSnippet()
+   {
+      //@start region="JavaArray.erasure.source"
+      String source = """
+                      class GenericArray<T> {
+                         T[] values;
+                      }
+                      """;
+      //@end
+
+      processorTest().withCodeToCompile("GenericArray.java", source)
+                     .process(context ->
+                              {
+                                 //@start region="JavaArray.erasure"
+                                 JavaArray values = (JavaArray) context.getClass("GenericArray")
+                                                                        .orElseThrow()
+                                                                        .getField("values")
+                                                                        .orElseThrow()
+                                                                        .getType();
+                                 JavaArray objectArray = context.getClass("java.lang.Object").orElseThrow().asArray();
+
+                                 assertEquals(objectArray, values.erasure());
+                                 //@end
+                              })
+                     .run();
+   }
+
+   @Test
    void intersectionErasure()
    {
       processorTest().process(context ->

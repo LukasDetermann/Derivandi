@@ -92,7 +92,8 @@ public sealed interface JavaDeclared
    String getBinaryName();
 
    /**
-    * String -&gt; String[]
+    * Returns an array type with this declared type as its component. For example, {@link String} becomes {@code String[]}:
+    * {@snippet class = "com.derivandi.type.ClassTest" region = "JavaDeclared.asArray"}
     */
    JavaArray asArray();
 

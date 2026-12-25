@@ -14,6 +14,52 @@ import static org.junit.jupiter.api.Assertions.*;
 class InterfaceTest
 {
    @Test
+   void withGenericsJavadocSnippet()
+   {
+      //@start region="JavaInterface.withGenerics.source"
+      String source = """
+                      interface Box<T> {}
+                      """;
+      //@end
+
+      processorTest().withCodeToCompile("Box.java", source)
+                     .process(context ->
+                              {
+                                 //@start region="JavaInterface.withGenerics"
+                                 JavaInterface box = context.getInterface("Box").orElseThrow();
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaInterface boxOfString = box.withGenerics(string);
+
+                                 assertEquals(List.of(string), boxOfString.getGenericUsages());
+                                 //@end
+                              })
+                     .run();
+   }
+
+   @Test
+   void erasureJavadocSnippet()
+   {
+      //@start region="JavaInterface.erasure.source"
+      String source = """
+                      interface Box<T> {}
+                      """;
+      //@end
+
+      processorTest().withCodeToCompile("Box.java", source)
+                     .process(context ->
+                              {
+                                 //@start region="JavaInterface.erasure"
+                                 JavaInterface box = context.getInterface("Box").orElseThrow();
+                                 JavaClass string = context.getClass("java.lang.String").orElseThrow();
+                                 JavaInterface boxOfString = box.withGenerics(string);
+
+                                 assertEquals(box, boxOfString.erasure());
+                                 //@end
+                              })
+                     .run();
+   }
+
+   @Test
    void erasure()
    {
       processorTest().withCodeToCompile("GenericInterface.java", """

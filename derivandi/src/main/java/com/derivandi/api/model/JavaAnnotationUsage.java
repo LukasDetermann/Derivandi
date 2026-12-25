@@ -6,9 +6,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/// {@link JavaAnnotation} represents the java file for the java concept of an annotation. This on the other hand represents
-/// a usage of such an annotation. like <br>
-/// {@code @Documented("testValue) public class Test{ }}
+/// {@link JavaAnnotation} represents an annotation declaration; this interface represents a use of that annotation on a program element.
+/// For example, the following reads the value of an annotation applied to a class:
+/// {@snippet class = "com.derivandi.type.AnnotationUsageTest" region = "JavaAnnotationUsage.example"}
+/// The source being inspected is:
+/// {@snippet class = "com.derivandi.type.AnnotationUsageTest" region = "JavaAnnotationUsage.source"}
 public interface JavaAnnotationUsage
       extends AnnotationUsageRenderable
 {

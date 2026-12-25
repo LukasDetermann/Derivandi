@@ -304,7 +304,7 @@ public interface JavaDsl
       return new AnnotationUsageDsl();
    }
 
-   /// {@code Dsl.annotationValue("value").render(DEFAULT)} -> {@code "value"}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueString"}
    ///
    /// The value is escaped as a Java string literal. The string parameter is not otherwise
    /// validated. The compiler validates generated source code.
@@ -316,49 +316,49 @@ public interface JavaDsl
       return renderingContext -> '"' + escapeJavaLiteral(value, '"') + '"';
    }
 
-   /// {@code Dsl.annotationValue(true).render(DEFAULT)} -> {@code true}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueBoolean"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(boolean value)
    {
       return renderingContext -> String.valueOf(value);
    }
 
-   /// {@code Dsl.annotationValue((byte) 1).render(DEFAULT)} -> {@code 1}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueByte"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(byte value)
    {
       return renderingContext -> Byte.toString(value);
    }
 
-   /// {@code Dsl.annotationValue((short) 2).render(DEFAULT)} -> {@code 2}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueShort"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(short value)
    {
       return renderingContext -> Short.toString(value);
    }
 
-   /// {@code Dsl.annotationValue(3).render(DEFAULT)} -> {@code 3}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueInt"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(int value)
    {
       return renderingContext -> Integer.toString(value);
    }
 
-   /// {@code Dsl.annotationValue(3L).render(DEFAULT)} -> {@code 3L}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueLong"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(long value)
    {
       return renderingContext -> Long.toString(value) + 'L';
    }
 
-   /// {@code Dsl.annotationValue('c').render(DEFAULT)} -> {@code 'c'}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueChar"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(char value)
    {
       return renderingContext -> '\'' + escapeJavaLiteral(Character.toString(value), '\'') + '\'';
    }
 
-   /// {@code Dsl.annotationValue(4F).render(DEFAULT)} -> {@code 4.0F}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueFloat"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(float value)
    {
@@ -380,7 +380,7 @@ public interface JavaDsl
       };
    }
 
-   /// {@code Dsl.annotationValue(5D).render(DEFAULT)} -> {@code 5.0D}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueDouble"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(double value)
    {
@@ -460,7 +460,7 @@ public interface JavaDsl
       return escaped.toString();
    }
 
-   /// {@code Dsl.annotationValue(cEnumConstant).render(DEFAULT)} -> {@code org.example.Enum.CONSTANT}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueJavaEnumConstant"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(JavaEnumConstant value)
    {
@@ -468,7 +468,7 @@ public interface JavaDsl
       return value::renderDeclaration;
    }
 
-   /// {@code Dsl.annotationValue(Enum.CONSTANT).render(DEFAULT)} -> {@code org.example.Enum.CONSTANT}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueEnum"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(Enum<?> value)
    {
@@ -476,7 +476,7 @@ public interface JavaDsl
       return renderingContext -> renderClassName(value.getDeclaringClass()) + '.' + value.name();
    }
 
-   /// {@code Dsl.annotationValue(String.class).render(DEFAULT)} -> {@code java.lang.String.class}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueClass"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(Class<?> value)
    {
@@ -484,7 +484,7 @@ public interface JavaDsl
       return renderingContext -> renderClassName(value) + ".class";
    }
 
-   /// {@code Dsl.annotationValue(cArray).render(DEFAULT)} -> {@code boolean[].class}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueJavaType"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(JavaType value)
    {
@@ -503,7 +503,7 @@ public interface JavaDsl
             + ".class";
    }
 
-   /// {@code Dsl.annotationValue(cAnnotationUsage).render(DEFAULT)} -> {@code @org.example.MyAnnotation}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueJavaAnnotationUsage"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(JavaAnnotationUsage value)
    {
@@ -511,7 +511,7 @@ public interface JavaDsl
       return value::renderDeclaration;
    }
 
-   /// {@code Dsl.annotationValue(Dsl.annotationValue(1), Dsl.annotationValue(1F)).render(DEFAULT)} -> {@code {1, 1.0F}}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueVarargs"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(AnnotationValueRenderable... value)
    {
@@ -519,7 +519,7 @@ public interface JavaDsl
       return annotationValue(List.of(value));
    }
 
-   /// {@code Dsl.annotationValue(List.of(Dsl.annotationValue(1), Dsl.annotationValue(1F))).render(DEFAULT)} -> {@code {1, 1.0F}}
+   /// {@snippet class = "com.derivandi.dsl.AnnotationValueDslTest" region = "annotationValueList"}
    @Contract(value = "_ -> new", pure = true)
    static AnnotationValueRenderable annotationValue(List<AnnotationValueRenderable> values)
    {

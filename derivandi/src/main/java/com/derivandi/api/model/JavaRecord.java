@@ -2,7 +2,6 @@ package com.derivandi.api.model;
 
 import com.derivandi.api.dsl.record.RecordRenderable;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -51,8 +50,10 @@ public non-sealed interface JavaRecord
     * supplied, this instance is returned unchanged; otherwise, the number of arguments must match the number of
     * generic declarations.
     * <p>
-    * {@code context.getRecord("org.example.MyRecord").orElseThrow()} represents {@code MyRecord}
-    * {@code context.getRecord("org.example.MyRecord").orElseThrow().withGenerics(context.getDeclared("java.lang.String").orElseThrow())} represents {@code MyRecord<String>}
+    * For example, this parameterizes the record {@code Box<T>} with {@link String}:
+    * {@snippet class = "com.derivandi.type.RecordTest" region = "JavaRecord.withGenerics"}
+    * The input source is:
+    * {@snippet class = "com.derivandi.type.RecordTest" region = "JavaRecord.withGenerics.source"}
     *
     * @param generics the type arguments to apply
     * @return this record with the supplied type arguments, or this instance if no arguments are supplied
@@ -72,11 +73,10 @@ public non-sealed interface JavaRecord
    JavaRecord capture();
 
    /**
-    * Information regarding generics is lost after the compilation. For Example {@code List<String>} becomes {@code List}. This method Does the same.
-    * This can be useful if you want to check if a derivandi implements for example {@link Collection}
-    * {@code typeToTest.erasure().isSubtypeOf(context.getDeclared("java.util.Collection").orElseThrow().erasure())}
-    * <p>
-    * for {@link JavaInterface}s this means for example {@code interface MyInterface<T>{}} -&gt; {@code interface MyInterface{}}
+    * Returns this record without its generic type arguments. For example, {@code Box<String>} erases to {@code Box}:
+    * {@snippet class = "com.derivandi.type.RecordTest" region = "JavaRecord.erasure"}
+    * The input source is:
+    * {@snippet class = "com.derivandi.type.RecordTest" region = "JavaRecord.erasure.source"}
     */
    @Override
    JavaRecord erasure();
