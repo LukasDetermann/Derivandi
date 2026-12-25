@@ -143,7 +143,12 @@ public class ImportRenderingContextImpl
          // 4.2 without import
          return name.qualifiedName();
       }
-      // 4.3 new qualified type
+      // 4.3 collides with a type that does not need an import
+      if (noPackage.contains(simpleName) || samePackage.contains(simpleName) || javaLangNoImport.contains(simpleName))
+      {
+         return name.qualifiedName();
+      }
+      // 4.4 new qualified type
       imports.put(simpleName, name);
       return name.typeName();
    }

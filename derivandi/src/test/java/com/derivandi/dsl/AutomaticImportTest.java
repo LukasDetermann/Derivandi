@@ -8,8 +8,7 @@ import org.junit.jupiter.api.Test;
 import static com.derivandi.api.dsl.RenderingConfiguration.DEFAULT_CONFIGURATION;
 import static com.derivandi.api.dsl.RenderingConfiguration.renderingConfigurationBuilder;
 import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 class AutomaticImportTest
 {
@@ -185,6 +184,38 @@ class AutomaticImportTest
                           .annotate(JavaDsl.annotationUsage().type(JavaDsl.annotation().package_("java.lang").name("Foo")))
                           .name("MyClass")
                           .renderDeclaration(createRenderingContext()));
+   }
+
+   @Test
+   void javaLangBeforeImported()
+   {
+      RenderingContext context = createRenderingContext();
+      context.setCurrentPackageName("org.example");
+
+      assertEquals("String", context.renderName("java.lang", "String"));
+      assertEquals("some.other.String", context.renderName("some.other", "String"));
+      assertTrue(context.getImports().isEmpty());
+   }
+
+   @Test
+   void samePackageBeforeImported()
+   {
+      RenderingContext context = createRenderingContext();
+      context.setCurrentPackageName("org.example");
+
+      assertEquals("Foo", context.renderName("org.example", "Foo"));
+      assertEquals("some.other.Foo", context.renderName("some.other", "Foo"));
+      assertTrue(context.getImports().isEmpty());
+   }
+
+   @Test
+   void noPackageBeforeImported()
+   {
+      RenderingContext context = createRenderingContext();
+
+      assertEquals("Foo", context.renderName(null, "Foo"));
+      assertEquals("some.other.Foo", context.renderName("some.other", "Foo"));
+      assertTrue(context.getImports().isEmpty());
    }
 
    @Test
