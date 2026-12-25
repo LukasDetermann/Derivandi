@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Optional;
 
+import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -235,6 +236,40 @@ class RecordTest
                                  JavaDeclared inner = context.getDeclared("Outer.Inner").orElseThrow();
                                  JavaDeclared outer = inner.getSurrounding().orElseThrow();
                                  assertEquals(context.getDeclared("Outer").orElseThrow(), outer);
+                              })
+                     .run();
+   }
+
+   @Test
+   void renderNestedRecordTypeWithParameterizedEnclosingType()
+   {
+      processorTest().withCodeToCompile("NestedRecordTypes.java", """
+                                                                   class Outer<T> {
+                                                                      record Inner<U>(U value) {}
+                                                                      record PlainInner() {}
+                                                                   }
+                                                                   class Container {
+                                                                      Outer.Inner<Integer> value;
+                                                                      Outer.PlainInner plainValue;
+                                                                   }
+                                                                   """)
+                     .process(context ->
+                              {
+                                 JavaType type = context.getClass("Container")
+                                                        .orElseThrow()
+                                                        .getField("value")
+                                                        .orElseThrow()
+                                                        .getType();
+
+                                 assertEquals("Outer.Inner<Integer>", type.renderType(createRenderingContext()));
+
+                                 JavaType plainType = context.getClass("Container")
+                                                              .orElseThrow()
+                                                              .getField("plainValue")
+                                                              .orElseThrow()
+                                                              .getType();
+
+                                 assertEquals("Outer.PlainInner", plainType.renderType(createRenderingContext()));
                               })
                      .run();
    }

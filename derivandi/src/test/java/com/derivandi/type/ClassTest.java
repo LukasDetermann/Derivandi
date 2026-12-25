@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Optional;
 
+import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -50,6 +51,50 @@ class ClassTest
 
                                  assertEquals(List.of(string), child.getSuperClass().orElseThrow().getGenericUsages());
                                  assertEquals(List.of(string), child.getDirectInterfaces().getFirst().getGenericUsages());
+                              })
+                     .run();
+   }
+
+   @Test
+   void renderInnerTypeWithParameterizedEnclosingType()
+   {
+      processorTest().withCodeToCompile("NestedGenericTypes.java", """
+                                                                    class Outer<T> {
+                                                                       class Inner<U> {}
+                                                                       class PlainInner {}
+                                                                       static class StaticInner<V> {}
+                                                                    }
+                                                                    class Container {
+                                                                       Outer<String>.Inner<Integer> value;
+                                                                       Outer<String>.PlainInner plainValue;
+                                                                       Outer.StaticInner<Long> staticValue;
+                                                                    }
+                                                                    """)
+                     .process(context ->
+                              {
+                                 JavaType type = context.getClass("Container")
+                                                        .orElseThrow()
+                                                        .getField("value")
+                                                        .orElseThrow()
+                                                        .getType();
+
+                                 assertEquals("Outer<String>.Inner<Integer>", type.renderType(createRenderingContext()));
+
+                                 JavaType plainType = context.getClass("Container")
+                                                              .orElseThrow()
+                                                              .getField("plainValue")
+                                                              .orElseThrow()
+                                                              .getType();
+
+                                 assertEquals("Outer<String>.PlainInner", plainType.renderType(createRenderingContext()));
+
+                                 JavaType staticType = context.getClass("Container")
+                                                              .orElseThrow()
+                                                              .getField("staticValue")
+                                                              .orElseThrow()
+                                                              .getType();
+
+                                 assertEquals("Outer.StaticInner<Long>", staticType.renderType(createRenderingContext()));
                               })
                      .run();
    }

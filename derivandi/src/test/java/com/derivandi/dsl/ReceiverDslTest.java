@@ -51,7 +51,7 @@ class ReceiverDslTest
    {
       ClassRenderable outerClass = JavaDsl.class_().package_("org.example")
                                           .name("Outer")
-                                          .inner(JavaDsl.innerClass().outer("Outer").name("Inner")
+                                          .inner(JavaDsl.innerClass().outer(JavaDsl.class_().noPackage().name("Outer")).name("Inner")
                                                         .constructor(JavaDsl.constructor().type("Inner")
                                                                             .receiver(JavaDsl.receiver())));
 
@@ -71,7 +71,7 @@ class ReceiverDslTest
    @Test
    void constructorMissingOuterClass()
    {
-      ClassRenderable renderable = JavaDsl.innerClass().outer("Outer")
+      ClassRenderable renderable = JavaDsl.innerClass().outer(JavaDsl.class_().noPackage().name("Outer"))
                                           .name("Inner")
                                           .constructor(JavaDsl.constructor().type("Inner")
                                                               .receiver(JavaDsl.receiver()));

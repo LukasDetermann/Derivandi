@@ -183,7 +183,21 @@ public class ClassImpl
       return (switch (getNesting())
               {
                  case OUTER -> class_().package_(getPackage());
-                 case INNER -> innerClass().outer(getSurrounding().orElseThrow());
+                 case INNER -> {
+                    JavaDeclared surrounding = getSurrounding().orElseThrow();
+                    if (isStatic()) {
+                       yield innerClass().outer((switch (surrounding) {
+                          case JavaClass javaClass -> javaClass.erasure();
+                          case JavaInterface javaInterface -> javaInterface.erasure();
+                          case JavaRecord javaRecord -> javaRecord.erasure();
+                          case JavaAnnotation ignored -> surrounding;
+                          case JavaUnresolved ignored -> surrounding;
+                          case JavaEnum ignored -> surrounding;
+                       }
+                       ));
+                    }
+                    yield innerClass().outer(surrounding);
+                 }
               }).name(getName())
                 .genericDeclaration(getGenericDeclarations())
                 .genericUsage(getGenericUsages())

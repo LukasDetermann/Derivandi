@@ -32,7 +32,7 @@ public class ClassDsl
                  ClassOuterStep
 {
    /// optional only for inner
-   private Renderable outerType;
+   private DeclaredRenderable outerType;
 
    /// optional and only for files
    private String copyright;
@@ -86,18 +86,11 @@ public class ClassDsl
    }
 
    @Override
-   public ClassJavaDocStep outer(String outerType)
-   {
-      return setTypeRenderer(new ClassDsl(this), outerType, (classDsl, s) -> classDsl.outerType = s);
-   }
-
-   @Override
    public ClassJavaDocStep outer(DeclaredRenderable qualifiedOuterType)
    {
-      return setTypeRenderer(new ClassDsl(this),
-                             qualifiedOuterType,
-                             (renderingContext, declaredRenderable) -> declaredRenderable.renderQualifiedName(renderingContext),
-                             (classDsl, s) -> classDsl.outerType = s);
+      return setType(new ClassDsl(this),
+              qualifiedOuterType,
+              (classDsl, s) -> classDsl.outerType = s);
    }
 
    @Override
@@ -536,7 +529,7 @@ public class ClassDsl
          }
          if (outerType != null)
          {
-            sb.append(outerType.render(context))
+            sb.append(outerType.renderQualifiedName(context))
               .append('.');
          }
          sb.append(name);
@@ -556,16 +549,18 @@ public class ClassDsl
    {
       return context1.withSurrounding(this, context ->
       {
+         StringBuilder sb = new StringBuilder();
+         if (outerType != null) {
 
-         String qualifiedName = renderName(context);
-         if (genericUsages.isEmpty())
-         {
-            return qualifiedName;
+            sb.append(outerType.renderType(context))
+                    .append('.')
+                    .append(name);
+         } else {
+            sb.append(renderName(context));
          }
-         return qualifiedName +
-                '<' +
-                genericUsages.stream().map(renderable -> renderable.render(context)).collect(joining(", ")) +
-                '>';
+         renderElement(sb, genericUsages, context, ", ", new Padding("<", null, null, ">"));
+
+         return sb.toString();
       });
    }
 
@@ -576,7 +571,7 @@ public class ClassDsl
 
       if (outerType != null)
       {
-         name = outerType.render(renderingContext) + '.' + name;
+         name = outerType.renderSimpleName(renderingContext) + '.' + name;
       }
       String finalName = name;
       return renderPackageName(package_, renderingContext).map(s -> renderingContext.renderName(s, finalName))

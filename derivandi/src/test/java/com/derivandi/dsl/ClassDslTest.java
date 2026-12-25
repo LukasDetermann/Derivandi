@@ -208,7 +208,7 @@ class ClassDslTest
                    }""",
                    CLASS.name("MyClass")
                         .inner("class Inner {}")
-                        .inner(JavaDsl.innerClass().outer("Outer").name("Inner2"))
+                        .inner(JavaDsl.innerClass().outer(JavaDsl.class_().noPackage().name("Outer")).name("Inner2"))
                         .renderDeclaration(RenderingContext.createRenderingContext()));
    }
 

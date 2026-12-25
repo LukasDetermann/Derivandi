@@ -10,6 +10,7 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.ExecutableType;
+import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.ElementFilter;
 import java.util.*;
@@ -157,12 +158,19 @@ public class DeclaredImpl extends TypeImpl<DeclaredType>
 
    public Optional<JavaDeclared> getSurrounding()
    {
-      Element enclosingElement = typeElement.getEnclosingElement();
-      if (!enclosingElement.getKind().isDeclaredType())
-      {
+      if (getModifiers().contains(JavaModifier.STATIC)) {
+         Element enclosingElement = getElement().getEnclosingElement();
+         if (!enclosingElement.getKind().isDeclaredType())
+         {
+            return Optional.empty();
+         }
+         return Optional.of((JavaDeclared) adapt(getApi(), enclosingElement));
+      }
+      TypeMirror enclosingType = getMirror().getEnclosingType();
+      if (!TypeKind.DECLARED.equals(enclosingType.getKind())){
          return Optional.empty();
       }
-      return Optional.of((JavaDeclared) adapt(getApi(), enclosingElement));
+      return Optional.of(adapt(getApi(), (DeclaredType) enclosingType));
    }
 
    public Optional<JavaDeclared> getOutermostSurrounding()
