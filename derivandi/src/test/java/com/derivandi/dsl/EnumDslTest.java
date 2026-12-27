@@ -149,19 +149,17 @@ class EnumDslTest
    void instanceInitializer()
    {
       assertEquals("""
-                   package org.example;
-                   
-                   enum MyEnum {
-                      {
-                      // something
-                      }
-                   
-                   }""",
+                      package org.example;
+                      
+                      enum MyEnum {
+                         {
+                            // something
+                         }
+                      }""",
                    ENUM.name("MyEnum")
                        .instanceInitializer("""
-                                            {
                                             // something
-                                            }""")
+                                            """)
                        .renderDeclaration(RenderingContext.createRenderingContext()));
    }
 
@@ -169,19 +167,17 @@ class EnumDslTest
    void staticInitializer()
    {
       assertEquals("""
-                   package org.example;
-                   
-                   enum MyEnum {
-                      static {
-                      // something
-                      }
-                   
-                   }""",
+                      package org.example;
+                      
+                      enum MyEnum {
+                         static {
+                            // something
+                         }
+                      }""",
                    ENUM.name("MyEnum")
                        .staticInitializer("""
-                                          static {
                                           // something
-                                          }""")
+                                          """)
                        .renderDeclaration(RenderingContext.createRenderingContext()));
    }
 

@@ -352,13 +352,13 @@ public class ClassDsl
    @Override
    public ClassBodyStep instanceInitializer(String... instanceInitializers)
    {
-      return addArrayRenderer(new ClassDsl(this), instanceInitializers, DslSupport::indent, classDsl -> classDsl.instanceInitializers::add);
+      return addArrayRenderer(new ClassDsl(this), instanceInitializers, (context, s) -> indent(context, "{\n" + indent(context, s) + "\n}\n"), classDsl -> classDsl.instanceInitializers::add);
    }
 
    @Override
    public ClassBodyStep staticInitializer(String... staticInitializer)
    {
-      return addArrayRenderer(new ClassDsl(this), staticInitializer, DslSupport::indent, classDsl -> classDsl.staticInitializers::add);
+      return addArrayRenderer(new ClassDsl(this), staticInitializer, (context, s) -> DslSupport.indent(context,"static {\n" + indent(context, s) + "\n}\n"), classDsl -> classDsl.staticInitializers::add);
    }
 
    @Override
@@ -483,9 +483,9 @@ public class ClassDsl
          else
          {
             renderElement(sb, fields, indented, "\n", new Padding("\n", null, null, "\n"));
-            renderElement(sb, staticInitializers, indented, "\n\n", new Padding(null, null, null, "\n\n"));
+            renderElement(sb, staticInitializers, indented, "\n\n", new Padding(null, null, null, "\n"));
             renderElement(sb, constructors, indented, "\n\n", new Padding(null, null, null, "\n\n"));
-            renderElement(sb, instanceInitializers, indented, "\n\n", new Padding(null, null, null, "\n\n"));
+            renderElement(sb, instanceInitializers, indented, "\n\n", new Padding(null, null, null, "\n"));
             renderElement(sb, methods, indented, "\n\n", new Padding(null, null, null, "\n\n"));
             renderElement(sb, inner, indented, "\n\n", new Padding(null, null, null, "\n\n"));
          }

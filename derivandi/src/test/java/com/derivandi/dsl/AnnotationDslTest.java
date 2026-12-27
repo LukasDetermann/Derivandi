@@ -170,22 +170,22 @@ class AnnotationDslTest
    void import_()
    {
       assertEquals("""
-                   package org.example;
-                   
-                   import some.thing;
-                   import Dings;
-                   import other.package.*;
-                   import static foo.package.MyType.*;
-                   import static org.example.MyInterface2.*;
-                   
-                   @interface MyInterface {
-                   }""",
+                      package org.example;
+                      
+                      import some.thing;
+                      import Dings;
+                      import other.package_.*;
+                      import static foo.package_.MyType.*;
+                      import static org.example.MyInterface2.*;
+                      
+                      @interface MyInterface {
+                      }""",
                    annotation()
                       .package_("org.example")
                       .import_("some.thing")
                       .import_(JavaDsl.import_("Dings"))
-                      .import_(JavaDsl.import_().package_(JavaDsl.packageInfo().name("other.package")))
-                      .import_(JavaDsl.import_().static_().declared("foo.package.MyType"))
+                      .import_(JavaDsl.import_().package_(JavaDsl.packageInfo().name("other.package_")))
+                      .import_(JavaDsl.import_().static_().declared("foo.package_.MyType"))
                       .import_(JavaDsl.import_().static_().declared(ANNOTATION.name("MyInterface2")))
                       .name("MyInterface")
                       .renderDeclaration(RenderingContext.createRenderingContext()));

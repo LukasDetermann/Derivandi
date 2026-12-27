@@ -252,13 +252,13 @@ public class EnumDsl
    @Override
    public EnumBodyStep instanceInitializer(String... instanceInitializers)
    {
-      return addArrayRenderer(new EnumDsl(this), instanceInitializers, DslSupport::indent, enumDsl -> enumDsl.instanceInitializers::add);
+      return addArrayRenderer(new EnumDsl(this), instanceInitializers, (context, s) -> DslSupport.indent(context,"{\n" + indent(context, s) + "\n}\n"), enumDsl -> enumDsl.instanceInitializers::add);
    }
 
    @Override
    public EnumBodyStep staticInitializer(String... staticInitializer)
    {
-      return addArrayRenderer(new EnumDsl(this), staticInitializer, DslSupport::indent, enumDsl -> enumDsl.staticInitializers::add);
+      return addArrayRenderer(new EnumDsl(this), staticInitializer, (context, s) -> DslSupport.indent(context,"static {\n" + indent(context, s) + "\n}\n"), enumDsl -> enumDsl.staticInitializers::add);
    }
 
    @Override
@@ -391,9 +391,9 @@ public class EnumDsl
          {
             renderElement(sb, enumConstants, indented, ",\n\n", new Padding(null, null, null, ";\n"));
             renderElement(sb, fields, indented, "\n\n", new Padding(null, null, null, "\n"));
-            renderElement(sb, staticInitializers, indented, "\n\n", new Padding(null, null, null, "\n\n"));
+            renderElement(sb, staticInitializers, indented, "\n\n", new Padding(null, null, null, "\n"));
             renderElement(sb, constructors, indented, "\n\n", new Padding(null, null, null, "\n\n"));
-            renderElement(sb, instanceInitializers, indented, "\n\n", new Padding(null, null, null, "\n\n"));
+            renderElement(sb, instanceInitializers, indented, "\n\n", new Padding(null, null, null, "\n"));
             renderElement(sb, methods, indented, "\n\n", new Padding(null, null, null, "\n\n"));
             renderElement(sb, inner, indented, "\n\n", new Padding(null, null, null, "\n\n"));
          }

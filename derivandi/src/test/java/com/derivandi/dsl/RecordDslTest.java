@@ -177,19 +177,17 @@ class RecordDslTest
    void staticInitializer()
    {
       assertEquals("""
-                   package org.example;
-                   
-                   record MyRecord() {
-                      static {
-                      // something
-                      }
-                   
-                   }""",
+                      package org.example;
+                      
+                      record MyRecord() {
+                         static {
+                            // something
+                         }
+                      }""",
                    RECORD.name("MyRecord")
                          .staticInitializer("""
-                                            static {
                                             // something
-                                            }""")
+                                            """)
                          .renderDeclaration(RenderingContext.createRenderingContext()));
    }
 

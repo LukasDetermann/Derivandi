@@ -216,19 +216,15 @@ class ClassDslTest
    void instanceInitializer()
    {
       assertEquals("""
-                   package org.example;
-                   
-                   class MyClass {
-                      {
-                      // something
-                      }
-                   
-                   }""",
+                      package org.example;
+                      
+                      class MyClass {
+                         {
+                            // something
+                         }
+                      }""",
                    CLASS.name("MyClass")
-                        .instanceInitializer("""
-                                             {
-                                             // something
-                                             }""")
+                        .instanceInitializer("// something\n")
                         .renderDeclaration(RenderingContext.createRenderingContext()));
    }
 
@@ -236,19 +232,17 @@ class ClassDslTest
    void staticInitializer()
    {
       assertEquals("""
-                   package org.example;
-                   
-                   class MyClass {
-                      static {
-                      // something
-                      }
-                   
-                   }""",
+                      package org.example;
+                      
+                      class MyClass {
+                         static {
+                            // something
+                         }
+                      }""",
                    CLASS.name("MyClass")
                         .staticInitializer("""
-                                           static {
                                            // something
-                                           }""")
+                                           """)
                         .renderDeclaration(RenderingContext.createRenderingContext()));
    }
 

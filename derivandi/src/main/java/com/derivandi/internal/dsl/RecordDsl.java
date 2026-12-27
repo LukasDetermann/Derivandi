@@ -308,7 +308,7 @@ public class RecordDsl
    @Override
    public RecordBodyStep staticInitializer(String... staticInitializer)
    {
-      return addArrayRenderer(new RecordDsl(this), staticInitializer, DslSupport::indent, recordDsl -> recordDsl.staticInitializers::add);
+      return addArrayRenderer(new RecordDsl(this), staticInitializer, (context, s) -> DslSupport.indent(context,"static {\n" + indent(context, s) + "\n}\n"), recordDsl -> recordDsl.staticInitializers::add);
    }
 
    @Override
@@ -431,7 +431,7 @@ public class RecordDsl
          else
          {
             renderElement(sb, fields, indented, "\n\n", new Padding(null, null, null, "\n"));
-            renderElement(sb, staticInitializers, indented, "\n\n", new Padding(null, null, null, "\n\n"));
+            renderElement(sb, staticInitializers, indented, "\n\n", new Padding(null, null, null, "\n"));
             renderElement(sb, constructors, indented, "\n\n", new Padding(null, null, null, "\n\n"));
             renderElement(sb, methods, indented, "\n\n", new Padding(null, null, null, "\n\n"));
             renderElement(sb, inner, indented, "\n\n", new Padding(null, null, null, "\n\n"));
