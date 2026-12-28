@@ -46,6 +46,16 @@ class RenderingContextImplTest
    }
 
    @Test
+   void currentTypeNameIsRegisteredForAutomaticImports()
+   {
+      RenderingContext context = RenderingContext.createRenderingContext();
+      context.setCurrentPackageName("org.example");
+      context.setCurrentTypeName("String");
+
+      assertEquals("java.lang.String", context.renderName("java.lang", "String"));
+   }
+
+   @Test
    void innerType()
    {
       assertEquals(new QualifiedName("org.example", "Outer.Inner"), splitName("org.example.Outer.Inner"));

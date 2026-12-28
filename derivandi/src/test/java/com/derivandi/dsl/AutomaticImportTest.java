@@ -81,7 +81,58 @@ class AutomaticImportTest
                           .name("MyClass")
                           .method(JavaDsl.method().resultType(JavaDsl.class_().package_("java.lang").name("String"))
                                          .name("foo"))
+                         .renderDeclaration(createRenderingContext()));
+   }
+
+   @Test
+   void generatedTypeShadowsJavaLangType()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   class String {
+
+                      java.lang.String value;
+                   }""",
+                   JavaDsl.class_().package_("org.example")
+                          .name("String")
+                          .field(JavaDsl.field()
+                                           .type(JavaDsl.class_().package_("java.lang").name("String"))
+                                           .name("value"))
                           .renderDeclaration(createRenderingContext()));
+   }
+
+   @Test
+   void otherTopLevelTypesShadowJavaLangTypes()
+   {
+      assertTrue(JavaDsl.interface_().package_("org.example")
+                               .name("String")
+                               .field(JavaDsl.field()
+                                                .type(JavaDsl.class_().package_("java.lang").name("String"))
+                                                .name("value"))
+                               .renderDeclaration(createRenderingContext())
+                               .contains("java.lang.String value;"));
+      assertTrue(JavaDsl.enum_().package_("org.example")
+                           .name("String")
+                           .field(JavaDsl.field()
+                                            .type(JavaDsl.class_().package_("java.lang").name("String"))
+                                            .name("value"))
+                           .renderDeclaration(createRenderingContext())
+                           .contains("java.lang.String value;"));
+      assertTrue(JavaDsl.record().package_("org.example")
+                             .name("String")
+                             .component(JavaDsl.recordComponent()
+                                                      .type(JavaDsl.class_().package_("java.lang").name("String"))
+                                                      .name("value"))
+                             .renderDeclaration(createRenderingContext())
+                             .contains("java.lang.String value"));
+      assertTrue(JavaDsl.annotation().package_("org.example")
+                                .name("String")
+                                .method(JavaDsl.method()
+                                                 .resultType(JavaDsl.class_().package_("java.lang").name("String"))
+                                                 .name("value"))
+                                .renderDeclaration(createRenderingContext())
+                                .contains("java.lang.String value()"));
    }
 
    @Test

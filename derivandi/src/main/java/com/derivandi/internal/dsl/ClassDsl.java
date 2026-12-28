@@ -439,9 +439,14 @@ public class ClassDsl
    {
       return context1.withSurrounding(this, context ->
       {
-         if (package_ != null)
+         String packageName = renderPackageName(package_, context).orElse(null);
+         if (packageName != null || outerType == null)
          {
-            renderPackageName(package_, context).ifPresent(context::setCurrentPackageName);
+            context.setCurrentPackageName(packageName);
+         }
+         if (outerType == null)
+         {
+            context.setCurrentTypeName(name);
          }
 
          StringBuilder sb = new StringBuilder();

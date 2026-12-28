@@ -86,9 +86,15 @@ public class RenderingContextImpl
    }
 
    @Override
-   public void setCurrentPackageName(String currentPackageName)
+   public void setCurrentPackageName(@Nullable String currentPackageName)
    {
       importContext.setCurrentPackageName(currentPackageName);
+   }
+
+   @Override
+   public void setCurrentTypeName(@Nullable String currentTypeName)
+   {
+      importContext.setCurrentTypeName(currentTypeName);
    }
 
    @Override

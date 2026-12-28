@@ -60,6 +60,10 @@ public interface RenderingContext
    String renderName(String qualifiedName);
 
    /// Sets the current package name. For types of this package no imports will be rendered.
+   /// A `null` package name indicates that the current type is in the unnamed package.
+   void setCurrentPackageName(@Nullable String currentPackageName);
+
+   /// Sets the name of the current top-level type for automatic import resolution.
    /// The string parameter is not validated. The compiler validates the generated source code.
-   void setCurrentPackageName(String currentPackageName);
+   void setCurrentTypeName(@Nullable String currentTypeName);
 }

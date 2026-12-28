@@ -21,6 +21,7 @@ public class ImportRenderingContextImpl
    private final RenderingConfiguration configuration;
 
    private String currentPackageName = null;
+   private String currentTypeName = null;
 
    ImportRenderingContextImpl(RenderingConfiguration configuration)
    {
@@ -66,7 +67,7 @@ public class ImportRenderingContextImpl
             throw new IllegalStateException(importedMsg(simpleName, imported));
          }
          // 1.4 collides with type from current package
-         if (samePackage.contains(simpleName))
+         if (samePackage.contains(simpleName) || (currentTypeName != null && currentTypeName.equals(simpleName)))
          {
             throw new IllegalStateException(samePackageMsg(simpleName, new QualifiedName(currentPackageName, simpleName)));
          }
@@ -79,7 +80,7 @@ public class ImportRenderingContextImpl
       if (currentPackageName != null && currentPackageName.equals(packageName))
       {
          // 2.1 known type
-         if (samePackage.contains(simpleName))
+         if (samePackage.contains(simpleName) || (currentTypeName != null && currentTypeName.equals(simpleName)))
          {
             return name.typeName();
          }
@@ -106,49 +107,59 @@ public class ImportRenderingContextImpl
       // 3. java.lang
       if (JAVA_LANG.equals(packageName))
       {
-         // 3.1 known type without import
+         // 3.1 collides with the current type
+         if (currentTypeName != null && currentTypeName.equals(simpleName))
+         {
+            return name.qualifiedName();
+         }
+         // 3.2 known type without import
          if (javaLangNoImport.contains(simpleName))
          {
             return name.typeName();
          }
-         // 3.2 collides with imported
+         // 3.3 collides with imported
          if (imported != null)
          {
             return name.qualifiedName();
          }
-         // 3.3 collides with noPackage
+         // 3.4 collides with noPackage
          if (noPackage.contains(simpleName))
          {
             return name.qualifiedName();
          }
-         // 3.4 collides with samePackage
+         // 3.5 collides with samePackage
          if (samePackage.contains(simpleName))
          {
             return name.qualifiedName();
          }
-         // 3.5 new java.lang type
+         // 3.6 new java.lang type
          javaLangNoImport.add(simpleName);
          return name.typeName();
       }
 
       // 4. normal qualified name
-      // 4.1 known simple name
+      // 4.1 collides with the current type
+      if (currentTypeName != null && currentTypeName.equals(simpleName))
+      {
+         return name.qualifiedName();
+      }
+      // 4.2 known simple name
       if (imported != null)
       {
-         // 4.2 with import
+         // 4.3 with import
          if (imported.importableName().equals(name.importableName()))
          {
             return name.typeName();
          }
-         // 4.2 without import
+         // 4.4 without import
          return name.qualifiedName();
       }
-      // 4.3 collides with a type that does not need an import
+      // 4.5 collides with a type that does not need an import
       if (noPackage.contains(simpleName) || samePackage.contains(simpleName) || javaLangNoImport.contains(simpleName))
       {
          return name.qualifiedName();
       }
-      // 4.4 new qualified type
+      // 4.6 new qualified type
       imports.put(simpleName, name);
       return name.typeName();
    }
@@ -170,9 +181,14 @@ public class ImportRenderingContextImpl
       return renderName(name.packageName(), name.typeName());
    }
 
-   void setCurrentPackageName(String currentPackageName)
+   void setCurrentPackageName(@Nullable String currentPackageName)
    {
       this.currentPackageName = currentPackageName;
+   }
+
+   void setCurrentTypeName(@Nullable String currentTypeName)
+   {
+      this.currentTypeName = currentTypeName;
    }
 
    private static String samePackageMsg(String simpleName, QualifiedName imported)
