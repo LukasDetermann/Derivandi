@@ -155,6 +155,42 @@ class RecordDslTest
    }
 
    @Test
+   void nativeMethod()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   record MyRecord() {
+                      native void foo();
+
+                   }""",
+                   RECORD.name("MyRecord")
+                         .method(JavaDsl.method().native_().result("void").name("foo"))
+                         .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void nativeModifierOverloads()
+   {
+      String expected = """
+                      package org.example;
+
+                      record MyRecord() {
+                         native void foo();
+
+                      }""";
+
+      assertEquals(expected,
+                   RECORD.name("MyRecord")
+                         .method(JavaDsl.method().modifier("native").result("void").name("foo"))
+                         .renderDeclaration(RenderingContext.createRenderingContext()));
+      assertEquals(expected,
+                   RECORD.name("MyRecord")
+                         .method(JavaDsl.method().modifier(JavaModifier.NATIVE).result("void").name("foo"))
+                         .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
    void inner()
    {
       assertEquals("""

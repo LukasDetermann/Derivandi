@@ -127,6 +127,78 @@ class EnumDslTest
    }
 
    @Test
+   void abstractMethod()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   enum MyEnum {
+                      abstract void foo();
+
+                   }""",
+                   ENUM.name("MyEnum")
+                       .method(JavaDsl.method().abstract_().result("void").name("foo"))
+                       .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void abstractModifierOverloads()
+   {
+      String expected = """
+                      package org.example;
+
+                      enum MyEnum {
+                         abstract void foo();
+
+                      }""";
+
+      assertEquals(expected,
+                   ENUM.name("MyEnum")
+                       .method(JavaDsl.method().modifier("abstract").result("void").name("foo"))
+                       .renderDeclaration(RenderingContext.createRenderingContext()));
+      assertEquals(expected,
+                   ENUM.name("MyEnum")
+                       .method(JavaDsl.method().modifier(JavaModifier.ABSTRACT).result("void").name("foo"))
+                       .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void nativeMethod()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   enum MyEnum {
+                      native void foo();
+
+                   }""",
+                   ENUM.name("MyEnum")
+                       .method(JavaDsl.method().native_().result("void").name("foo"))
+                       .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void nativeModifierOverloads()
+   {
+      String expected = """
+                      package org.example;
+
+                      enum MyEnum {
+                         native void foo();
+
+                      }""";
+
+      assertEquals(expected,
+                   ENUM.name("MyEnum")
+                       .method(JavaDsl.method().modifier("native").result("void").name("foo"))
+                       .renderDeclaration(RenderingContext.createRenderingContext()));
+      assertEquals(expected,
+                   ENUM.name("MyEnum")
+                       .method(JavaDsl.method().modifier(JavaModifier.NATIVE).result("void").name("foo"))
+                       .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
    void inner()
    {
       assertEquals("""

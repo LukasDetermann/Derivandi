@@ -156,17 +156,149 @@ class InterfaceDslTest
    void method()
    {
       assertEquals("""
-                   package org.example;
-                   
-                   interface MyInterface {
-                      abstract void foo() {}
+                      package org.example;
                       
-                      String myMethod() {}
-                   
+                      interface MyInterface {
+                         default void foo() {}
+                      
+                         String myMethod();
+                      
+                      }""",
+                   INTERFACE.name("MyInterface")
+                            .method("default void foo() {}")
+                            .method(JavaDsl.method().result("String").name("myMethod"))
+                            .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void privateMethodHasBody()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   interface MyInterface {
+                      private void helper() {}
+
                    }""",
                    INTERFACE.name("MyInterface")
-                            .method("abstract void foo() {}")
-                            .method(JavaDsl.method().result("String").name("myMethod"))
+                            .method(JavaDsl.method().private_().result("void").name("helper"))
+                            .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void privateModifierOverloadsHaveBody()
+   {
+      String expected = """
+                      package org.example;
+
+                      interface MyInterface {
+                         private void helper() {}
+
+                      }""";
+
+      assertEquals(expected,
+                   INTERFACE.name("MyInterface")
+                            .method(JavaDsl.method().modifier("private").result("void").name("helper"))
+                            .renderDeclaration(RenderingContext.createRenderingContext()));
+      assertEquals(expected,
+                   INTERFACE.name("MyInterface")
+                            .method(JavaDsl.method().modifier(JavaModifier.PRIVATE).result("void").name("helper"))
+                            .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void staticMethodHasBody()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   interface MyInterface {
+                      static void helper() {}
+
+                   }""",
+                   INTERFACE.name("MyInterface")
+                            .method(JavaDsl.method().static_().result("void").name("helper"))
+                            .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void staticModifierOverloadsHaveBody()
+   {
+      String expected = """
+                      package org.example;
+
+                      interface MyInterface {
+                         static void helper() {}
+
+                      }""";
+
+      assertEquals(expected,
+                   INTERFACE.name("MyInterface")
+                            .method(JavaDsl.method().modifier("static").result("void").name("helper"))
+                            .renderDeclaration(RenderingContext.createRenderingContext()));
+      assertEquals(expected,
+                   INTERFACE.name("MyInterface")
+                            .method(JavaDsl.method().modifier(JavaModifier.STATIC).result("void").name("helper"))
+                            .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void defaultStringModifierHasBody()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   interface MyInterface {
+                      default void helper() {}
+
+                   }""",
+                   INTERFACE.name("MyInterface")
+                            .method(JavaDsl.method().modifier("default").result("void").name("helper"))
+                            .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void defaultEnumModifierHasBody()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   interface MyInterface {
+                      default void helper() {}
+
+                   }""",
+                   INTERFACE.name("MyInterface")
+                            .method(JavaDsl.method().modifier(JavaModifier.DEFAULT).result("void").name("helper"))
+                            .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void abstractStringModifierHasNoBody()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   interface MyInterface {
+                      abstract void helper();
+
+                   }""",
+                   INTERFACE.name("MyInterface")
+                            .method(JavaDsl.method().modifier("abstract").result("void").name("helper"))
+                            .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
+   void abstractEnumModifierHasNoBody()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   interface MyInterface {
+                      abstract void helper();
+
+                   }""",
+                   INTERFACE.name("MyInterface")
+                            .method(JavaDsl.method().modifier(JavaModifier.ABSTRACT).result("void").name("helper"))
                             .renderDeclaration(RenderingContext.createRenderingContext()));
    }
 

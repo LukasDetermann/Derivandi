@@ -7,14 +7,19 @@ import com.derivandi.api.dsl.ThrownTypeRenderable;
 import com.derivandi.api.dsl.TypeRenderable;
 import com.derivandi.api.dsl.annotation.AnnotationRenderable;
 import com.derivandi.api.dsl.annotation_usage.AnnotationUsageRenderable;
+import com.derivandi.api.dsl.class_.ClassRenderable;
+import com.derivandi.api.dsl.enum_.EnumRenderable;
 import com.derivandi.api.dsl.generic.GenericRenderable;
+import com.derivandi.api.dsl.interface_.InterfaceRenderable;
 import com.derivandi.api.dsl.method.*;
 import com.derivandi.api.dsl.parameter.ParameterRenderable;
 import com.derivandi.api.dsl.receiver.ReceiverRenderable;
+import com.derivandi.api.dsl.record.RecordRenderable;
 import com.derivandi.api.dsl.result.ResultRenderable;
 import com.derivandi.api.model.JavaModifier;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
@@ -34,6 +39,11 @@ public class MethodDsl
    private Renderable receiver;
    private final List<Renderable> parameters = new ArrayList<>();
    private final List<Renderable> exceptions = new ArrayList<>();
+   private boolean isNative = false;
+   private boolean isAbstract = false;
+   private boolean isDefault = false;
+   private boolean isPrivate = false;
+   private boolean isStatic = false;
    private Renderable body;
 
    public MethodDsl() {}
@@ -49,6 +59,11 @@ public class MethodDsl
       this.receiver = other.receiver;
       this.parameters.addAll(other.parameters);
       this.exceptions.addAll(other.exceptions);
+      this.isNative = other.isNative;
+      this.isAbstract = other.isAbstract;
+      this.isDefault = other.isDefault;
+      this.isPrivate = other.isPrivate;
+      this.isStatic = other.isStatic;
       this.body = other.body;
    }
 
@@ -147,7 +162,14 @@ public class MethodDsl
    @Override
    public MethodModifierStep modifier(String... modifiers)
    {
-      return addArrayRenderer(new MethodDsl(this), modifiers, methodDsl -> methodDsl.modifiers::add);
+      return addArrayRenderer(new MethodDsl(this), modifiers, methodDsl -> {
+         methodDsl.isAbstract = methodDsl.isAbstract || Arrays.stream(modifiers).anyMatch(s -> s.contains("abstract"));
+         methodDsl.isDefault = methodDsl.isDefault || Arrays.stream(modifiers).anyMatch(s -> s.contains("default"));
+         methodDsl.isNative = methodDsl.isNative || Arrays.stream(modifiers).anyMatch(s -> s.contains("native"));
+         methodDsl.isPrivate = methodDsl.isPrivate || Arrays.stream(modifiers).anyMatch(s -> s.contains("private"));
+         methodDsl.isStatic = methodDsl.isStatic || Arrays.stream(modifiers).anyMatch(s -> s.contains("static"));
+         return methodDsl.modifiers::add;
+      });
    }
 
    @Override
@@ -155,7 +177,14 @@ public class MethodDsl
    {
       return addArray2(new MethodDsl(this),
                        modifiers,
-                       (methodDsl, modifier) -> methodDsl.modifiers.add(modifier::render));
+                       (methodDsl, modifier) -> {
+                          methodDsl.modifiers.add(modifier::render);
+                          methodDsl.isAbstract = methodDsl.isAbstract || modifiers.contains(JavaModifier.ABSTRACT);
+                          methodDsl.isDefault = methodDsl.isDefault || modifiers.contains(JavaModifier.DEFAULT);
+                          methodDsl.isNative = methodDsl.isNative || modifiers.contains(JavaModifier.NATIVE);
+                          methodDsl.isPrivate = methodDsl.isPrivate || modifiers.contains(JavaModifier.PRIVATE);
+                          methodDsl.isStatic = methodDsl.isStatic || modifiers.contains(JavaModifier.STATIC);
+                       });
    }
 
    @Override
@@ -163,7 +192,10 @@ public class MethodDsl
    {
       return setType(new MethodDsl(this),
                      JavaModifier.ABSTRACT,
-                     (methodDsl, modifier) -> methodDsl.modifiers.add(modifier::render));
+                     (methodDsl, modifier) -> {
+                        methodDsl.modifiers.add(modifier::render);
+                        methodDsl.isAbstract = true;
+                     });
    }
 
    @Override
@@ -187,7 +219,10 @@ public class MethodDsl
    {
       return setType(new MethodDsl(this),
                      JavaModifier.PRIVATE,
-                     (methodDsl, modifier) -> methodDsl.modifiers.add(modifier::render));
+                     (methodDsl, modifier) -> {
+                        methodDsl.isPrivate = true;
+                        methodDsl.modifiers.add(modifier::render);
+                     });
    }
 
    @Override
@@ -195,7 +230,10 @@ public class MethodDsl
    {
       return setType(new MethodDsl(this),
                      JavaModifier.DEFAULT,
-                     (methodDsl, modifier) -> methodDsl.modifiers.add(modifier::render));
+                     (methodDsl, modifier) -> {
+                        methodDsl.isDefault = true;
+                         methodDsl.modifiers.add(modifier::render);
+                     });
    }
 
    @Override
@@ -211,7 +249,10 @@ public class MethodDsl
    {
       return setType(new MethodDsl(this),
                      JavaModifier.NATIVE,
-                     (methodDsl, modifier) -> methodDsl.modifiers.add(modifier::render));
+                     (methodDsl, modifier) -> {
+                        methodDsl.isNative = true;
+                        methodDsl.modifiers.add(modifier::render);
+                     });
    }
 
    @Override
@@ -219,7 +260,10 @@ public class MethodDsl
    {
       return setType(new MethodDsl(this),
                      JavaModifier.STATIC,
-                     (methodDsl, modifier) -> methodDsl.modifiers.add(modifier::render));
+                     (methodDsl, modifier) -> {
+                        methodDsl.isStatic = true;
+                        methodDsl.modifiers.add(modifier::render);
+                     });
    }
 
    @Override
@@ -327,22 +371,50 @@ public class MethodDsl
 
          renderElement(sb, " throws ", exceptions, context, ", ");
 
-         if (!(renderingContext.getSurrounding().peekFirst() instanceof AnnotationRenderable))
-         {
-            sb.append(" {");
-            if (body != null)
-            {
-               context.withIndentation(indented -> sb.append('\n')
-                       .append(body.render(indented))
-                       .append('\n'));
+         return switch (renderingContext.getSurrounding().peekFirst()) {
+            case AnnotationRenderable ignored -> sb.toString();
+            case ClassRenderable ignored -> {
+               if (isAbstract || isNative) {
+                  yield sb.append(';').toString();
+               }
+               yield renderDefaultMethodBody(context, sb);
             }
-            if (body != null) {
-               sb.append(context.getLineIndentation());
+            case RecordRenderable ignored -> {
+               if (isNative) {
+                  yield sb.append(';').toString();
+               }
+               yield renderDefaultMethodBody(context, sb);
             }
-            sb.append("}");
-         }
-         return sb.toString();
+            case InterfaceRenderable ignored -> {
+               if (isDefault || isPrivate || isStatic) {
+                  yield renderDefaultMethodBody(renderingContext, sb);
+               }
+               yield sb.append(';').toString();
+            }
+            case EnumRenderable ignored -> {
+               if (isAbstract || isNative) {
+                  yield sb.append(';').toString();
+               }
+               yield renderDefaultMethodBody(context, sb);
+            }
+            case null, default -> renderDefaultMethodBody(context, sb);
+         };
       });
+   }
+
+   private String renderDefaultMethodBody(RenderingContext context, StringBuilder sb) {
+      sb.append(" {");
+      if (body != null)
+      {
+         context.withIndentation(indented -> sb.append('\n')
+                 .append(body.render(indented))
+                 .append('\n'));
+      }
+      if (body != null) {
+         sb.append(context.getLineIndentation());
+      }
+      sb.append("}");
+      return sb.toString();
    }
 
    @Override

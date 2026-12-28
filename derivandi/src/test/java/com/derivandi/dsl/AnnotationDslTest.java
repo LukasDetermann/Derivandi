@@ -115,6 +115,22 @@ class AnnotationDslTest
    }
 
    @Test
+   void methodWithDefaultValue()
+   {
+      assertEquals("""
+                   package org.example;
+                   
+                   @interface MyInterface {
+                      String value() default "default value";
+                   
+                   }""",
+                   ANNOTATION.name("MyInterface")
+                             .method(JavaDsl.method().result("String").name("value"),
+                                     JavaDsl.annotationValue("default value"))
+                             .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
    void inner()
    {
       assertEquals("""
