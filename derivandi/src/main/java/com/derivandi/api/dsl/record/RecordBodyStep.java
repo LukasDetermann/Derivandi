@@ -1,6 +1,5 @@
 package com.derivandi.api.dsl.record;
 
-import com.derivandi.api.dsl.class_.ClassRenderable;
 import com.derivandi.api.dsl.constructor.ConstructorRenderable;
 import com.derivandi.api.dsl.declared.DeclaredRenderable;
 import com.derivandi.api.dsl.field.FieldRenderable;
@@ -11,11 +10,11 @@ import java.util.Arrays;
 import java.util.List;
 
 public interface RecordBodyStep
-      extends ClassRenderable
+      extends RecordRenderable
 {
    /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)
-   ClassRenderable body(String body);
+   RecordRenderable body(String body);
 
    /// String parameters are not validated. The compiler validates generated source code.
    @Contract(value = "_ -> new", pure = true)

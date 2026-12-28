@@ -5,7 +5,6 @@ import com.derivandi.api.dsl.JavaDsl;
 import com.derivandi.api.dsl.RenderingContext;
 import com.derivandi.api.dsl.TypeRenderable;
 import com.derivandi.api.dsl.annotation_usage.AnnotationUsageRenderable;
-import com.derivandi.api.dsl.class_.ClassRenderable;
 import com.derivandi.api.dsl.constructor.ConstructorRenderable;
 import com.derivandi.api.dsl.declared.DeclaredRenderable;
 import com.derivandi.api.dsl.field.FieldRenderable;
@@ -253,7 +252,7 @@ public class RecordDsl
    }
 
    @Override
-   public ClassRenderable body(String body)
+   public RecordRenderable body(String body)
    {
       return setType(new RecordDsl(this),
                      body, (recordDsl, function) -> recordDsl.body = context -> indent(context, function));
