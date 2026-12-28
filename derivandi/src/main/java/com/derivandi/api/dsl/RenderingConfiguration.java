@@ -23,7 +23,6 @@ public interface RenderingConfiguration
    }
 
    /// @see RenderingContext#getLineIndentation()
-   /// @see RenderingContext#getIndentationLevel()
    int getIndentation();
 
    boolean isAutoImportEnabled();

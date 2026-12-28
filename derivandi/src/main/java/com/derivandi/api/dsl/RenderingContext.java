@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Deque;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 import static com.derivandi.api.dsl.RenderingConfiguration.DEFAULT_CONFIGURATION;
@@ -14,8 +15,6 @@ import static com.derivandi.api.dsl.RenderingConfiguration.DEFAULT_CONFIGURATION
 /// Each call to any `#render()` method should get a new instance of this context
 ///
 /// @see #createRenderingContext()
-/// @see #createRenderingContext(RenderingConfiguration)
-/// @see #createRenderingContext(RenderingContext)
 public interface RenderingContext
 {
    /// creates a [RenderingContext] with [RenderingConfiguration#DEFAULT_CONFIGURATION]
@@ -30,33 +29,17 @@ public interface RenderingContext
       return new RenderingContextImpl(configuration);
    }
 
-   /// creates a copy of the supplied [RenderingContext]
-   static RenderingContext createRenderingContext(RenderingContext renderingContext)
-   {
-      return new RenderingContextImpl(renderingContext);
-   }
-
    /// Returns the objects surrounding the one being currently rendered
    Deque<Object> getSurrounding();
 
    <T> T withSurrounding(Object surrounding, Function<RenderingContext, T> withSurrounding);
 
-   /// [#getLineIndentation()] = " ".repeat([#getIndentationLevel()] * [RenderingConfiguration#getIndentation()])
+   /// [#getLineIndentation()] = " ".repeat(indentationLevel * [RenderingConfiguration#getIndentation()])
    ///
    /// @see RenderingConfiguration#getIndentation()
-   /// @see #getLineIndentation()
-   int getIndentationLevel();
-
-   /// [#getLineIndentation()] = " ".repeat([#getIndentationLevel()] * [RenderingConfiguration#getIndentation()])
-   ///
-   /// @see RenderingConfiguration#getIndentation()
-   /// @see #getIndentationLevel()
    String getLineIndentation();
 
-   /// Should be called by the element owning the code block. e.g. class, method but not field
-   ///
-   /// @see RenderingContext#getIndentationLevel()
-   void incrementIndentationLevel();
+   void withIndentation(Consumer<RenderingContext> withIndented);
 
    List<ImportRenderable> getImports();
 

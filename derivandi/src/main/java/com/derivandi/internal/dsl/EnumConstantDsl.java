@@ -12,7 +12,6 @@ import com.derivandi.api.dsl.parameter.ParameterRenderable;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
 import static com.derivandi.internal.dsl.DslSupport.*;
 
 public class EnumConstantDsl
@@ -110,12 +109,11 @@ public class EnumConstantDsl
 
          if (body != null)
          {
-            RenderingContext indented = createRenderingContext(context);
-            indented.incrementIndentationLevel();
-
-            sb.append(" {\n");
-            sb.append(body.render(indented));
-            sb.append("\n}");
+            context.withIndentation(indented -> {
+               sb.append(" {\n");
+               sb.append(body.render(indented));
+               sb.append("\n}");
+            });
          }
          return sb.toString();
       });

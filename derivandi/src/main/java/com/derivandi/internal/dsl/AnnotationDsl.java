@@ -17,7 +17,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
 import static com.derivandi.internal.dsl.DslSupport.*;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Stream.concat;
@@ -349,21 +348,22 @@ public class AnnotationDsl
                  .append(' ');
 
                sb.append("{\n");
-               RenderingContext indented = createRenderingContext(context);
-               indented.incrementIndentationLevel();
-               if (body != null)
-               {
-                  sb.append(body.render(indented))
-                    .append('\n');
-               }
-               else
-               {
-                  renderElement(sb, fields, indented, "\n\n", new Padding(null, null, null, "\n"));
-                  renderElement(sb, methods, indented, "\n\n", new Padding(null, null, null, "\n\n"));
-                  renderElement(sb, inner, indented, "\n\n", new Padding(null, null, null, "\n\n"));
-               }
+               context.withIndentation(indented -> {
+
+                  if (body != null)
+                  {
+                     sb.append(body.render(indented))
+                             .append('\n');
+                  }
+                  else
+                  {
+                     renderElement(sb, fields, indented, "\n\n", new Padding(null, null, null, "\n"));
+                     renderElement(sb, methods, indented, "\n\n", new Padding(null, null, null, "\n\n"));
+                     renderElement(sb, inner, indented, "\n\n", new Padding(null, null, null, "\n\n"));
+                  }
+               });
                sb.append(context.getLineIndentation())
-                 .append('}');
+                       .append('}');
 
                //render Header
 

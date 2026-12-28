@@ -9,6 +9,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -23,17 +24,6 @@ public class RenderingContextImpl
    private final Deque<Object> surrounding;
    private String lineIndentation;
    private int indentationLevel;
-
-   public RenderingContextImpl(RenderingContext renderingContext)
-   {
-      RenderingContextImpl other = (RenderingContextImpl) renderingContext;
-
-      this.configuration = other.configuration;
-      this.importContext = other.importContext;
-      this.surrounding = new ArrayDeque<>(other.surrounding);
-      this.lineIndentation = other.lineIndentation;
-      this.indentationLevel = other.indentationLevel;
-   }
 
    public RenderingContextImpl(RenderingConfiguration configuration)
    {
@@ -65,24 +55,37 @@ public class RenderingContextImpl
    }
 
    @Override
-   public int getIndentationLevel()
-   {
-      return indentationLevel;
-   }
-
-   @Override
    public String getLineIndentation()
    {
       return lineIndentation;
    }
 
    @Override
-   public void incrementIndentationLevel()
+   public void withIndentation(Consumer<RenderingContext> withIndented)
    {
-      indentationLevel++;
-      lineIndentation = lineIndentation + " ".repeat(configuration.getIndentation());
+      incrementIndentationLevel();
+      withIndented.accept(this);
+      decrementIndentationLevel();
    }
 
+   private void incrementIndentationLevel()
+   {
+      indentationLevel++;
+      updateLineIndentation();
+   }
+
+   private void decrementIndentationLevel()
+   {
+      indentationLevel--;
+      updateLineIndentation();
+   }
+
+   private void updateLineIndentation()
+   {
+      lineIndentation =  " ".repeat(configuration.getIndentation()).repeat(indentationLevel);
+   }
+
+   @Override
    public void setCurrentPackageName(String currentPackageName)
    {
       importContext.setCurrentPackageName(currentPackageName);
@@ -159,10 +162,5 @@ public class RenderingContextImpl
                                stream(byDot)
                                      .skip(byDot.length - 1L)
                                      .collect(Collectors.joining(".")));
-   }
-
-   ImportRenderingContextImpl getImportContext()
-   {
-      return importContext;
    }
 }

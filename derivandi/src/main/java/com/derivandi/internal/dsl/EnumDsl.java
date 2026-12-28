@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
 import static com.derivandi.internal.dsl.DslSupport.*;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Stream.concat;
@@ -379,24 +378,24 @@ public class EnumDsl
 
          renderElement(sb, implements_, context, ", ", new Padding("implements ", null, null, " "));
 
-         RenderingContext indented = createRenderingContext(context);
-         indented.incrementIndentationLevel();
          sb.append("{\n");
-         if (body != null)
-         {
-            sb.append(body.render(indented))
-              .append('\n');
-         }
-         else
-         {
-            renderElement(sb, enumConstants, indented, ",\n\n", new Padding(null, null, null, ";\n"));
-            renderElement(sb, fields, indented, "\n\n", new Padding(null, null, null, "\n"));
-            renderElement(sb, staticInitializers, indented, "\n\n", new Padding(null, null, null, "\n"));
-            renderElement(sb, constructors, indented, "\n\n", new Padding(null, null, null, "\n\n"));
-            renderElement(sb, instanceInitializers, indented, "\n\n", new Padding(null, null, null, "\n"));
-            renderElement(sb, methods, indented, "\n\n", new Padding(null, null, null, "\n\n"));
-            renderElement(sb, inner, indented, "\n\n", new Padding(null, null, null, "\n\n"));
-         }
+         context.withIndentation(indented -> {
+            if (body != null)
+            {
+               sb.append(body.render(indented))
+                       .append('\n');
+            }
+            else
+            {
+               renderElement(sb, enumConstants, indented, ",\n\n", new Padding(null, null, null, ";\n"));
+               renderElement(sb, fields, indented, "\n\n", new Padding(null, null, null, "\n"));
+               renderElement(sb, staticInitializers, indented, "\n\n", new Padding(null, null, null, "\n"));
+               renderElement(sb, constructors, indented, "\n\n", new Padding(null, null, null, "\n\n"));
+               renderElement(sb, instanceInitializers, indented, "\n\n", new Padding(null, null, null, "\n"));
+               renderElement(sb, methods, indented, "\n\n", new Padding(null, null, null, "\n\n"));
+               renderElement(sb, inner, indented, "\n\n", new Padding(null, null, null, "\n\n"));
+            }
+         });
 
          //render Header
 

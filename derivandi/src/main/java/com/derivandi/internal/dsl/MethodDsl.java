@@ -18,7 +18,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
 import static com.derivandi.internal.dsl.DslSupport.*;
 
 public class MethodDsl
@@ -295,8 +294,7 @@ public class MethodDsl
    @Override
    public String renderDeclaration(RenderingContext renderingContext)
    {
-      RenderingContext context1 = createRenderingContext(renderingContext);
-      return context1.withSurrounding(this, context ->
+      return renderingContext.withSurrounding(this, context ->
       {
          StringBuilder sb = new StringBuilder();
          if (javadoc != null)
@@ -334,13 +332,12 @@ public class MethodDsl
             sb.append(" {");
             if (body != null)
             {
-               RenderingContext indented = createRenderingContext(context);
-               indented.incrementIndentationLevel();
-
-               sb.append('\n')
-                 .append(body.render(indented))
-                 .append('\n')
-                 .append(context.getLineIndentation());
+               context.withIndentation(indented -> sb.append('\n')
+                       .append(body.render(indented))
+                       .append('\n'));
+            }
+            if (body != null) {
+               sb.append(context.getLineIndentation());
             }
             sb.append("}");
          }
