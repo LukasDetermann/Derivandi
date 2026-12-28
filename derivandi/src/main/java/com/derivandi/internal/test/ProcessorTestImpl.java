@@ -264,7 +264,7 @@ public class ProcessorTestImpl
                                                                    {
                                                                       if (diagnostic.getKind().equals(Diagnostic.Kind.ERROR))
                                                                       {
-                                                                         throw new IllegalStateException(diagnostic.toString());
+                                                                         throw new IllegalStateException(mapDiagnostic(diagnostic));
                                                                       }
                                                                    },
                                                                    options,
@@ -277,26 +277,50 @@ public class ProcessorTestImpl
       List<JavaFile> javaFileObjects = fileManager.getJavaFileObjects();
       javaFileCallbacks.forEach(javaFileCallback -> javaFileCallback.accept(unmodifiableList(javaFileObjects)));
 
-      List<JavaClassFile> javaClassFiles = javaFileObjects
-                                                      .stream()
-                                                      .filter(JavaClassFile.class::isInstance)
-                                                      .map(JavaClassFile.class::cast)
-                                                      .toList();
+      List<JavaClassFile> javaClassFiles = javaFileObjects.stream()
+              .filter(JavaClassFile.class::isInstance)
+              .map(JavaClassFile.class::cast)
+              .toList();
       javaClassFileCallbacks.forEach(javaClassFileCallback -> javaClassFileCallback.accept(javaClassFiles));
 
-      List<JavaSourceFile> javaSourceFiles = javaFileObjects
-                                                        .stream()
-                                                        .filter(JavaSourceFile.class::isInstance)
-                                                        .map(JavaSourceFile.class::cast)
-                                                        .toList();
+      List<JavaSourceFile> javaSourceFiles = javaFileObjects.stream()
+              .filter(JavaSourceFile.class::isInstance)
+              .map(JavaSourceFile.class::cast)
+              .toList();
       javaSourceFileCallbacks.forEach(javaSourceFileCallback -> javaSourceFileCallback.accept(javaSourceFiles));
 
-      List<OtherFile> otherFiles = javaFileObjects
-                                              .stream()
-                                              .filter(OtherFile.class::isInstance)
-                                              .map(OtherFile.class::cast)
-                                              .toList();
+      List<OtherFile> otherFiles = javaFileObjects.stream()
+              .filter(OtherFile.class::isInstance)
+              .map(OtherFile.class::cast)
+              .toList();
       otherFileCallbacks.forEach(otherFileCallback -> otherFileCallback.accept(otherFiles));
+   }
+
+   private static String mapDiagnostic(Diagnostic<? extends JavaFileObject> diagnostic)
+   {
+      JavaFileObject source = diagnostic.getSource();
+      if (source == null || diagnostic.getPosition() == Diagnostic.NOPOS)
+      {
+         return diagnostic.toString();
+      }
+
+      StringBuilder sb = new StringBuilder("\n\n" + diagnostic.getMessage(null) + "\n Complete Source file is below. The Position is marked with \"^\"\n\n");
+
+      try {
+         long lineNumber = diagnostic.getLineNumber();
+         String[] lines = diagnostic.getSource().getCharContent(true).toString().split("\n");
+         for (int i = 0; i < lines.length; i++) {
+            sb.append(lines[i]).append('\n');
+            if (i + 1 == lineNumber) {
+               sb.repeat(" ", (int) diagnostic.getColumnNumber() - 1)
+                       .repeat("^", (int) Math.max(1, diagnostic.getEndPosition() - diagnostic.getStartPosition()))
+                       .append("\n");
+            }
+         }
+      } catch (IOException e) {
+         throw new RuntimeException(e);
+      }
+      return sb.toString();
    }
 
    private boolean hasJavaFileCallbacks()
