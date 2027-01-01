@@ -63,6 +63,10 @@ public class OptionStepImpl<OPTIONS>
       OPTIONS container = optionsSupplier.get();
       for (Option<OPTIONS> option : options)
       {
+         if (!optionMap.containsKey(option.name))
+         {
+            continue;
+         }
          String value = optionMap.get(option.name);
          Object converted = option.converter.apply(value);
          //noinspection unchecked
