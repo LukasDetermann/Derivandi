@@ -98,6 +98,8 @@ class EnumDslTest
                    package org.example;
                    
                    enum MyEnum {
+                      ;
+
                       String s;
                       
                       private int i;
@@ -109,12 +111,30 @@ class EnumDslTest
    }
 
    @Test
+   void membersWithoutEnumConstants()
+   {
+      assertEquals("""
+                   package org.example;
+
+                   enum MyEnum {
+                      ;
+
+                      int value;
+                   }""",
+                   ENUM.name("MyEnum")
+                       .field("int value;")
+                       .renderDeclaration(RenderingContext.createRenderingContext()));
+   }
+
+   @Test
    void method()
    {
       assertEquals("""
                    package org.example;
                    
                    enum MyEnum {
+                      ;
+
                       abstract void foo() {}
                       
                       String myMethod() {}
@@ -133,6 +153,8 @@ class EnumDslTest
                    package org.example;
 
                    enum MyEnum {
+                      ;
+
                       abstract void foo();
 
                    }""",
@@ -148,6 +170,8 @@ class EnumDslTest
                       package org.example;
 
                       enum MyEnum {
+                         ;
+
                          abstract void foo();
 
                       }""";
@@ -169,6 +193,8 @@ class EnumDslTest
                    package org.example;
 
                    enum MyEnum {
+                      ;
+
                       native void foo();
 
                    }""",
@@ -184,6 +210,8 @@ class EnumDslTest
                       package org.example;
 
                       enum MyEnum {
+                         ;
+
                          native void foo();
 
                       }""";
@@ -205,6 +233,8 @@ class EnumDslTest
                    package org.example;
                    
                    enum MyEnum {
+                      ;
+
                       enum Inner {}
                       
                       enum Inner2 {
@@ -224,6 +254,8 @@ class EnumDslTest
                       package org.example;
                       
                       enum MyEnum {
+                         ;
+
                          {
                             // something
                          }
@@ -242,6 +274,8 @@ class EnumDslTest
                       package org.example;
                       
                       enum MyEnum {
+                         ;
+
                          static {
                             // something
                          }
@@ -260,6 +294,8 @@ class EnumDslTest
                    package org.example;
                    
                    enum MyEnum {
+                      ;
+
                       MyEnum() {}
                       
                       MyEnum2() {}

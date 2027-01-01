@@ -392,6 +392,12 @@ public class EnumDsl
             }
             else
             {
+               if (enumConstants.isEmpty() &&
+                   (!fields.isEmpty() || !methods.isEmpty() || !inner.isEmpty() ||
+                    !instanceInitializers.isEmpty() || !staticInitializers.isEmpty() || !constructors.isEmpty()))
+               {
+                  sb.append(indented.getLineIndentation()).append(";\n\n");
+               }
                renderElement(sb, enumConstants, indented, ",\n\n", new Padding(null, null, null, ";\n"));
                renderElement(sb, fields, indented, "\n\n", new Padding(null, null, null, "\n"));
                renderElement(sb, staticInitializers, indented, "\n\n", new Padding(null, null, null, "\n"));

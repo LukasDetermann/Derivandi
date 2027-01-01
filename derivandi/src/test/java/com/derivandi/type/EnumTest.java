@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
 import static com.derivandi.api.test.ProcessorTest.processorTest;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -106,6 +107,28 @@ class EnumTest
                                  JavaDeclared inner = context.getDeclared("Outer.Inner").orElseThrow();
                                  JavaDeclared outer = inner.getSurrounding().orElseThrow();
                                  assertEquals(context.getDeclared("Outer").orElseThrow(), outer);
+                              })
+                     .run();
+   }
+
+   @Test
+   void renderMembersWithoutEnumConstants()
+   {
+      processorTest().withCodeToCompile("EmptyEnum.java", """
+                                                          package org.example;
+
+                                                          enum EmptyEnum {
+                                                             ;
+                                                             int value;
+                                                          }
+                                                          """)
+                     .process(context ->
+                              {
+                                 JavaEnum emptyEnum = context.getEnum("org.example.EmptyEnum").orElseThrow();
+                                 String rendered = emptyEnum.renderDeclaration(createRenderingContext());
+
+                                 assertTrue(rendered.contains("enum EmptyEnum {\n   ;\n\n"));
+                                 assertTrue(rendered.contains("int value;"));
                               })
                      .run();
    }
