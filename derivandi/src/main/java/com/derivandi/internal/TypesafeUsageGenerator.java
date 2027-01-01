@@ -25,7 +25,6 @@ import java.util.stream.Stream;
 
 import static com.derivandi.api.dsl.JavaDsl.*;
 import static com.derivandi.api.dsl.RenderingContext.createRenderingContext;
-import static java.lang.Character.toLowerCase;
 
 @NotNullByDefault
 public class TypesafeUsageGenerator
@@ -71,7 +70,7 @@ public class TypesafeUsageGenerator
 
    public static ClassRenderable createTypeSafeUsage(JavaAnnotation annotation)
    {
-      String fieldName = getFieldName(annotation);
+      String fieldName = "annotationUsage";
 
       return class_().package_(annotation.getPackage())
                      .import_(JavaDsl.import_("java.util.Objects"))
@@ -134,12 +133,6 @@ public class TypesafeUsageGenerator
                      .method(method().annotate(OVERRIDE_USAGE)
                                      .public_().resultType(STRING).name("renderDeclaration").parameter("RenderingContext renderingContext")
                                      .body("return %s.renderDeclaration(renderingContext);".formatted(fieldName)));
-   }
-
-   private static String getFieldName(JavaAnnotation annotation)
-   {
-      String typeName = annotation.getName();
-      return toLowerCase(typeName.charAt(0)) + typeName.substring(1);
    }
 
    private static List<MethodRenderable> createAccessors(JavaAnnotation annotation, String fieldName)
