@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 
 import static com.derivandi.api.adapter.Adapters.adapt;
 import static java.util.Optional.ofNullable;
-import static java.util.stream.Collectors.toSet;
+import static java.util.stream.Collectors.toUnmodifiableSet;
 
 public class ContextImpl
       implements Context<Object>
@@ -74,7 +74,7 @@ public class ContextImpl
                                })
                           .filter(typeClass::isInstance)
                           .map(typeClass::cast)
-                          .collect(toSet());
+                               .collect(toUnmodifiableSet());
    }
 
    private <RESULT> Set<RESULT> getAnnotated(JavaQualifiedNameable input, java.lang.Class<RESULT> resultClass)

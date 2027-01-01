@@ -14,7 +14,6 @@ import java.util.function.Supplier;
 import static com.derivandi.api.adapter.Adapters.adapt;
 import static com.derivandi.api.dsl.JavaDsl.moduleInfo;
 import static java.util.Optional.ofNullable;
-import static java.util.stream.Collector.Characteristics.IDENTITY_FINISH;
 import static java.util.stream.Collector.of;
 
 public class ModuleImpl implements JavaModule
@@ -135,8 +134,7 @@ public class ModuleImpl implements JavaModule
                                         directives.addAll(directives2);
                                         return directives;
                                      },
-                                     Collections::unmodifiableList,
-                                     IDENTITY_FINISH));
+                                     Collections::unmodifiableList));
    }
 
    @Override
