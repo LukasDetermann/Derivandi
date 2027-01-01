@@ -63,7 +63,7 @@ public interface RenderingContext
    /// A `null` package name indicates that the current type is in the unnamed package.
    void setCurrentPackageName(@Nullable String currentPackageName);
 
-   /// Sets the name of the current top-level type for automatic import resolution.
+   /// Registers a type name declared in the current compilation unit for automatic import resolution.
    /// The string parameter is not validated. The compiler validates the generated source code.
    void setCurrentTypeName(@Nullable String currentTypeName);
 }

@@ -103,6 +103,21 @@ class AutomaticImportTest
    }
 
    @Test
+   void nestedGeneratedTypeShadowsJavaLangType()
+   {
+      assertTrue(JavaDsl.class_().package_("org.example")
+                               .name("Outer")
+                               .inner(JavaDsl.innerClass()
+                                             .outer(JavaDsl.class_().package_("org.example").name("Outer"))
+                                             .name("String")
+                                             .field(JavaDsl.field()
+                                                              .type(JavaDsl.class_().package_("java.lang").name("String"))
+                                                              .name("value")))
+                               .renderDeclaration(createRenderingContext())
+                               .contains("java.lang.String value;"));
+   }
+
+   @Test
    void otherTopLevelTypesShadowJavaLangTypes()
    {
       assertTrue(JavaDsl.interface_().package_("org.example")

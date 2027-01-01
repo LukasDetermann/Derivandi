@@ -18,10 +18,10 @@ public class ImportRenderingContextImpl
    private final Set<String> noPackage = new HashSet<>();
    private final Set<String> samePackage = new HashSet<>();
    private final Set<String> javaLangNoImport = new HashSet<>();
+   private final Set<String> currentTypeNames = new HashSet<>();
    private final RenderingConfiguration configuration;
 
    private String currentPackageName = null;
-   private String currentTypeName = null;
 
    ImportRenderingContextImpl(RenderingConfiguration configuration)
    {
@@ -67,7 +67,7 @@ public class ImportRenderingContextImpl
             throw new IllegalStateException(importedMsg(simpleName, imported));
          }
          // 1.4 collides with type from current package
-         if (samePackage.contains(simpleName) || (currentTypeName != null && currentTypeName.equals(simpleName)))
+         if (samePackage.contains(simpleName) || currentTypeNames.contains(simpleName))
          {
             throw new IllegalStateException(samePackageMsg(simpleName, new QualifiedName(currentPackageName, simpleName)));
          }
@@ -80,7 +80,7 @@ public class ImportRenderingContextImpl
       if (currentPackageName != null && currentPackageName.equals(packageName))
       {
          // 2.1 known type
-         if (samePackage.contains(simpleName) || (currentTypeName != null && currentTypeName.equals(simpleName)))
+         if (samePackage.contains(simpleName) || currentTypeNames.contains(simpleName))
          {
             return name.typeName();
          }
@@ -108,7 +108,7 @@ public class ImportRenderingContextImpl
       if (JAVA_LANG.equals(packageName))
       {
          // 3.1 collides with the current type
-         if (currentTypeName != null && currentTypeName.equals(simpleName))
+         if (currentTypeNames.contains(simpleName))
          {
             return name.qualifiedName();
          }
@@ -139,7 +139,7 @@ public class ImportRenderingContextImpl
 
       // 4. normal qualified name
       // 4.1 collides with the current type
-      if (currentTypeName != null && currentTypeName.equals(simpleName))
+      if (currentTypeNames.contains(simpleName))
       {
          return name.qualifiedName();
       }
@@ -188,7 +188,10 @@ public class ImportRenderingContextImpl
 
    void setCurrentTypeName(@Nullable String currentTypeName)
    {
-      this.currentTypeName = currentTypeName;
+      if (currentTypeName != null)
+      {
+         currentTypeNames.add(currentTypeName);
+      }
    }
 
    private static String samePackageMsg(String simpleName, QualifiedName imported)

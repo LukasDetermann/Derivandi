@@ -388,10 +388,7 @@ public class InterfaceDsl
          {
             context.setCurrentPackageName(packageName);
          }
-         if (outerType == null)
-         {
-            context.setCurrentTypeName(name);
-         }
+         context.setCurrentTypeName(name);
 
          StringBuilder sb = new StringBuilder();
          if (javadoc != null)
